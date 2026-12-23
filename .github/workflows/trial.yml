@@ -1,0 +1,22 @@
+name: trial
+on:
+  push:
+    branches: [live-check]
+permissions:
+  contents: write
+concurrency:
+  group: trial
+  cancel-in-progress: true
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: gh auth setup-git
+      - run: uv run --no-dev job-radar run --push --branch trial2 --minutes 17
+      - run: uv run --no-dev job-radar run --push --branch trial2 --minutes 17
+      - run: uv run --no-dev job-radar companies --push --branch trial2
