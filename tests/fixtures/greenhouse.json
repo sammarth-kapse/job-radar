@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://boards.greenhouse.io/figma/jobs/6138981004?gh_jid=6138981004",
+      "internal_job_id": 5197829004,
+      "location": {"name": "San Francisco, CA • New York, NY • United States"},
+      "metadata": null,
+      "id": 6138981004,
+      "updated_at": "2026-12-16T19:28:26-05:00",
+      "requisition_id": "2510",
+      "title": "Manager, Software Engineering - AI Platform",
+      "company_name": "Figma",
+      "first_published": "2026-10-19T19:44:50-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you&#39;re brainstorming, creating a prototype, or translating designs into code.&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;What you&#39;ll do:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead a team.&lt;/li&gt;\n&lt;li&gt;&lt;p&gt;Ship &amp;amp; support services.&lt;/p&gt;&lt;/li&gt;\n&lt;/ul&gt;",
+      "departments": [{"id": 4016250004, "name": "Engineering", "child_ids": [], "parent_id": null}],
+      "offices": [{"id": 4024285004, "name": "US", "location": null, "child_ids": [], "parent_id": 4033142004}]
+    }
+  ],
+  "meta": {"total": 1}
+}

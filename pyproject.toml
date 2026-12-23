@@ -1,0 +1,36 @@
+[project]
+name = "job-radar"
+version = "0.1.0"
+description = "Reads companies' public job-board JSON on a schedule and publishes what is new, changed and closed."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28"]
+
+[project.scripts]
+job-radar = "job_radar.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_radar"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PTH", "ASYNC"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # job postings are full of en dashes
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
