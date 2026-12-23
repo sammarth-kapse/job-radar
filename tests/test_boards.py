@@ -62,3 +62,20 @@ def test_boards_that_differ_only_in_case_are_one_board() -> None:
     )
     [board] = boards_in(rows)
     assert (board.board, board.active, board.seen) == ("acme.wd5/Careers", 2, 3)
+
+
+def test_a_link_with_only_a_number_leads_to_a_guess() -> None:
+    rows = parse_simplify(
+        "intern",
+        [
+            {
+                "id": "1",
+                "company_name": "SambaNova Systems",
+                "title": "Engineer",
+                "url": "https://sambanova.ai/jobs?gh_jid=812",
+                "active": True,
+            }
+        ],
+    )
+    [board] = boards_in(rows)
+    assert (board.system, board.board, board.guessed) == ("greenhouse", "sambanovasystems", True)

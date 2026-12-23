@@ -132,7 +132,7 @@ class Pipeline:
             board.active = 0
         for found in boards_in(rows):
             board = self.board(f"{found.system}:{found.board}")
-            board.name, board.active = found.name, found.active
+            board.name, board.active, board.guessed = found.name, found.active, found.guessed
         for key in self.profile.always:
             self.board(key)
         if not self.same_rules:

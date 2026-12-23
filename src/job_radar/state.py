@@ -37,6 +37,8 @@ class BoardState:
     last_tried: str = ""
     last_answered: str = ""
     jobs: int = 0
+    guessed: bool = False
+    """The link only gave a job's number, so the board's name was guessed from the company's."""
 
     @property
     def key(self) -> str:

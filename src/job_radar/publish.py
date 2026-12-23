@@ -75,7 +75,10 @@ def health_record(run: Pipeline, changes: Changes, seconds: float) -> Record:
     """Enough to notice a stale run, a system that changed, or a board that went away."""
     today, state = run.today, run.state
     gates = Counter(job.record["gate"]["result"] for job in changes.open.values())
-    active = [board for board in state.boards.values() if board.active]
+    # A guess that turned out wrong was never a board.
+    active = [
+        b for b in state.boards.values() if b.active and not (b.guessed and b.status == "dead")
+    ]
     return {
         "startedAt": run.stamp,
         "seconds": round(seconds),

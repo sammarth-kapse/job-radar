@@ -13,7 +13,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from job_radar.boards import locate
-from job_radar.models import Job, iso, parse_moment
+from job_radar.models import Job, company_key, iso, parse_moment
 
 RAW = "https://raw.githubusercontent.com"
 SIMPLIFY = {
@@ -87,6 +87,7 @@ class KnownBoard:
     name: str
     active: int = 0
     seen: int = 0
+    guessed: bool = False
 
 
 @dataclass(slots=True)
@@ -94,6 +95,7 @@ class _Tally:
     spellings: Counter[str] = field(default_factory=Counter)
     names: Counter[str] = field(default_factory=Counter)
     active: int = 0
+    known_by_name: bool = False
 
 
 def parse_simplify(source: str, rows: Iterable[dict[str, Any]]) -> list[Row]:
@@ -144,14 +146,21 @@ def parse_speedyapply(page: str, today: datetime) -> list[Row]:
 
 
 def boards_in(rows: Iterable[Row]) -> list[KnownBoard]:
-    """Every board the lists link to. Spellings that differ only in case are one board."""
+    """Every board the lists link to. Spellings that differ only in case are one board.
+
+    Companies such as Stripe link to their own site and pass only the job's number along. Most
+    of them use their plain name as the board's name, so that is tried. A wrong guess is a
+    404, asked for once a day.
+    """
     tallies: dict[tuple[str, str], _Tally] = defaultdict(_Tally)
     for row in rows:
         link = locate(row.url)
-        if link is None or not link.board:
+        if link is None or (not link.board and not link.job_id):
             continue
-        tally = tallies[link.system, link.board.lower()]
-        tally.spellings[link.board] += 1
+        name = link.board or company_key(row.company).replace("-", "")
+        tally = tallies[link.system, name.lower()]
+        tally.known_by_name |= bool(link.board)
+        tally.spellings[name] += 1
         tally.names[row.company] += 1
         tally.active += row.active
     return [
@@ -161,6 +170,7 @@ def boards_in(rows: Iterable[Row]) -> list[KnownBoard]:
             name=tally.names.most_common(1)[0][0],
             active=tally.active,
             seen=tally.spellings.total(),
+            guessed=not tally.known_by_name,
         )
         for (system, _), tally in sorted(tallies.items())
     ]
