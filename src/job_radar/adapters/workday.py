@@ -113,7 +113,8 @@ class Workday:
     async def read(self, job: Job, http: Fetcher) -> Job:
         _, site = _split(job.board)
         path = job.apply_url.split(f"/{site}/", 1)[1]
-        answer = (await http.get(f"{_api(job.board)}/{path}")).json()
+        # A posting that was taken down is "S22, permission denied", and not a 404.
+        answer = (await http.get(f"{_api(job.board)}/{path}", gone_when=b'"S22"')).json()
         info = answer["jobPostingInfo"]
         country = (info.get("country") or {}).get("descriptor") or ""
         job.title = (info.get("title") or job.title).strip()

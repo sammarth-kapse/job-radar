@@ -114,15 +114,21 @@ class Fetcher:
         return sorted(self._stopped)
 
     async def get(
-        self, url: str, *, params: Mapping[str, str] | None = None, etag: str | None = None
+        self,
+        url: str,
+        *,
+        params: Mapping[str, str] | None = None,
+        etag: str | None = None,
+        gone_when: bytes = b"",
     ) -> Reply:
+        """`gone_when`: words in a 403 with which this system says that a page was taken down."""
         headers = {"If-None-Match": etag} if etag else {}
-        return await self._send("GET", url, params=params, headers=headers)
+        return await self._send("GET", url, gone_when, params=params, headers=headers)
 
     async def post(self, url: str, body: Mapping[str, Any]) -> Reply:
         return await self._send("POST", url, json=body)
 
-    async def _send(self, method: str, url: str, **options: Any) -> Reply:
+    async def _send(self, method: str, url: str, gone_when: bytes = b"", **options: Any) -> Reply:
         host = service_of(url)
         problem = "no attempt made"
         refused = False
@@ -141,7 +147,8 @@ class Fetcher:
                 if status < 400:
                     self._refusals[host] = 0
                     return Reply(status, response.content, response.headers.get("etag"))
-                if status in (404, 410):
+                taken_down = status == 403 and gone_when and gone_when in response.content
+                if status in (404, 410) or taken_down:
                     self._refusals[host] = 0
                     raise NotFound(f"HTTP {status}")
                 problem, refused = f"HTTP {status}", status in REFUSALS

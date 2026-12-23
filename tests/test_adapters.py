@@ -14,7 +14,7 @@ from conftest import recorded
 from job_radar.adapters import ADAPTERS, Ask, BoardRef, Listing
 from job_radar.adapters.greenhouse import split_places
 from job_radar.crawl import read_board
-from job_radar.http import Fetcher
+from job_radar.http import Fetcher, NotFound
 from job_radar.models import Job, Pay
 
 Build = Callable[..., Fetcher]
@@ -211,6 +211,14 @@ def test_workday_reads_a_job(fetcher: Build) -> None:
     assert job.posted_at == datetime(2026, 11, 23, 12, tzinfo=UTC)
     assert job.deadline == datetime(2026, 12, 31, 12, tzinfo=UTC)
     assert job.text == "NVIDIA's technology is at the heart of AI revolution."
+
+
+def test_workday_says_permission_denied_when_a_job_was_taken_down(fetcher: Build) -> None:
+    answer = {"errorCode": "S22", "httpStatus": 403, "message": "permission denied"}
+    http = fetcher(lambda request: httpx.Response(403, json=answer))
+    url = "https://acme.wd1.myworkdayjobs.com/Careers/job/X/Engineer_R1"
+    with pytest.raises(NotFound):
+        read(Job("workday", "acme.wd1/Careers", "R1", "Acme", "Engineer", url), http)
 
 
 def test_a_board_that_fails_half_way_gives_no_half_answer(fetcher: Build) -> None:
