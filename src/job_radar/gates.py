@@ -18,7 +18,7 @@ from functools import lru_cache
 
 from job_radar.facts import years_asked
 from job_radar.models import Gate, Job, Verdict
-from job_radar.places import ELSEWHERE, EUROPE, US, place_in_title, regions_of
+from job_radar.places import ELSEWHERE, EUROPE, US, is_worldwide, place_in_title, regions_of
 from job_radar.profile import Profile
 from job_radar.text import snippet
 
@@ -169,6 +169,9 @@ def location(job: Job, profile: Profile) -> Gate:
     places = "; ".join(job.locations or job.place_hints)
     if unknown or not regions:
         return Gate("unclear", name, snippet(places) or "no location given")
+    if any(is_worldwide(place) for place in job.locations):
+        job.flag("worldwide")  # Includes every region, if the company can hire there.
+        return Gate("unclear", name, snippet(places))
     if job.remote and regions == {ELSEWHERE} and not job.locations:
         return Gate("unclear", name, snippet(places))
     return Gate("skip", name, snippet(places))

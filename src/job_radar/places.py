@@ -225,6 +225,15 @@ def regions_of(place: str) -> frozenset[str]:
     return frozenset(regions)
 
 
+_WORLD = re.compile(r"\b(world ?wide|global(ly)?|anywhere)\b(?! in\b)", re.I)
+
+
+def is_worldwide(place: str) -> bool:
+    """ "Remote - Worldwide", but not "Anywhere in India" or "Global Office, Singapore"."""
+    rest = _WORLD.sub(" ", place)
+    return rest != place and not regions_of(rest)
+
+
 _TITLE_END = re.compile(r"\s+[-–—|]\s+([^-–—|()]+)$|\(([^()]+)\)$")
 
 
