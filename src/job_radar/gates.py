@@ -100,7 +100,9 @@ _CODING = re.compile(
     re.I,
 )
 # Programs for students and graduates have the vaguest titles: "Technical Intern (Seasonal)".
-_TECHNICAL = re.compile(r"engineer|technic|comput|digital|data|develop|program|\btech\b|r&d", re.I)
+_TECHNICAL = re.compile(
+    r"engineer|technic|technolog|software|comput|digital|data|develop|program|\btech\b|r&d", re.I
+)
 _EARLY = {"intern", "new_grad", "entry"}
 _ENGINEER = re.compile(r"\b(engineer|developer|programmer|technical staff|architect)\b", re.I)
 ENOUGH_CODING = 3

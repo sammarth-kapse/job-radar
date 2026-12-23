@@ -1,5 +1,8 @@
 name: crawl
 on:
+  schedule:
+    # Every two hours. Not on the hour, when GitHub is busiest and drops scheduled runs.
+    - cron: "37 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,4 +20,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
       - run: gh auth setup-git  # Lets git push from the folder that holds the data branch.
-      - run: uv run --no-dev job-radar run --push
+      - name: Read the boards and publish
+        if: env.JOB_RADAR_PROFILE != ''  # Without its profile a run would publish the wrong jobs.
+        run: uv run --no-dev job-radar run --push
