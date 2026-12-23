@@ -1,18 +1,20 @@
 name: crawl
 on:
   workflow_dispatch:
-  push:
-    branches: [live-check]
 permissions:
   contents: write
 concurrency:
   group: crawl
-  cancel-in-progress: false
+  cancel-in-progress: false  # A run that has started always finishes, and the next one waits.
 jobs:
   crawl:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      JOB_RADAR_PROFILE: ${{ secrets.JOB_RADAR_PROFILE }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv run --no-dev job-radar run --push --branch trial
+      - run: gh auth setup-git  # Lets git push from the folder that holds the data branch.
+      - run: uv run --no-dev job-radar run --push

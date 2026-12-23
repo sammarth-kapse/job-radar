@@ -17,7 +17,7 @@ from job_radar.http import Fetcher, new_client
 from job_radar.models import Record
 from job_radar.pipeline import Pipeline
 from job_radar.profile import Profile, ProfileError, load_profile
-from job_radar.publish import fetch_branch, health_record, push_branch, write_run
+from job_radar.publish import GitError, fetch_branch, health_record, push_branch, write_run
 from job_radar.state import load_state, save_state
 
 
@@ -43,11 +43,10 @@ def run_command(args: argparse.Namespace) -> int:
     folder = Path(tempfile.mkdtemp(prefix="job-radar-"))
     try:
         came_from = fetch_branch(folder, args.remote, args.branch)
-        health = asyncio.run(run_once(folder, profile, args.minutes))
-        push_branch(folder, args.remote, args.branch, came_from, f"Data of {health['startedAt']}")
+        summary(asyncio.run(run_once(folder, profile, args.minutes)))
+        push_branch(folder, args.remote, args.branch, came_from, "Data of the last run")
     finally:
         shutil.rmtree(folder, ignore_errors=True)
-    summary(health)
     return 0
 
 
@@ -77,5 +76,5 @@ def main() -> None:
     args = parser.parse_args()
     try:
         sys.exit(run_command(args))
-    except ProfileError as error:
+    except (ProfileError, GitError) as error:
         sys.exit(f"job-radar: {error}")

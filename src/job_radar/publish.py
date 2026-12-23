@@ -183,8 +183,14 @@ def drop_old(folder: Path, before: date) -> None:
 # --- The branch -------------------------------------------------------------------------------
 
 
+class GitError(RuntimeError):
+    """A git command failed. The message is what git said."""
+
+
 def git(*args: str, cwd: Path | None = None) -> str:
-    done = subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
+    if done.returncode:
+        raise GitError(f"git {args[0]}: {done.stderr.strip()}")
     return done.stdout.strip()
 
 

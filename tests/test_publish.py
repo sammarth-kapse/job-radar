@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import subprocess
 from datetime import date
 from pathlib import Path
 
 import pytest
 
-from job_radar.publish import drop_old, fetch_branch, git, push_branch, write_parts
+from job_radar.publish import GitError, drop_old, fetch_branch, git, push_branch, write_parts
 
 
 def test_the_branch_is_always_one_commit(tmp_path: Path) -> None:
@@ -31,7 +30,7 @@ def test_two_runs_at_once_do_not_overwrite_each_other(tmp_path: Path) -> None:
     for folder in folders:
         (folder / "who.txt").write_text(folder.name)
     push_branch(folders[0], str(remote), "data", seeds[0], "Data")
-    with pytest.raises(subprocess.CalledProcessError):
+    with pytest.raises(GitError):
         push_branch(folders[1], str(remote), "data", seeds[1], "Data")
     assert git("show", "data:who.txt", cwd=remote) == "one"
 
