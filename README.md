@@ -86,7 +86,8 @@ commit. The push fails if another run published in between, so nothing is lost s
 - A refusal is respected. A page that asks for proof of being human is never retried: that board
   is left alone for a day, then two, then four. Five refusals in a row end the run for that host.
 - A user agent that names this project and links here.
-- Other careers pages are read only where `robots.txt` allows it, once per job.
+- Other careers pages are read only where `robots.txt` allows it, once per job. A site whose
+  first five pages do not describe their job is left alone for a month.
 
 ## What it doesn't do
 
@@ -96,9 +97,10 @@ commit. The push fails if another run published in between, so nothing is lost s
 - It does not see everything. Workday asks most callers from a data centre to prove they are
   human, so a run on GitHub Actions reads few of its boards. The ones it could not read are named
   in `health.json`, and their jobs from the public lists still come through, without the text.
-  From an ordinary connection, `job-radar run --systems workday --push` adds them. Companies with their own careers system appear only when a list
-  links to them. SmartRecruiters gives the same empty answer for a company without openings and
-  for one that does not exist, so a dead board there looks empty.
+  From an ordinary connection, `job-radar run --systems workday --push` adds them.
+- Companies with their own careers system appear only when a list links to them.
+- SmartRecruiters gives the same empty answer for a company without openings and for one that
+  does not exist, so a dead board there looks empty.
 
 ## Where things are
 
