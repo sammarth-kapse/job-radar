@@ -219,6 +219,8 @@ def test_in_europe_the_question_is_the_right_to_work() -> None:
         ("- Rising senior or graduate student in Computer Science", "pass", "pass"),
         ("- Pursuing a Bachelor's or Master's degree", "pass", "pass"),
         ("- Rising senior or recent graduate in Computer Science", "pass", "unclear"),
+        ("- Recent college graduate or rising senior, with a degree in Math", "pass", "unclear"),
+        ("- Enrolled in an undergraduate, graduate, or PhD program in Physics", "pass", "pass"),
         ("We prefer sophomores and juniors but are open to others.", "pass", "unclear"),
         ("- Currently enrolled in a bachelor's degree program", "pass", "unclear"),
     ],
@@ -237,6 +239,7 @@ def test_who_a_program_is_for(words: str, bachelors: str, phd: str) -> None:
         ("Expected graduation date of May 2032 or June 2032", "skip"),
         ("Must graduate by May 2031", "skip"),
         ("Must be returning to school after the Summer 2031 internship and graduate later", "pass"),
+        ("We welcome rising seniors who graduate in Spring 2032 to apply.", "unclear"),
         ("A junior in the graduating class of 2032 is preferred; others can apply", "unclear"),
     ],
 )

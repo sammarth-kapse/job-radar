@@ -444,6 +444,10 @@ _BEYOND_BACHELOR = re.compile(
 _PHD = re.compile(r"\bph\.?\s?d\b|\bdoctora(l|te)\b", re.I)
 _BELOW_PHD = re.compile(r"\b(MSc?|MEng|BSc?)\b|(?i:\b(master|bachelor)'?s?\b)")
 
+# "Enrolled in an undergraduate, graduate, or PhD program" is open to everyone.
+_ALL_LEVELS = re.compile(r"\b(under)?graduate( students?)?(,| or| and|/)[ \w,/]{0,20}ph\.?d", re.I)
+_RECENT_GRADUATE = re.compile(r"\brecent(ly)? (\w+ )?grad", re.I)
+
 
 def degree(job: Job, profile: Profile) -> Gate:
     """Programs for undergraduates only, or for PhDs only."""
@@ -460,6 +464,8 @@ def degree(job: Job, profile: Profile) -> Gate:
             if re.search(r"\b(pursuing|enrolled|candidates?)\b", one.words, re.I) and _PHD.search(
                 one.words
             ):
+                if _ALL_LEVELS.search(one.words):
+                    break
                 if not _BELOW_PHD.search(text) and not one.optional:
                     return Gate("skip", name, snippet(one.words))
                 break
@@ -467,7 +473,9 @@ def degree(job: Job, profile: Profile) -> Gate:
     if program and profile.degree != "bachelors" and not _BEYOND_BACHELOR.search(text):
         for one in said:
             if _UNDERGRAD_ONLY.search(one.words) and not one.optional:
-                open_to_more = _WISH.search(one.words) or "recent grad" in one.words
+                open_to_more = any(
+                    more.search(one.words) for more in (_WISH, _WELCOMES, _RECENT_GRADUATE)
+                )
                 return Gate("unclear" if open_to_more else "skip", name, snippet(one.words))
         for one in said:
             if job.type == "Intern" and _BACHELOR.search(one.words) and not one.optional:
@@ -530,7 +538,7 @@ def graduation_window(job: Job, profile: Profile) -> Gate:
     job.flag("graduation_window")
     if any(first <= month <= last for first, last, _ in named for month in mine):
         return Gate("pass", name, evidence)
-    if any(_WISH.search(words) or "encourage" in words for _, _, words in named):
+    if any(_WISH.search(words) or _WELCOMES.search(words) for _, _, words in named):
         return Gate("unclear", name, evidence)
     if job.type == "FT" and all(first > max(mine) for first, _, _ in named):
         return Gate("unclear", name, evidence)  # Asks for someone who finishes even later.
