@@ -44,6 +44,8 @@ RUNS_PER_DAY = 12
 LONGEST_REST = timedelta(days=8)
 TRUSTED_FOR = timedelta(days=2)
 ONCE_A_DAY = timedelta(hours=20)
+STILL_NEWS = timedelta(days=2)
+"""A job that new rules let through is news only when it was posted this recently."""
 READS_AT_ONCE = 8
 SITES_AT_ONCE = 60
 PAGES_TO_JUDGE_A_SITE = 5
@@ -374,8 +376,8 @@ class Pipeline:
             self.today.jobs.pop(job.key, None)
             return
         known_before = job.key in self.state.skipped or job.key in self._merged_into
-        newly_allowed = known_before and not self.same_rules
-        if job.board_key in self.today.first_answers or newly_allowed:
+        is_old = job.posted_at is None or job.posted_at < self.now - STILL_NEWS
+        if job.board_key in self.today.first_answers or (known_before and is_old):
             job.flag("backlog")  # It was open before we looked, or before the rules changed.
         if job.deadline and job.deadline < self.now - timedelta(days=1):
             job.flag("deadline_passed")  # Its page is still up, but nobody may be reading.

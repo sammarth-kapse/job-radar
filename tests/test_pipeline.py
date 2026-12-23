@@ -204,13 +204,15 @@ def test_a_site_that_never_describes_its_jobs_is_not_asked_for_all_of_them(runne
     assert sum(r["key"].startswith("list:") for r in runner.lines("open.jsonl")) == 12
 
 
-def test_jobs_that_new_rules_let_through_are_not_news(runner: Runner) -> None:
+def test_jobs_that_new_rules_let_through_are_news_only_when_fresh(runner: Runner) -> None:
+    today = greenhouse_job(3, "Account Executive", first_published="2026-12-23T04:00:00-05:00")
+    runner.internet.pages["acme"]["jobs"].append(today)
     runner.run()
     titles = replace(runner.profile.titles, want=re.compile("executive", re.I))
     runner.profile = replace(runner.profile, titles=titles, fingerprint="other")
     runner.run()
-    [event] = [e for e in runner.lines("changes/*T1237Z*.jsonl") if e["key"].endswith(":2")]
-    assert event["event"] == "backlog"
+    events = {e["key"][-1]: e["event"] for e in runner.lines("changes/*T1237Z*.jsonl")}
+    assert (events["2"], events["3"]) == ("backlog", "new")
 
 
 def test_robots_txt_is_respected_and_the_job_still_passes(runner: Runner) -> None:
