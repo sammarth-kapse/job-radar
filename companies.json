@@ -1,0 +1,8273 @@
+{
+ "3red-partners": {
+  "name": "3Red Partners",
+  "matchedName": "3RED PARTNERS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "7-eleven": {
+  "name": "7-Eleven",
+  "matchedName": "7 ELEVEN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 100,
+  "h1bFirstTime": 12,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 100,
+   "2023": 58
+  }
+ },
+ "84-51": {
+  "name": "84.51°",
+  "matchedName": "84 51 LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 16
+  }
+ },
+ "9to9-software-solutions": {
+  "name": "9to9 Software Solutions LLC",
+  "matchedName": "9TO9 SOFTWARE SOLUTIONS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 16,
+   "2023": 4
+  }
+ },
+ "abacus-insights": {
+  "name": "Abacus Insights",
+  "matchedName": "ABACUS INSIGHTS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 3
+  }
+ },
+ "abb": {
+  "name": "ABB",
+  "matchedName": "ABB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 52,
+  "h1bFirstTime": 16,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 52,
+   "2023": 17
+  }
+ },
+ "abbvie": {
+  "name": "AbbVie",
+  "matchedName": "ABBVIE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 209,
+  "h1bFirstTime": 41,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 209,
+   "2023": 94
+  }
+ },
+ "abc-legal-services": {
+  "name": "ABC Legal Services",
+  "matchedName": "ABC LEGAL SERVICES LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "actionet": {
+  "name": "ActioNet",
+  "matchedName": "ACTIONET INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "acuitymd": {
+  "name": "AcuityMD",
+  "matchedName": "ACUITYMD INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "acxiom": {
+  "name": "Acxiom",
+  "matchedName": "ACXIOM LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 9
+  }
+ },
+ "addepar": {
+  "name": "Addepar",
+  "matchedName": "ADDEPAR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 29,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 29,
+   "2023": 8
+  }
+ },
+ "adobe": {
+  "name": "Adobe",
+  "matchedName": "ADOBE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 805,
+  "h1bFirstTime": 126,
+  "h1bDenials": 21,
+  "approvalsByYear": {
+   "2022": 805,
+   "2023": 221
+  }
+ },
+ "adt": {
+  "name": "ADT",
+  "matchedName": "ADT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 31,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 31,
+   "2023": 8
+  }
+ },
+ "adyen": {
+  "name": "Adyen",
+  "matchedName": "ADYEN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "aeva": {
+  "name": "Aeva",
+  "matchedName": "AEVA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 36,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 36,
+   "2023": 9
+  }
+ },
+ "affirm": {
+  "name": "Affirm",
+  "matchedName": "AFFIRM INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 118,
+  "h1bFirstTime": 14,
+  "h1bDenials": 6,
+  "approvalsByYear": {
+   "2022": 118,
+   "2023": 40
+  }
+ },
+ "aflac": {
+  "name": "Aflac",
+  "matchedName": "AFLAC INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "aggreko": {
+  "name": "Aggreko",
+  "matchedName": "AGGREKO LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "agility-robotics": {
+  "name": "Agility Robotics",
+  "matchedName": "AGILITY ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "ahead": {
+  "name": "AHEAD",
+  "matchedName": "AHEAD INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 16,
+   "2023": 10
+  }
+ },
+ "aidash": {
+  "name": "AiDASH, Inc.",
+  "matchedName": "AIDASH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "aiprise": {
+  "name": "AiPrise",
+  "matchedName": "AIPRISE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "airbnb": {
+  "name": "Airbnb",
+  "matchedName": "AIRBNB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 246,
+  "h1bFirstTime": 12,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 246,
+   "2023": 71
+  }
+ },
+ "aircapture": {
+  "name": "Aircapture",
+  "matchedName": "AIRCAPTURE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "akuna-capital": {
+  "name": "Akuna Capital",
+  "matchedName": "AKUNA CAPITAL LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 20
+  }
+ },
+ "alarm-com": {
+  "name": "Alarm.com",
+  "matchedName": "ALARM.COM INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "alixpartners": {
+  "name": "AlixPartners",
+  "matchedName": "ALIXPARTNERS LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "allegiant-air": {
+  "name": "Allegiant Air",
+  "matchedName": "ALLEGIANT AIR",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 2
+  }
+ },
+ "allegro-microsystems": {
+  "name": "Allegro MicroSystems",
+  "matchedName": "ALLEGRO MICROSYSTEMS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 25,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 25,
+   "2023": 1
+  }
+ },
+ "allen-lund-company": {
+  "name": "Allen Lund Company",
+  "matchedName": "ALLEN LUND COMPANY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "allied-solutions": {
+  "name": "Allied Solutions",
+  "matchedName": "ALLIED SOLUTIONS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "alphasense": {
+  "name": "AlphaSense",
+  "matchedName": "ALPHASENSE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "alten-technology-usa": {
+  "name": "ALTEN Technology USA",
+  "matchedName": "ALTEN TECHNOLOGY USA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 48,
+  "h1bFirstTime": 23,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 48,
+   "2023": 15
+  }
+ },
+ "ambarella": {
+  "name": "Ambarella",
+  "matchedName": "AMBARELLA CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 6
+  }
+ },
+ "ambi-robotics": {
+  "name": "Ambi Robotics",
+  "matchedName": "AMBI ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "ambiq-micro": {
+  "name": "Ambiq Micro, Inc.",
+  "matchedName": "AMBIQ MICRO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 3
+  }
+ },
+ "amcor": {
+  "name": "Amcor",
+  "matchedName": "AMCOR INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "american-institutes-for-research": {
+  "name": "American Institutes for Research",
+  "matchedName": "AMERICAN INSTITUTES FOR RESEARCH",
+  "h1bYear": 2022,
+  "h1bApprovals": 26,
+  "h1bFirstTime": 1,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 26,
+   "2023": 6
+  }
+ },
+ "american-university": {
+  "name": "American University",
+  "matchedName": "AMERICAN UNIVERSITY",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "ametek": {
+  "name": "AMETEK",
+  "matchedName": "AMETEK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "amplitude": {
+  "name": "Amplitude",
+  "matchedName": "AMPLITUDE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 8
+  }
+ },
+ "analog-bits": {
+  "name": "Analog Bits",
+  "matchedName": "ANALOG BITS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "analog-devices": {
+  "name": "Analog Devices",
+  "matchedName": "ANALOG DEVICES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 140,
+  "h1bFirstTime": 42,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 140,
+   "2023": 41
+  }
+ },
+ "analysis-group": {
+  "name": "Analysis Group",
+  "matchedName": "ANALYSIS GROUP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 69,
+  "h1bFirstTime": 46,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 69,
+   "2023": 16
+  }
+ },
+ "analytical-mechanics-associates": {
+  "name": "Analytical Mechanics Associates",
+  "matchedName": "ANALYTICAL MECHANICS ASSOCIATES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "anaplan": {
+  "name": "Anaplan",
+  "matchedName": "ANAPLAN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 59,
+  "h1bFirstTime": 14,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 59,
+   "2023": 19
+  }
+ },
+ "angi": {
+  "name": "Angi",
+  "matchedName": "ANGI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 31,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 31,
+   "2023": 4
+  }
+ },
+ "apex-analytix": {
+  "name": "APEX Analytix",
+  "matchedName": "APEX ANALYTIX LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 11
+  }
+ },
+ "apex-clean-energy": {
+  "name": "Apex Clean Energy",
+  "matchedName": "APEX CLEAN ENERGY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 1
+  }
+ },
+ "appian": {
+  "name": "Appian Corporation",
+  "matchedName": "APPIAN CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 33,
+  "h1bFirstTime": 5,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 33,
+   "2023": 11
+  }
+ },
+ "apple": {
+  "name": "Apple",
+  "matchedName": "APPLE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5046,
+  "h1bFirstTime": 930,
+  "h1bDenials": 53,
+  "approvalsByYear": {
+   "2022": 5046,
+   "2023": 1825
+  }
+ },
+ "applied-intuition": {
+  "name": "Applied Intuition",
+  "matchedName": "APPLIED INTUITION INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 9
+  }
+ },
+ "applied-materials": {
+  "name": "Applied Materials",
+  "matchedName": "APPLIED MATERIALS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 525,
+  "h1bFirstTime": 179,
+  "h1bDenials": 14,
+  "approvalsByYear": {
+   "2022": 525,
+   "2023": 125
+  }
+ },
+ "applovin": {
+  "name": "AppLovin",
+  "matchedName": "APPLOVIN CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 28,
+  "h1bFirstTime": 12,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 28,
+   "2023": 12
+  }
+ },
+ "apptronik": {
+  "name": "Apptronik",
+  "matchedName": "APPTRONIK, INC.",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "aptiv": {
+  "name": "Aptiv",
+  "matchedName": "APTIV CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 180,
+  "h1bFirstTime": 33,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 180,
+   "2023": 71
+  }
+ },
+ "aqr-capital-management": {
+  "name": "AQR Capital Management",
+  "matchedName": "AQR CAPITAL MANAGEMENT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 30,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 30,
+   "2023": 4
+  }
+ },
+ "arc-boat-company": {
+  "name": "Arc Boat Company",
+  "matchedName": "ARC BOAT COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "arcesium": {
+  "name": "Arcesium LLC",
+  "matchedName": "ARCESIUM LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 2
+  }
+ },
+ "arista-networks": {
+  "name": "Arista Networks",
+  "matchedName": "ARISTA NETWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 151,
+  "h1bFirstTime": 27,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 151,
+   "2023": 31
+  }
+ },
+ "arize-ai": {
+  "name": "Arize AI",
+  "matchedName": "ARIZE AI INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "arizona-state-university": {
+  "name": "Arizona State University",
+  "matchedName": "ARIZONA STATE UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 142,
+  "h1bFirstTime": 69,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 142,
+   "2023": 58
+  }
+ },
+ "armstrong-world-industries": {
+  "name": "Armstrong World Industries",
+  "matchedName": "ARMSTRONG WORLD INDUSTRIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "artera": {
+  "name": "Artera",
+  "matchedName": "ARTERA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "asana": {
+  "name": "Asana",
+  "matchedName": "ASANA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 84,
+  "h1bFirstTime": 8,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 84,
+   "2023": 32
+  }
+ },
+ "ascend-learning": {
+  "name": "Ascend Learning",
+  "matchedName": "ASCEND LEARNING LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 4
+  }
+ },
+ "ascensus": {
+  "name": "Ascensus",
+  "matchedName": "ASCENSUS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 5
+  }
+ },
+ "aspentech": {
+  "name": "AspenTech",
+  "matchedName": "ASPENTECH CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 6
+  }
+ },
+ "assyst": {
+  "name": "ASSYST, Inc.",
+  "matchedName": "ASSYST INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "astera-labs": {
+  "name": "Astera Labs",
+  "matchedName": "ASTERA LABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 19,
+   "2023": 10
+  }
+ },
+ "astronomer": {
+  "name": "Astronomer",
+  "matchedName": "ASTRONOMER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 5
+  }
+ },
+ "atalanta": {
+  "name": "Atalanta",
+  "matchedName": "ATALANTA CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "atlassian": {
+  "name": "Atlassian",
+  "matchedName": "ATLASSIAN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 217,
+  "h1bFirstTime": 9,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 217
+  }
+ },
+ "auburn-university": {
+  "name": "Auburn University",
+  "matchedName": "AUBURN UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 66,
+  "h1bFirstTime": 37,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 66,
+   "2023": 26
+  }
+ },
+ "augsburg-university": {
+  "name": "Augsburg University",
+  "matchedName": "AUGSBURG UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "aurora-innovation": {
+  "name": "Aurora Innovation",
+  "matchedName": "AURORA INNOVATION INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 124,
+  "h1bFirstTime": 13,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 124,
+   "2023": 39
+  }
+ },
+ "autodesk": {
+  "name": "Autodesk",
+  "matchedName": "AUTODESK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 235,
+  "h1bFirstTime": 31,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 235,
+   "2023": 108
+  }
+ },
+ "autozone": {
+  "name": "AutoZone",
+  "matchedName": "AUTOZONE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 55,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 55,
+   "2023": 26
+  }
+ },
+ "avery-dennison": {
+  "name": "Avery Dennison",
+  "matchedName": "AVERY DENNISON CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 19,
+   "2023": 7
+  }
+ },
+ "aveva": {
+  "name": "AVEVA",
+  "matchedName": "AVEVA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "avidxchange": {
+  "name": "AvidXchange, Inc.",
+  "matchedName": "AVIDXCHANGE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 35,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 35,
+   "2023": 14
+  }
+ },
+ "avista": {
+  "name": "Avista",
+  "matchedName": "AVISTA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "axcelis-technologies": {
+  "name": "Axcelis Technologies",
+  "matchedName": "AXCELIS TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 2
+  }
+ },
+ "axle-informatics": {
+  "name": "Axle Informatics LLC",
+  "matchedName": "AXLE INFORMATICS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 15,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 12
+  }
+ },
+ "axos-bank": {
+  "name": "Axos Bank",
+  "matchedName": "AXOS BANK",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "axtria": {
+  "name": "Axtria",
+  "matchedName": "AXTRIA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 129,
+  "h1bFirstTime": 41,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 129,
+   "2023": 74
+  }
+ },
+ "baidu-usa": {
+  "name": "Baidu USA",
+  "matchedName": "BAIDU USA LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 3
+  }
+ },
+ "bandwidth": {
+  "name": "Bandwidth",
+  "matchedName": "BANDWIDTH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 5
+  }
+ },
+ "bank-of-montreal": {
+  "name": "Bank of Montreal",
+  "matchedName": "BANK OF MONTREAL",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "banner-engineering": {
+  "name": "Banner Engineering",
+  "matchedName": "BANNER ENGINEERING CORP",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 3
+  }
+ },
+ "barracuda-networks": {
+  "name": "Barracuda Networks",
+  "matchedName": "BARRACUDA NETWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11,
+   "2023": 3
+  }
+ },
+ "beacon-ai": {
+  "name": "Beacon AI",
+  "matchedName": "BEACON AI INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "beamery": {
+  "name": "Beamery",
+  "matchedName": "BEAMERY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "benchling": {
+  "name": "Benchling",
+  "matchedName": "BENCHLING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 7
+  }
+ },
+ "beyondtrust": {
+  "name": "BeyondTrust",
+  "matchedName": "BEYONDTRUST CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "billiontoone": {
+  "name": "BillionToOne",
+  "matchedName": "BILLIONTOONE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "biogen": {
+  "name": "Biogen",
+  "matchedName": "BIOGEN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 95,
+  "h1bFirstTime": 23,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 95,
+   "2023": 30
+  }
+ },
+ "blackbird-labs": {
+  "name": "Blackbird Labs",
+  "matchedName": "BLACKBIRD LABS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "blackstone": {
+  "name": "Blackstone",
+  "matchedName": "BLACKSTONE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2023": 19
+  }
+ },
+ "blend360": {
+  "name": "Blend360",
+  "matchedName": "BLEND360 LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 17,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 6
+  }
+ },
+ "blizzard-entertainment": {
+  "name": "Blizzard Entertainment",
+  "matchedName": "BLIZZARD ENTERTAINMENT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 50,
+  "h1bFirstTime": 16,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 50,
+   "2023": 22
+  }
+ },
+ "block": {
+  "name": "Block",
+  "matchedName": "BLOCK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 313,
+  "h1bFirstTime": 28,
+  "h1bDenials": 5,
+  "approvalsByYear": {
+   "2022": 313,
+   "2023": 120
+  }
+ },
+ "bloom-energy": {
+  "name": "Bloom Energy",
+  "matchedName": "BLOOM ENERGY CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 37,
+  "h1bFirstTime": 7,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 37,
+   "2023": 12
+  }
+ },
+ "bloom-nutrition": {
+  "name": "Bloom Nutrition",
+  "matchedName": "BLOOM NUTRITION LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "blue-cross-blue-shield-of-michigan": {
+  "name": "Blue Cross Blue Shield of Michigan",
+  "matchedName": "BLUE CROSS BLUE SHIELD OF MICHIGAN",
+  "h1bYear": 2022,
+  "h1bApprovals": 49,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 49,
+   "2023": 36
+  }
+ },
+ "bose": {
+  "name": "Bose",
+  "matchedName": "BOSE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 9,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 19
+  }
+ },
+ "boston-dynamics": {
+  "name": "Boston Dynamics",
+  "matchedName": "BOSTON DYNAMICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "boston-scientific": {
+  "name": "Boston Scientific",
+  "matchedName": "BOSTON SCIENTIFIC CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 124,
+  "h1bFirstTime": 27,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 124,
+   "2023": 46
+  }
+ },
+ "box": {
+  "name": "Box",
+  "matchedName": "BOX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 87,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 87,
+   "2023": 21
+  }
+ },
+ "boyd": {
+  "name": "Boyd",
+  "matchedName": "BOYD CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "brain": {
+  "name": "Brain Corp",
+  "matchedName": "BRAIN CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "braze": {
+  "name": "Braze",
+  "matchedName": "BRAZE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 17,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 17,
+   "2023": 4
+  }
+ },
+ "brex": {
+  "name": "Brex",
+  "matchedName": "BREX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 39,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 39,
+   "2023": 17
+  }
+ },
+ "brillio": {
+  "name": "Brillio",
+  "matchedName": "BRILLIO LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 196,
+  "h1bFirstTime": 104,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 196,
+   "2023": 142
+  }
+ },
+ "broad-institute": {
+  "name": "Broad Institute",
+  "matchedName": "BROAD INSTITUTE",
+  "h1bYear": 2022,
+  "h1bApprovals": 69,
+  "h1bFirstTime": 44,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 69,
+   "2023": 25
+  }
+ },
+ "broadcom": {
+  "name": "Broadcom",
+  "matchedName": "BROADCOM CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 127,
+  "h1bFirstTime": 8,
+  "h1bDenials": 10,
+  "approvalsByYear": {
+   "2022": 127,
+   "2023": 58
+  }
+ },
+ "brunswick": {
+  "name": "Brunswick",
+  "matchedName": "BRUNSWICK CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 41,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 41,
+   "2023": 13
+  }
+ },
+ "brunswick-group": {
+  "name": "Brunswick Group",
+  "matchedName": "BRUNSWICK GROUP LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "built-technologies": {
+  "name": "Built Technologies",
+  "matchedName": "BUILT TECHNOLOGIES INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 3
+  }
+ },
+ "burns-engineering": {
+  "name": "Burns Engineering",
+  "matchedName": "BURNS ENGINEERING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "by-light-professional-it-services": {
+  "name": "By Light Professional IT Services",
+  "matchedName": "BY LIGHT PROFESSIONAL IT SERVICES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "bytedance": {
+  "name": "ByteDance",
+  "matchedName": "BYTEDANCE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 457,
+  "h1bFirstTime": 131,
+  "h1bDenials": 6,
+  "approvalsByYear": {
+   "2022": 457,
+   "2023": 204
+  }
+ },
+ "c3-ai": {
+  "name": "C3.ai",
+  "matchedName": "C3 AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 55,
+  "h1bFirstTime": 22,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 55,
+   "2023": 11
+  }
+ },
+ "cadence-design-systems": {
+  "name": "Cadence Design Systems",
+  "matchedName": "CADENCE DESIGN SYSTEMS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 254,
+  "h1bFirstTime": 67,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 254,
+   "2023": 77
+  }
+ },
+ "cadence-solutions": {
+  "name": "Cadence Solutions",
+  "matchedName": "CADENCE SOLUTIONS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "cambridge-consultants": {
+  "name": "Cambridge Consultants",
+  "matchedName": "CAMBRIDGE CONSULTANTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "capstone-investment-advisors": {
+  "name": "Capstone Investment Advisors",
+  "matchedName": "CAPSTONE INVESTMENT ADVISORS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 1
+  }
+ },
+ "cardinal-health": {
+  "name": "Cardinal Health",
+  "matchedName": "CARDINAL HEALTH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 126,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 126,
+   "2023": 57
+  }
+ },
+ "cargurus": {
+  "name": "CarGurus",
+  "matchedName": "CARGURUS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 38,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 38,
+   "2023": 13
+  }
+ },
+ "cariad": {
+  "name": "CARIAD, Inc.",
+  "matchedName": "CARIAD INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 9
+  }
+ },
+ "carlisle": {
+  "name": "Carlisle",
+  "matchedName": "CARLISLE LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "carnegie-mellon-university": {
+  "name": "Carnegie Mellon University",
+  "matchedName": "CARNEGIE MELLON UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 116,
+  "h1bFirstTime": 67,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 116,
+   "2023": 48
+  }
+ },
+ "carnival": {
+  "name": "Carnival Corporation",
+  "matchedName": "CARNIVAL CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 39,
+  "h1bFirstTime": 7,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 39,
+   "2023": 9
+  }
+ },
+ "carvana": {
+  "name": "Carvana",
+  "matchedName": "CARVANA LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 87,
+  "h1bFirstTime": 11,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 87,
+   "2023": 17
+  }
+ },
+ "caterpillar": {
+  "name": "Caterpillar",
+  "matchedName": "CATERPILLAR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 305,
+  "h1bFirstTime": 17,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 305,
+   "2023": 106
+  }
+ },
+ "cdk-global": {
+  "name": "CDK Global",
+  "matchedName": "CDK GLOBAL LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 48,
+  "h1bFirstTime": 13,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 48,
+   "2023": 11
+  }
+ },
+ "celestica": {
+  "name": "Celestica",
+  "matchedName": "CELESTICA LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "cell-signaling-technology": {
+  "name": "Cell Signaling Technology",
+  "matchedName": "CELL SIGNALING TECHNOLOGY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "celonis": {
+  "name": "Celonis",
+  "matchedName": "CELONIS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 4
+  }
+ },
+ "centralized-supply-chain-services": {
+  "name": "Centralized Supply Chain Services",
+  "matchedName": "CENTRALIZED SUPPLY CHAIN SERVICES LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "chatham-financial": {
+  "name": "Chatham Financial",
+  "matchedName": "CHATHAM FINANCIAL CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 4
+  }
+ },
+ "cheiron": {
+  "name": "Cheiron",
+  "matchedName": "CHEIRON INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "chewy": {
+  "name": "Chewy",
+  "matchedName": "CHEWY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 272,
+  "h1bFirstTime": 29,
+  "h1bDenials": 6,
+  "approvalsByYear": {
+   "2022": 272,
+   "2023": 90
+  }
+ },
+ "chobani": {
+  "name": "Chobani",
+  "matchedName": "CHOBANI LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 6
+  }
+ },
+ "chowbus": {
+  "name": "Chowbus",
+  "matchedName": "CHOWBUS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 3,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 3
+  }
+ },
+ "ciena": {
+  "name": "Ciena",
+  "matchedName": "CIENA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 9
+  }
+ },
+ "cirrus-logic": {
+  "name": "Cirrus Logic",
+  "matchedName": "CIRRUS LOGIC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 1
+  }
+ },
+ "city-of-philadelphia": {
+  "name": "City of Philadelphia",
+  "matchedName": "CITY OF PHILADELPHIA",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 6,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 2
+  }
+ },
+ "clasp": {
+  "name": "Clasp",
+  "matchedName": "CLASP",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "clearwater-analytics": {
+  "name": "Clearwater Analytics",
+  "matchedName": "CLEARWATER ANALYTICS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 10,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 4
+  }
+ },
+ "clickhouse": {
+  "name": "ClickHouse",
+  "matchedName": "CLICKHOUSE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "clinical-ink": {
+  "name": "Clinical Ink",
+  "matchedName": "CLINICAL INK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "cloudflare": {
+  "name": "Cloudflare",
+  "matchedName": "CLOUDFLARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 82,
+  "h1bFirstTime": 18,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 82,
+   "2023": 30
+  }
+ },
+ "cockroach-labs": {
+  "name": "Cockroach Labs",
+  "matchedName": "COCKROACH LABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "cognitiv": {
+  "name": "Cognitiv",
+  "matchedName": "COGNITIV CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "cohere-health": {
+  "name": "Cohere Health",
+  "matchedName": "COHERE HEALTH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "coherent": {
+  "name": "Coherent",
+  "matchedName": "COHERENT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "cohesity": {
+  "name": "Cohesity",
+  "matchedName": "COHESITY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 89,
+  "h1bFirstTime": 5,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 89,
+   "2023": 20
+  }
+ },
+ "coinbase": {
+  "name": "Coinbase",
+  "matchedName": "COINBASE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 247,
+  "h1bFirstTime": 43,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 247,
+   "2023": 44
+  }
+ },
+ "collabera": {
+  "name": "Collabera",
+  "matchedName": "COLLABERA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 150,
+  "h1bFirstTime": 36,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 150,
+   "2023": 63
+  }
+ },
+ "commonwealth-fusion-systems": {
+  "name": "Commonwealth Fusion Systems",
+  "matchedName": "COMMONWEALTH FUSION SYSTEMS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "commure": {
+  "name": "Commure",
+  "matchedName": "COMMURE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 3
+  }
+ },
+ "compassion-international": {
+  "name": "Compassion International",
+  "matchedName": "COMPASSION INTERNATIONAL",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "computershare": {
+  "name": "Computershare",
+  "matchedName": "COMPUTERSHARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "constant-contact": {
+  "name": "Constant Contact",
+  "matchedName": "CONSTANT CONTACT",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 7
+  }
+ },
+ "constellation-brands": {
+  "name": "Constellation Brands",
+  "matchedName": "CONSTELLATION BRANDS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 2
+  }
+ },
+ "consumer-reports": {
+  "name": "Consumer Reports",
+  "matchedName": "CONSUMER REPORTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 2
+  }
+ },
+ "conviva": {
+  "name": "Conviva",
+  "matchedName": "CONVIVA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 3
+  }
+ },
+ "copart": {
+  "name": "Copart",
+  "matchedName": "COPART INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 64,
+  "h1bFirstTime": 17,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 64,
+   "2023": 19
+  }
+ },
+ "corcept-therapeutics": {
+  "name": "Corcept Therapeutics",
+  "matchedName": "CORCEPT THERAPEUTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "corning": {
+  "name": "Corning",
+  "matchedName": "CORNING INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 21
+  }
+ },
+ "cotiviti": {
+  "name": "Cotiviti",
+  "matchedName": "COTIVITI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 73,
+  "h1bFirstTime": 7,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 73,
+   "2023": 28
+  }
+ },
+ "crane": {
+  "name": "Crane Co.",
+  "matchedName": "CRANE CO",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "cribl": {
+  "name": "Cribl",
+  "matchedName": "CRIBL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11,
+   "2023": 5
+  }
+ },
+ "cricut": {
+  "name": "Cricut",
+  "matchedName": "CRICUT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 2
+  }
+ },
+ "criteo": {
+  "name": "Criteo",
+  "matchedName": "CRITEO CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 3
+  }
+ },
+ "crosscountry-consulting": {
+  "name": "CrossCountry Consulting",
+  "matchedName": "CROSSCOUNTRY CONSULTING LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 2,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 2
+  }
+ },
+ "crowdstrike": {
+  "name": "CrowdStrike",
+  "matchedName": "CROWDSTRIKE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 64,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 64,
+   "2023": 35
+  }
+ },
+ "cummins": {
+  "name": "Cummins",
+  "matchedName": "CUMMINS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 672,
+  "h1bFirstTime": 161,
+  "h1bDenials": 8,
+  "approvalsByYear": {
+   "2022": 672,
+   "2023": 245
+  }
+ },
+ "cvent": {
+  "name": "Cvent",
+  "matchedName": "CVENT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 39,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 39,
+   "2023": 14
+  }
+ },
+ "cyvl": {
+  "name": "Cyvl",
+  "matchedName": "CYVL INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "d-matrix": {
+  "name": "d-Matrix",
+  "matchedName": "D MATRIX CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 1
+  }
+ },
+ "danaher": {
+  "name": "Danaher",
+  "matchedName": "DANAHER CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "databricks": {
+  "name": "Databricks",
+  "matchedName": "DATABRICKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 230,
+  "h1bFirstTime": 25,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 230,
+   "2023": 78
+  }
+ },
+ "datacor": {
+  "name": "Datacor",
+  "matchedName": "DATACOR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "datadog": {
+  "name": "Datadog",
+  "matchedName": "DATADOG INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 48,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 48,
+   "2023": 14
+  }
+ },
+ "dataiku": {
+  "name": "Dataiku",
+  "matchedName": "DATAIKU INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "datalab-usa": {
+  "name": "Datalab USA",
+  "matchedName": "DATALAB USA LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "datavisor": {
+  "name": "DataVisor",
+  "matchedName": "DATAVISOR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "deepgram": {
+  "name": "Deepgram",
+  "matchedName": "DEEPGRAM INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "delta-air-lines": {
+  "name": "Delta Air Lines",
+  "matchedName": "DELTA AIR LINES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 169,
+  "h1bFirstTime": 16,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 169,
+   "2023": 52
+  }
+ },
+ "deluxe": {
+  "name": "Deluxe",
+  "matchedName": "DELUXE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11,
+   "2023": 4
+  }
+ },
+ "deluxe-media": {
+  "name": "Deluxe Media",
+  "matchedName": "DELUXE MEDIA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "diamond-foundry": {
+  "name": "Diamond Foundry",
+  "matchedName": "DIAMOND FOUNDRY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "digicert": {
+  "name": "DigiCert",
+  "matchedName": "DIGICERT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 5
+  }
+ },
+ "direct-agents": {
+  "name": "Direct Agents",
+  "matchedName": "DIRECT AGENTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "direct-supply": {
+  "name": "Direct Supply",
+  "matchedName": "DIRECT SUPPLY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 3
+  }
+ },
+ "diversified-services-network": {
+  "name": "Diversified Services Network, Inc.",
+  "matchedName": "DIVERSIFIED SERVICES NETWORK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 3
+  }
+ },
+ "docusign": {
+  "name": "Docusign",
+  "matchedName": "DOCUSIGN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 212,
+  "h1bFirstTime": 15,
+  "h1bDenials": 5,
+  "approvalsByYear": {
+   "2022": 212,
+   "2023": 71
+  }
+ },
+ "dow-chemical-company": {
+  "name": "Dow Chemical Company",
+  "matchedName": "DOW CHEMICAL COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 2,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "draftkings": {
+  "name": "DraftKings",
+  "matchedName": "DRAFTKINGS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 30,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 30,
+   "2023": 22
+  }
+ },
+ "draper": {
+  "name": "Draper",
+  "matchedName": "DRAPER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "drivewealth": {
+  "name": "DriveWealth",
+  "matchedName": "DRIVEWEALTH LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 0,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2023": 0
+  }
+ },
+ "dropbox": {
+  "name": "Dropbox",
+  "matchedName": "DROPBOX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 178,
+  "h1bFirstTime": 10,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 178,
+   "2023": 33
+  }
+ },
+ "duetto-research": {
+  "name": "Duetto Research",
+  "matchedName": "DUETTO RESEARCH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "dunn-solutions-group": {
+  "name": "Dunn Solutions Group",
+  "matchedName": "DUNN SOLUTIONS GROUP INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "duolingo": {
+  "name": "Duolingo",
+  "matchedName": "DUOLINGO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 17,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 17,
+   "2023": 5
+  }
+ },
+ "e-source-companies": {
+  "name": "E Source Companies",
+  "matchedName": "E SOURCE COMPANIES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "eagle-seven": {
+  "name": "Eagle Seven",
+  "matchedName": "EAGLE SEVEN LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 0,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 0
+  }
+ },
+ "eai-technologies": {
+  "name": "EAi Technologies",
+  "matchedName": "EAI TECHNOLOGIES LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "eaton": {
+  "name": "Eaton",
+  "matchedName": "EATON CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 47,
+  "h1bFirstTime": 9,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 47,
+   "2023": 25
+  }
+ },
+ "ebay": {
+  "name": "eBay",
+  "matchedName": "EBAY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 638,
+  "h1bFirstTime": 148,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 638,
+   "2023": 314
+  }
+ },
+ "eclerx": {
+  "name": "eClerx",
+  "matchedName": "ECLERX LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 2
+  }
+ },
+ "ekimetrics": {
+  "name": "Ekimetrics",
+  "matchedName": "EKIMETRICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "electronic-arts": {
+  "name": "Electronic Arts",
+  "matchedName": "ELECTRONIC ARTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 154,
+  "h1bFirstTime": 47,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 154,
+   "2023": 33
+  }
+ },
+ "element-biosciences": {
+  "name": "Element Biosciences",
+  "matchedName": "ELEMENT BIOSCIENCES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 5,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 1
+  }
+ },
+ "elevance-health": {
+  "name": "Elevance Health",
+  "matchedName": "ELEVANCE HEALTH INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 320,
+  "h1bFirstTime": 5,
+  "h1bDenials": 8,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 320
+  }
+ },
+ "eluvio": {
+  "name": "Eluvio",
+  "matchedName": "ELUVIO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "ema": {
+  "name": "Ema",
+  "matchedName": "EMA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "emerson-electric": {
+  "name": "Emerson Electric",
+  "matchedName": "EMERSON ELECTRIC CO",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 1
+  }
+ },
+ "emory-university": {
+  "name": "Emory University",
+  "matchedName": "EMORY UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 230,
+  "h1bFirstTime": 106,
+  "h1bDenials": 8,
+  "approvalsByYear": {
+   "2022": 230,
+   "2023": 102
+  }
+ },
+ "engine": {
+  "name": "Engine",
+  "matchedName": "ENGINE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 1
+  }
+ },
+ "enovation-controls": {
+  "name": "Enovation Controls",
+  "matchedName": "ENOVATION CONTROLS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "ensono": {
+  "name": "Ensono",
+  "matchedName": "ENSONO LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 2,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 6
+  }
+ },
+ "entegris": {
+  "name": "Entegris",
+  "matchedName": "ENTEGRIS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 53,
+  "h1bFirstTime": 12,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 53,
+   "2023": 7
+  }
+ },
+ "entrupy": {
+  "name": "Entrupy",
+  "matchedName": "ENTRUPY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "entrust": {
+  "name": "Entrust",
+  "matchedName": "ENTRUST CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 3
+  }
+ },
+ "envoy": {
+  "name": "Envoy",
+  "matchedName": "ENVOY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 4
+  }
+ },
+ "epic-games": {
+  "name": "Epic Games",
+  "matchedName": "EPIC GAMES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 24,
+  "h1bFirstTime": 6,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 24,
+   "2023": 4
+  }
+ },
+ "equifax": {
+  "name": "Equifax",
+  "matchedName": "EQUIFAX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 276,
+  "h1bFirstTime": 15,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 276,
+   "2023": 102
+  }
+ },
+ "equinix": {
+  "name": "Equinix",
+  "matchedName": "EQUINIX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 120,
+  "h1bFirstTime": 10,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 120,
+   "2023": 47
+  }
+ },
+ "erp-analysts": {
+  "name": "ERP Analysts",
+  "matchedName": "ERP ANALYSTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 172,
+  "h1bFirstTime": 61,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 172,
+   "2023": 100
+  }
+ },
+ "everlaw": {
+  "name": "Everlaw",
+  "matchedName": "EVERLAW INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 1
+  }
+ },
+ "evolver": {
+  "name": "Evolver",
+  "matchedName": "EVOLVER LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 3
+  }
+ },
+ "exelixis": {
+  "name": "Exelixis",
+  "matchedName": "EXELIXIS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 25,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 25,
+   "2023": 11
+  }
+ },
+ "exiger": {
+  "name": "Exiger",
+  "matchedName": "EXIGER LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 1
+  }
+ },
+ "exponent": {
+  "name": "Exponent",
+  "matchedName": "EXPONENT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11
+  }
+ },
+ "fairlife": {
+  "name": "fairlife",
+  "matchedName": "FAIRLIFE LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "fanduel": {
+  "name": "FanDuel",
+  "matchedName": "FANDUEL INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "fannie-mae": {
+  "name": "Fannie Mae",
+  "matchedName": "FANNIE MAE",
+  "h1bYear": 2022,
+  "h1bApprovals": 38,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 38,
+   "2023": 28
+  }
+ },
+ "farm-credit-bank-of-texas": {
+  "name": "Farm Credit Bank of Texas",
+  "matchedName": "FARM CREDIT BANK OF TEXAS",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 2
+  }
+ },
+ "federal-home-loan-bank-of-dallas": {
+  "name": "Federal Home Loan Bank of Dallas",
+  "matchedName": "FEDERAL HOME LOAN BANK OF DALLAS",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "federal-home-loan-bank-of-des-moines": {
+  "name": "Federal Home Loan Bank of Des Moines",
+  "matchedName": "FEDERAL HOME LOAN BANK OF DES MOINES",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 1
+  }
+ },
+ "federal-home-loan-bank-of-indianapolis": {
+  "name": "Federal Home Loan Bank of Indianapolis",
+  "matchedName": "FEDERAL HOME LOAN BANK OF INDIANAPOLIS",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "fidelity-investments": {
+  "name": "Fidelity Investments",
+  "matchedName": "FIDELITY INVESTMENTS",
+  "h1bYear": 2022,
+  "h1bApprovals": 1585,
+  "h1bFirstTime": 87,
+  "h1bDenials": 24,
+  "approvalsByYear": {
+   "2022": 1585,
+   "2023": 694
+  }
+ },
+ "figma": {
+  "name": "Figma",
+  "matchedName": "FIGMA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 29,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 29,
+   "2023": 10
+  }
+ },
+ "filevine": {
+  "name": "Filevine",
+  "matchedName": "FILEVINE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "flagship-pioneering": {
+  "name": "Flagship Pioneering, Inc.",
+  "matchedName": "FLAGSHIP PIONEERING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 2
+  }
+ },
+ "flatiron-health": {
+  "name": "Flatiron Health",
+  "matchedName": "FLATIRON HEALTH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 25,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 25,
+   "2023": 9
+  }
+ },
+ "flexcompute": {
+  "name": "Flexcompute Inc.",
+  "matchedName": "FLEXCOMPUTE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "flexport": {
+  "name": "Flexport",
+  "matchedName": "FLEXPORT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 88,
+  "h1bFirstTime": 20,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 88,
+   "2023": 39
+  }
+ },
+ "flywire": {
+  "name": "Flywire",
+  "matchedName": "FLYWIRE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 2
+  }
+ },
+ "focal-systems": {
+  "name": "Focal Systems",
+  "matchedName": "FOCAL SYSTEMS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "ford-motor-company": {
+  "name": "Ford Motor Company",
+  "matchedName": "FORD MOTOR COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 886,
+  "h1bFirstTime": 59,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 886,
+   "2023": 262
+  }
+ },
+ "formlabs": {
+  "name": "Formlabs",
+  "matchedName": "FORMLABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 1
+  }
+ },
+ "fortinet": {
+  "name": "Fortinet",
+  "matchedName": "FORTINET INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 179,
+  "h1bFirstTime": 39,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 179,
+   "2023": 66
+  }
+ },
+ "fortive": {
+  "name": "Fortive",
+  "matchedName": "FORTIVE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "fourkites": {
+  "name": "FourKites",
+  "matchedName": "FOURKITES INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "framatome": {
+  "name": "Framatome",
+  "matchedName": "FRAMATOME INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "frec-markets": {
+  "name": "Frec Markets, Inc.",
+  "matchedName": "FREC MARKETS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "freshworks": {
+  "name": "Freshworks",
+  "matchedName": "FRESHWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 16
+  }
+ },
+ "frontier-technology": {
+  "name": "Frontier Technology",
+  "matchedName": "FRONTIER TECHNOLOGY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "fullstory": {
+  "name": "FullStory",
+  "matchedName": "FULLSTORY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 2
+  }
+ },
+ "future-technologies": {
+  "name": "Future Technologies",
+  "matchedName": "FUTURE TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "gallup": {
+  "name": "Gallup",
+  "matchedName": "GALLUP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 4
+  }
+ },
+ "gartner": {
+  "name": "Gartner",
+  "matchedName": "GARTNER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 60,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 60,
+   "2023": 30
+  }
+ },
+ "gauntlet-networks": {
+  "name": "Gauntlet Networks",
+  "matchedName": "GAUNTLET NETWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "gecko-robotics": {
+  "name": "Gecko Robotics",
+  "matchedName": "GECKO ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "gelber-group": {
+  "name": "Gelber Group",
+  "matchedName": "GELBER GROUP LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "genentech": {
+  "name": "Genentech",
+  "matchedName": "GENENTECH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 143,
+  "h1bFirstTime": 62,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 143,
+   "2023": 43
+  }
+ },
+ "general-dynamics-information-technology": {
+  "name": "General Dynamics Information Technology",
+  "matchedName": "GENERAL DYNAMICS INFORMATION TECHNOLOGY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 16,
+   "2023": 12
+  }
+ },
+ "generate-capital": {
+  "name": "Generate Capital",
+  "matchedName": "GENERATE CAPITAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "gentex": {
+  "name": "Gentex",
+  "matchedName": "GENTEX CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "genuine-parts-company": {
+  "name": "Genuine Parts Company",
+  "matchedName": "GENUINE PARTS COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 37,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 37,
+   "2023": 26
+  }
+ },
+ "geosyntec-consultants": {
+  "name": "Geosyntec Consultants",
+  "matchedName": "GEOSYNTEC CONSULTANTS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 3
+  }
+ },
+ "geotab": {
+  "name": "Geotab",
+  "matchedName": "GEOTAB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "ghd": {
+  "name": "GHD",
+  "matchedName": "GHD INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "global-lending-services": {
+  "name": "Global Lending Services",
+  "matchedName": "GLOBAL LENDING SERVICES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 1
+  }
+ },
+ "globus-medical": {
+  "name": "Globus Medical",
+  "matchedName": "GLOBUS MEDICAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 3
+  }
+ },
+ "glydways": {
+  "name": "Glydways",
+  "matchedName": "GLYDWAYS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "gofundme": {
+  "name": "GoFundMe",
+  "matchedName": "GOFUNDME INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11
+  }
+ },
+ "google": {
+  "name": "Google",
+  "matchedName": "GOOGLE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8438,
+  "h1bFirstTime": 1562,
+  "h1bDenials": 89,
+  "approvalsByYear": {
+   "2022": 8438,
+   "2023": 2460
+  }
+ },
+ "gotion": {
+  "name": "Gotion, Inc.",
+  "matchedName": "GOTION INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 6
+  }
+ },
+ "grail": {
+  "name": "GRAIL",
+  "matchedName": "GRAIL LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 9
+  }
+ },
+ "granite-construction": {
+  "name": "Granite Construction",
+  "matchedName": "GRANITE CONSTRUCTION CO",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "graphcore": {
+  "name": "Graphcore",
+  "matchedName": "GRAPHCORE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "graymatter-robotics": {
+  "name": "GrayMatter Robotics",
+  "matchedName": "GRAYMATTER ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "great-american-insurance-company": {
+  "name": "Great American Insurance Company",
+  "matchedName": "GREAT AMERICAN INSURANCE COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 25,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 25,
+   "2023": 10
+  }
+ },
+ "guidepoint-security": {
+  "name": "GuidePoint Security",
+  "matchedName": "GUIDEPOINT SECURITY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "gusto": {
+  "name": "Gusto, Inc.",
+  "matchedName": "GUSTO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 35,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 35,
+   "2023": 7
+  }
+ },
+ "harvard-university": {
+  "name": "Harvard University",
+  "matchedName": "HARVARD UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 218,
+  "h1bFirstTime": 140,
+  "h1bDenials": 5,
+  "approvalsByYear": {
+   "2022": 218,
+   "2023": 73
+  }
+ },
+ "haskell": {
+  "name": "Haskell",
+  "matchedName": "HASKELL",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 4
+  }
+ },
+ "hd-supply": {
+  "name": "HD Supply",
+  "matchedName": "HD SUPPLY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 4
+  }
+ },
+ "heartflow": {
+  "name": "Heartflow",
+  "matchedName": "HEARTFLOW INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 1
+  }
+ },
+ "hex-technologies": {
+  "name": "Hex Technologies",
+  "matchedName": "HEX TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "highbeam": {
+  "name": "Highbeam",
+  "matchedName": "HIGHBEAM INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "highmark-health": {
+  "name": "Highmark Health",
+  "matchedName": "HIGHMARK HEALTH",
+  "h1bYear": 2022,
+  "h1bApprovals": 65,
+  "h1bFirstTime": 6,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 65,
+   "2023": 27
+  }
+ },
+ "hinge-health": {
+  "name": "Hinge Health",
+  "matchedName": "HINGE HEALTH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 6
+  }
+ },
+ "hiya": {
+  "name": "Hiya",
+  "matchedName": "HIYA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "hntb": {
+  "name": "HNTB",
+  "matchedName": "HNTB CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 10
+  }
+ },
+ "hologic": {
+  "name": "Hologic",
+  "matchedName": "HOLOGIC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 3
+  }
+ },
+ "horizon-industries": {
+  "name": "Horizon Industries",
+  "matchedName": "HORIZON INDUSTRIES LIMITED",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "horizon-media": {
+  "name": "Horizon media",
+  "matchedName": "HORIZON MEDIA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 30,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 30
+  }
+ },
+ "hp": {
+  "name": "HP Inc.",
+  "matchedName": "HP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 130,
+  "h1bFirstTime": 28,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 130,
+   "2023": 37
+  }
+ },
+ "hudson-river-trading": {
+  "name": "Hudson River Trading",
+  "matchedName": "HUDSON RIVER TRADING LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 21,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 21,
+   "2023": 8
+  }
+ },
+ "humanscale": {
+  "name": "Humanscale",
+  "matchedName": "HUMANSCALE CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 2
+  }
+ },
+ "hunt-oil-company": {
+  "name": "Hunt Oil Company",
+  "matchedName": "HUNT OIL COMPANY",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "hunter-douglas": {
+  "name": "Hunter Douglas",
+  "matchedName": "HUNTER DOUGLAS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 5
+  }
+ },
+ "ibotta": {
+  "name": "ibotta",
+  "matchedName": "IBOTTA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 3
+  }
+ },
+ "idexcel": {
+  "name": "idexcel",
+  "matchedName": "IDEXCEL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 129,
+  "h1bFirstTime": 67,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 129,
+   "2023": 53
+  }
+ },
+ "illinois-tool-works": {
+  "name": "Illinois Tool Works",
+  "matchedName": "ILLINOIS TOOL WORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 29,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 29,
+   "2023": 10
+  }
+ },
+ "illumio": {
+  "name": "Illumio",
+  "matchedName": "ILLUMIO INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 13
+  }
+ },
+ "imanage": {
+  "name": "iManage",
+  "matchedName": "IMANAGE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 2
+  }
+ },
+ "informed": {
+  "name": "Informed",
+  "matchedName": "INFORMED INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 4
+  }
+ },
+ "insurify": {
+  "name": "Insurify",
+  "matchedName": "INSURIFY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "intel": {
+  "name": "Intel",
+  "matchedName": "INTEL CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 3646,
+  "h1bFirstTime": 861,
+  "h1bDenials": 90,
+  "approvalsByYear": {
+   "2022": 3646,
+   "2023": 1112
+  }
+ },
+ "interactive-brokers": {
+  "name": "Interactive Brokers",
+  "matchedName": "INTERACTIVE BROKERS CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 4
+  }
+ },
+ "international-rescue-committee": {
+  "name": "International Rescue Committee",
+  "matchedName": "INTERNATIONAL RESCUE COMMITTEE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 10
+  }
+ },
+ "intersystems": {
+  "name": "InterSystems",
+  "matchedName": "INTERSYSTEMS CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 19,
+   "2023": 6
+  }
+ },
+ "intrepid-control-systems": {
+  "name": "Intrepid Control Systems",
+  "matchedName": "INTREPID CONTROL SYSTEMS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "intuit": {
+  "name": "Intuit",
+  "matchedName": "INTUIT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 799,
+  "h1bFirstTime": 124,
+  "h1bDenials": 5,
+  "approvalsByYear": {
+   "2022": 799,
+   "2023": 264
+  }
+ },
+ "invenergy": {
+  "name": "Invenergy",
+  "matchedName": "INVENERGY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 3
+  }
+ },
+ "ionq": {
+  "name": "IonQ",
+  "matchedName": "IONQ INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "irhythm-technologies": {
+  "name": "iRhythm Technologies",
+  "matchedName": "IRHYTHM TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 6
+  }
+ },
+ "isoftstone": {
+  "name": "iSoftStone",
+  "matchedName": "ISOFTSTONE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11
+  }
+ },
+ "ivalua": {
+  "name": "Ivalua",
+  "matchedName": "IVALUA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 29,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 29,
+   "2023": 2
+  }
+ },
+ "ivy-tech-community-college": {
+  "name": "Ivy Tech Community College",
+  "matchedName": "IVY TECH COMMUNITY COLLEGE",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 6
+  }
+ },
+ "ixl-learning": {
+  "name": "IXL Learning",
+  "matchedName": "IXL LEARNING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 5
+  }
+ },
+ "jabil": {
+  "name": "Jabil",
+  "matchedName": "JABIL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 49,
+  "h1bFirstTime": 16,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 49,
+   "2023": 20
+  }
+ },
+ "january": {
+  "name": "January",
+  "matchedName": "JANUARY, INC.",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "johnson-controls": {
+  "name": "Johnson Controls",
+  "matchedName": "JOHNSON CONTROLS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 76,
+  "h1bFirstTime": 11,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 76,
+   "2023": 28
+  }
+ },
+ "jumio": {
+  "name": "Jumio",
+  "matchedName": "JUMIO CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 1
+  }
+ },
+ "justworks": {
+  "name": "Justworks",
+  "matchedName": "JUSTWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 6
+  }
+ },
+ "kairos-power": {
+  "name": "Kairos Power",
+  "matchedName": "KAIROS POWER LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "kalshi": {
+  "name": "Kalshi",
+  "matchedName": "KALSHI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "keyfactor": {
+  "name": "Keyfactor, Inc.",
+  "matchedName": "KEYFACTOR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "keysight-technologies": {
+  "name": "Keysight Technologies",
+  "matchedName": "KEYSIGHT TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 73,
+  "h1bFirstTime": 11,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 73,
+   "2023": 26
+  }
+ },
+ "kikoff": {
+  "name": "Kikoff",
+  "matchedName": "KIKOFF INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "kinaxis": {
+  "name": "Kinaxis",
+  "matchedName": "KINAXIS CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 4
+  }
+ },
+ "kinder-morgan": {
+  "name": "Kinder Morgan",
+  "matchedName": "KINDER MORGAN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "kitware": {
+  "name": "Kitware",
+  "matchedName": "KITWARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6
+  }
+ },
+ "kla": {
+  "name": "KLA",
+  "matchedName": "KLA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 284,
+  "h1bFirstTime": 102,
+  "h1bDenials": 9,
+  "approvalsByYear": {
+   "2022": 284,
+   "2023": 85
+  }
+ },
+ "klaviyo": {
+  "name": "Klaviyo",
+  "matchedName": "KLAVIYO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 10
+  }
+ },
+ "knowbe4": {
+  "name": "KnowBe4",
+  "matchedName": "KNOWBE4 INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "koddi": {
+  "name": "Koddi",
+  "matchedName": "KODDI INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "kognitos": {
+  "name": "Kognitos",
+  "matchedName": "KOGNITOS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "kong": {
+  "name": "Kong",
+  "matchedName": "KONG INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 2
+  }
+ },
+ "kontoor-brands": {
+  "name": "Kontoor Brands",
+  "matchedName": "KONTOOR BRANDS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "kpler": {
+  "name": "Kpler",
+  "matchedName": "KPLER INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "ksb": {
+  "name": "KSB",
+  "matchedName": "KSB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "kyowa-kirin": {
+  "name": "Kyowa Kirin",
+  "matchedName": "KYOWA KIRIN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "l3harris-technologies": {
+  "name": "L3Harris Technologies",
+  "matchedName": "L3HARRIS TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "labelbox": {
+  "name": "Labelbox",
+  "matchedName": "LABELBOX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 3
+  }
+ },
+ "laborie-medical-technologies": {
+  "name": "Laborie Medical Technologies",
+  "matchedName": "LABORIE MEDICAL TECHNOLOGIES CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "lambda": {
+  "name": "Lambda",
+  "matchedName": "LAMBDA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "lands-end": {
+  "name": "Lands' End",
+  "matchedName": "LANDS END INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 7
+  }
+ },
+ "langan-engineering-and-environmental-services": {
+  "name": "Langan Engineering & Environmental Services",
+  "matchedName": "LANGAN ENGINEERING AND ENVIRONMENTAL SERVICES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 4
+  }
+ },
+ "latitude-ai": {
+  "name": "Latitude AI",
+  "matchedName": "LATITUDE AI LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "lattice-semiconductor": {
+  "name": "Lattice Semiconductor",
+  "matchedName": "LATTICE SEMICONDUCTOR CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 3
+  }
+ },
+ "leidos": {
+  "name": "Leidos",
+  "matchedName": "LEIDOS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 53,
+  "h1bFirstTime": 11,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 53,
+   "2023": 26
+  }
+ },
+ "lendbuzz": {
+  "name": "Lendbuzz",
+  "matchedName": "LENDBUZZ INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "lennox-international": {
+  "name": "Lennox International",
+  "matchedName": "LENNOX INTERNATIONAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 10,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 14
+  }
+ },
+ "leolabs": {
+  "name": "LeoLabs, Inc.",
+  "matchedName": "LEOLABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "lexisnexis-risk-solutions": {
+  "name": "LexisNexis Risk Solutions",
+  "matchedName": "LEXISNEXIS RISK SOLUTIONS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 27
+  }
+ },
+ "liberty-global": {
+  "name": "Liberty Global",
+  "matchedName": "LIBERTY GLOBAL INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "life-time": {
+  "name": "Life Time",
+  "matchedName": "LIFE TIME INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "lightmatter": {
+  "name": "Lightmatter",
+  "matchedName": "LIGHTMATTER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "lilly-usa": {
+  "name": "Lilly USA",
+  "matchedName": "LILLY USA LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "lilt": {
+  "name": "Lilt",
+  "matchedName": "LILT INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 0,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2023": 0
+  }
+ },
+ "linkedin": {
+  "name": "LinkedIn",
+  "matchedName": "LINKEDIN CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1383,
+  "h1bFirstTime": 177,
+  "h1bDenials": 17,
+  "approvalsByYear": {
+   "2022": 1383,
+   "2023": 254
+  }
+ },
+ "littelfuse": {
+  "name": "Littelfuse",
+  "matchedName": "LITTELFUSE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 2
+  }
+ },
+ "logitech": {
+  "name": "Logitech",
+  "matchedName": "LOGITECH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 36,
+  "h1bFirstTime": 7,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 36,
+   "2023": 19
+  }
+ },
+ "lovelytics": {
+  "name": "Lovelytics",
+  "matchedName": "LOVELYTICS, LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "lucid-software": {
+  "name": "Lucid Software",
+  "matchedName": "LUCID SOFTWARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 3
+  }
+ },
+ "lyft": {
+  "name": "Lyft",
+  "matchedName": "LYFT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 249,
+  "h1bFirstTime": 38,
+  "h1bDenials": 6,
+  "approvalsByYear": {
+   "2022": 249,
+   "2023": 99
+  }
+ },
+ "mark43": {
+  "name": "Mark43",
+  "matchedName": "MARK43 INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "markem-imaje": {
+  "name": "Markem-Imaje",
+  "matchedName": "MARKEM-IMAJE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "marlabs": {
+  "name": "Marlabs Inc",
+  "matchedName": "MARLABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 265,
+  "h1bFirstTime": 118,
+  "h1bDenials": 7,
+  "approvalsByYear": {
+   "2022": 265,
+   "2023": 71
+  }
+ },
+ "martin-sprocket-and-gear": {
+  "name": "Martin Sprocket & Gear",
+  "matchedName": "MARTIN SPROCKET & GEAR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 0
+  }
+ },
+ "mass-general-brigham": {
+  "name": "Mass General Brigham",
+  "matchedName": "MASS GENERAL BRIGHAM INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 70,
+  "h1bFirstTime": 18,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 70,
+   "2023": 10
+  }
+ },
+ "massey-services": {
+  "name": "Massey Services",
+  "matchedName": "MASSEY SERVICES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "mastercontrol": {
+  "name": "MasterControl",
+  "matchedName": "MASTERCONTROL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "maven": {
+  "name": "Maven",
+  "matchedName": "MAVEN INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "may-mobility": {
+  "name": "May Mobility",
+  "matchedName": "MAY MOBILITY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 7
+  }
+ },
+ "mayo-clinic": {
+  "name": "Mayo Clinic",
+  "matchedName": "MAYO CLINIC",
+  "h1bYear": 2022,
+  "h1bApprovals": 403,
+  "h1bFirstTime": 242,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 403,
+   "2023": 182
+  }
+ },
+ "mcwane": {
+  "name": "McWane, Inc.",
+  "matchedName": "MCWANE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "medpace": {
+  "name": "Medpace",
+  "matchedName": "MEDPACE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 30,
+  "h1bFirstTime": 16,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 30,
+   "2023": 6
+  }
+ },
+ "medra": {
+  "name": "Medra",
+  "matchedName": "MEDRA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "melaleuca": {
+  "name": "Melaleuca",
+  "matchedName": "MELALEUCA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 3
+  }
+ },
+ "memx": {
+  "name": "MEMX",
+  "matchedName": "MEMX LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "mercer-university": {
+  "name": "Mercer University",
+  "matchedName": "MERCER UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 6
+  }
+ },
+ "meter": {
+  "name": "Meter",
+  "matchedName": "METER INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "meyer-distributing": {
+  "name": "Meyer Distributing",
+  "matchedName": "MEYER DISTRIBUTING INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "michaels-stores": {
+  "name": "Michaels Stores",
+  "matchedName": "MICHAELS STORES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 71,
+  "h1bFirstTime": 28,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 71,
+   "2023": 24
+  }
+ },
+ "microchip-technology": {
+  "name": "Microchip Technology",
+  "matchedName": "MICROCHIP TECHNOLOGY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 104,
+  "h1bFirstTime": 35,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 104,
+   "2023": 39
+  }
+ },
+ "micron-technology": {
+  "name": "Micron Technology",
+  "matchedName": "MICRON TECHNOLOGY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 420,
+  "h1bFirstTime": 135,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 420,
+   "2023": 69
+  }
+ },
+ "microsoft": {
+  "name": "Microsoft",
+  "matchedName": "MICROSOFT CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 7209,
+  "h1bFirstTime": 1008,
+  "h1bDenials": 74,
+  "approvalsByYear": {
+   "2022": 7209,
+   "2023": 2066
+  }
+ },
+ "midland-states-bank": {
+  "name": "Midland States Bank",
+  "matchedName": "MIDLAND STATES BANK",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "millerknoll": {
+  "name": "MillerKnoll",
+  "matchedName": "MILLERKNOLL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "milliman": {
+  "name": "Milliman",
+  "matchedName": "MILLIMAN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 13
+  }
+ },
+ "mirantis": {
+  "name": "Mirantis",
+  "matchedName": "MIRANTIS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 1
+  }
+ },
+ "mizuho-securities-usa": {
+  "name": "Mizuho Securities USA",
+  "matchedName": "MIZUHO SECURITIES USA LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 19,
+   "2023": 6
+  }
+ },
+ "molina-healthcare": {
+  "name": "Molina Healthcare",
+  "matchedName": "MOLINA HEALTHCARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 32,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 32,
+   "2023": 17
+  }
+ },
+ "moloco": {
+  "name": "Moloco",
+  "matchedName": "MOLOCO INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 11
+  }
+ },
+ "mongodb": {
+  "name": "MongoDB",
+  "matchedName": "MONGODB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 76,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 76,
+   "2023": 30
+  }
+ },
+ "moog": {
+  "name": "Moog",
+  "matchedName": "MOOG INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "morningstar": {
+  "name": "Morningstar",
+  "matchedName": "MORNINGSTAR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 22
+  }
+ },
+ "motorola-solutions": {
+  "name": "Motorola Solutions",
+  "matchedName": "MOTOROLA SOLUTIONS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 127,
+  "h1bFirstTime": 37,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 127,
+   "2023": 64
+  }
+ },
+ "mott-macdonald": {
+  "name": "Mott MacDonald",
+  "matchedName": "MOTT MACDONALD INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "mozilla": {
+  "name": "Mozilla",
+  "matchedName": "MOZILLA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "multi-media": {
+  "name": "Multi Media LLC",
+  "matchedName": "MULTI MEDIA LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "muon-space": {
+  "name": "Muon Space",
+  "matchedName": "MUON SPACE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "nasdaq": {
+  "name": "Nasdaq",
+  "matchedName": "NASDAQ INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 3
+  }
+ },
+ "natera": {
+  "name": "Natera",
+  "matchedName": "NATERA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 69,
+  "h1bFirstTime": 23,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 69,
+   "2023": 12
+  }
+ },
+ "nationsbenefits": {
+  "name": "NationsBenefits",
+  "matchedName": "NATIONSBENEFITS LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "ncr": {
+  "name": "NCR",
+  "matchedName": "NCR CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 141,
+  "h1bFirstTime": 69,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 141,
+   "2023": 36
+  }
+ },
+ "neptune-medical": {
+  "name": "Neptune Medical",
+  "matchedName": "NEPTUNE MEDICAL",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "netapp": {
+  "name": "NetApp",
+  "matchedName": "NETAPP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 219,
+  "h1bFirstTime": 37,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 219,
+   "2023": 54
+  }
+ },
+ "netflix": {
+  "name": "Netflix",
+  "matchedName": "NETFLIX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 233,
+  "h1bFirstTime": 19,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 233,
+   "2023": 80
+  }
+ },
+ "netradyne": {
+  "name": "Netradyne",
+  "matchedName": "NETRADYNE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "neuralink": {
+  "name": "Neuralink",
+  "matchedName": "NEURALINK CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 2
+  }
+ },
+ "neurocrine-biosciences": {
+  "name": "Neurocrine Biosciences",
+  "matchedName": "NEUROCRINE BIOSCIENCES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "newrez": {
+  "name": "Newrez",
+  "matchedName": "NEWREZ LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 19
+  }
+ },
+ "nexla": {
+  "name": "Nexla",
+  "matchedName": "NEXLA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "nextdoor": {
+  "name": "Nextdoor",
+  "matchedName": "NEXTDOOR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 33,
+  "h1bFirstTime": 3,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 33,
+   "2023": 14
+  }
+ },
+ "nike": {
+  "name": "Nike",
+  "matchedName": "NIKE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 373,
+  "h1bFirstTime": 30,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 373,
+   "2023": 111
+  }
+ },
+ "nimble-robotics": {
+  "name": "Nimble Robotics",
+  "matchedName": "NIMBLE ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13
+  }
+ },
+ "nordson": {
+  "name": "Nordson",
+  "matchedName": "NORDSON CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "northeastern-university": {
+  "name": "Northeastern University",
+  "matchedName": "NORTHEASTERN UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 103,
+  "h1bFirstTime": 62,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 103,
+   "2023": 37
+  }
+ },
+ "northwestern-memorial-healthcare": {
+  "name": "Northwestern Memorial Healthcare",
+  "matchedName": "NORTHWESTERN MEMORIAL HEALTHCARE",
+  "h1bYear": 2022,
+  "h1bApprovals": 64,
+  "h1bFirstTime": 22,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 64,
+   "2023": 43
+  }
+ },
+ "novelis": {
+  "name": "Novelis",
+  "matchedName": "NOVELIS CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 31,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 31,
+   "2023": 11
+  }
+ },
+ "nuro": {
+  "name": "Nuro",
+  "matchedName": "NURO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 122,
+  "h1bFirstTime": 34,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 122,
+   "2023": 15
+  }
+ },
+ "nvidia": {
+  "name": "NVIDIA",
+  "matchedName": "NVIDIA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1132,
+  "h1bFirstTime": 284,
+  "h1bDenials": 9,
+  "approvalsByYear": {
+   "2022": 1132,
+   "2023": 394
+  }
+ },
+ "obsidian-entertainment": {
+  "name": "Obsidian Entertainment",
+  "matchedName": "OBSIDIAN ENTERTAINMENT INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 2
+  }
+ },
+ "oclc": {
+  "name": "OCLC",
+  "matchedName": "OCLC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 36,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 36,
+   "2023": 20
+  }
+ },
+ "odoo": {
+  "name": "Odoo",
+  "matchedName": "ODOO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 9,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 2
+  }
+ },
+ "omni-design-technologies": {
+  "name": "Omni Design Technologies",
+  "matchedName": "OMNI DESIGN TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "omya": {
+  "name": "Omya",
+  "matchedName": "OMYA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 1
+  }
+ },
+ "onapsis": {
+  "name": "Onapsis",
+  "matchedName": "ONAPSIS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "one-finance": {
+  "name": "ONE Finance",
+  "matchedName": "ONE FINANCE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "onto-innovation": {
+  "name": "Onto Innovation",
+  "matchedName": "ONTO INNOVATION INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 16
+  }
+ },
+ "opengov": {
+  "name": "OpenGov",
+  "matchedName": "OPENGOV INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 4
+  }
+ },
+ "optisigns": {
+  "name": "OptiSigns Inc.",
+  "matchedName": "OPTISIGNS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "orbis": {
+  "name": "Orbis",
+  "matchedName": "ORBIS, INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 3
+  }
+ },
+ "oregon-state-university": {
+  "name": "Oregon State University",
+  "matchedName": "OREGON STATE UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 68,
+  "h1bFirstTime": 44,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 68,
+   "2023": 23
+  }
+ },
+ "oshkosh": {
+  "name": "Oshkosh",
+  "matchedName": "OSHKOSH CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "otter-ai": {
+  "name": "Otter.ai",
+  "matchedName": "OTTER AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 1
+  }
+ },
+ "our-next-energy": {
+  "name": "Our Next Energy",
+  "matchedName": "OUR NEXT ENERGY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 9
+  }
+ },
+ "paccar": {
+  "name": "Paccar",
+  "matchedName": "PACCAR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 51,
+  "h1bFirstTime": 8,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 51,
+   "2023": 17
+  }
+ },
+ "pagerduty": {
+  "name": "PagerDuty",
+  "matchedName": "PAGERDUTY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 2,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 1
+  }
+ },
+ "palo-alto-networks": {
+  "name": "Palo Alto Networks",
+  "matchedName": "PALO ALTO NETWORKS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 478,
+  "h1bFirstTime": 62,
+  "h1bDenials": 9,
+  "approvalsByYear": {
+   "2022": 478,
+   "2023": 168
+  }
+ },
+ "par-tech": {
+  "name": "PAR Tech",
+  "matchedName": "PAR TECH INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "parallel-systems": {
+  "name": "Parallel Systems",
+  "matchedName": "PARALLEL SYSTEMS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "parallel-wireless": {
+  "name": "Parallel Wireless",
+  "matchedName": "PARALLEL WIRELESS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 1
+  }
+ },
+ "parspec": {
+  "name": "Parspec",
+  "matchedName": "PARSPEC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "path-robotics": {
+  "name": "Path Robotics",
+  "matchedName": "PATH ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 7,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 11,
+   "2023": 2
+  }
+ },
+ "pathai": {
+  "name": "PathAI",
+  "matchedName": "PATHAI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 10,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 5
+  }
+ },
+ "patreon": {
+  "name": "Patreon",
+  "matchedName": "PATREON INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 17,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 17,
+   "2023": 5
+  }
+ },
+ "pattern": {
+  "name": "Pattern",
+  "matchedName": "PATTERN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "paypal": {
+  "name": "PayPal",
+  "matchedName": "PAYPAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 845,
+  "h1bFirstTime": 140,
+  "h1bDenials": 11,
+  "approvalsByYear": {
+   "2022": 845,
+   "2023": 332
+  }
+ },
+ "pdt-partners": {
+  "name": "PDT Partners",
+  "matchedName": "PDT PARTNERS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "pella": {
+  "name": "Pella",
+  "matchedName": "PELLA CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 8
+  }
+ },
+ "penumbra": {
+  "name": "Penumbra Inc",
+  "matchedName": "PENUMBRA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 32,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 32,
+   "2023": 8
+  }
+ },
+ "perry-homes": {
+  "name": "Perry Homes",
+  "matchedName": "PERRY HOMES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "personalis": {
+  "name": "Personalis, Inc",
+  "matchedName": "PERSONALIS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 3
+  }
+ },
+ "pfizer": {
+  "name": "Pfizer",
+  "matchedName": "PFIZER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 57,
+  "h1bFirstTime": 21,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 57,
+   "2023": 9
+  }
+ },
+ "pharo-management": {
+  "name": "Pharo Management",
+  "matchedName": "PHARO MANAGEMENT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "phihong-usa": {
+  "name": "PHIHONG USA",
+  "matchedName": "PHIHONG USA CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6
+  }
+ },
+ "ping-identity": {
+  "name": "Ping Identity",
+  "matchedName": "PING IDENTITY CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "pinterest": {
+  "name": "Pinterest",
+  "matchedName": "PINTEREST INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 290,
+  "h1bFirstTime": 44,
+  "h1bDenials": 11,
+  "approvalsByYear": {
+   "2022": 290,
+   "2023": 53
+  }
+ },
+ "plaid": {
+  "name": "Plaid",
+  "matchedName": "PLAID INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 64,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 64,
+   "2023": 9
+  }
+ },
+ "planetart": {
+  "name": "PlanetArt",
+  "matchedName": "PLANETART LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "planview": {
+  "name": "Planview",
+  "matchedName": "PLANVIEW INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "plexus": {
+  "name": "Plexus",
+  "matchedName": "PLEXUS CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "plusai": {
+  "name": "PlusAI",
+  "matchedName": "PLUSAI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 26,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 26,
+   "2023": 3
+  }
+ },
+ "pony-ai": {
+  "name": "pony.ai",
+  "matchedName": "PONY AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 33,
+  "h1bFirstTime": 13,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 33,
+   "2023": 2
+  }
+ },
+ "poshmark": {
+  "name": "Poshmark",
+  "matchedName": "POSHMARK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 21,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 21,
+   "2023": 3
+  }
+ },
+ "postman": {
+  "name": "Postman",
+  "matchedName": "POSTMAN INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 4
+  }
+ },
+ "powerschool-group": {
+  "name": "PowerSchool Group",
+  "matchedName": "POWERSCHOOL GROUP LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 8,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 5
+  }
+ },
+ "pq": {
+  "name": "PQ ",
+  "matchedName": "PQ CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "pride-mobility-products": {
+  "name": "Pride Mobility Products",
+  "matchedName": "PRIDE MOBILITY PRODUCTS CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "proconex": {
+  "name": "Proconex",
+  "matchedName": "PROCONEX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "promega": {
+  "name": "Promega",
+  "matchedName": "PROMEGA CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "proofpoint": {
+  "name": "Proofpoint",
+  "matchedName": "PROOFPOINT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 79,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 79,
+   "2023": 24
+  }
+ },
+ "protective-life": {
+  "name": "Protective Life",
+  "matchedName": "PROTECTIVE LIFE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "psiquantum": {
+  "name": "PsiQuantum",
+  "matchedName": "PSIQUANTUM CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "ptc": {
+  "name": "PTC",
+  "matchedName": "PTC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 61,
+  "h1bFirstTime": 20,
+  "h1bDenials": 6,
+  "approvalsByYear": {
+   "2022": 61,
+   "2023": 19
+  }
+ },
+ "pyka": {
+  "name": "Pyka",
+  "matchedName": "PYKA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "qualcomm": {
+  "name": "Qualcomm",
+  "matchedName": "QUALCOMM INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 63,
+  "h1bFirstTime": 16,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 63,
+   "2023": 22
+  }
+ },
+ "qualtrics": {
+  "name": "Qualtrics",
+  "matchedName": "QUALTRICS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 96,
+  "h1bFirstTime": 3,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 96,
+   "2023": 26
+  }
+ },
+ "quantcast": {
+  "name": "Quantcast",
+  "matchedName": "QUANTCAST CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 2
+  }
+ },
+ "quantexa": {
+  "name": "Quantexa",
+  "matchedName": "QUANTEXA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "quantinuum": {
+  "name": "Quantinuum",
+  "matchedName": "QUANTINUUM LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "quera-computing": {
+  "name": "QuEra Computing, Inc.",
+  "matchedName": "QUERA COMPUTING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "qumulo": {
+  "name": "Qumulo",
+  "matchedName": "QUMULO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7
+  }
+ },
+ "quora": {
+  "name": "Quora",
+  "matchedName": "QUORA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 14,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 3
+  }
+ },
+ "r1-rcm": {
+  "name": "R1 RCM",
+  "matchedName": "R1 RCM INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 4
+  }
+ },
+ "rainfocus": {
+  "name": "RainFocus",
+  "matchedName": "RAINFOCUS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "rambus": {
+  "name": "Rambus",
+  "matchedName": "RAMBUS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 2
+  }
+ },
+ "rapdev": {
+  "name": "RapDev",
+  "matchedName": "RAPDEV LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "re-spec": {
+  "name": "RE/SPEC Inc.",
+  "matchedName": "RE SPEC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "recidiviz": {
+  "name": "Recidiviz",
+  "matchedName": "RECIDIVIZ INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "red-wing-shoe-company": {
+  "name": "Red Wing Shoe Company",
+  "matchedName": "RED WING SHOE COMPANY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "redwood-materials": {
+  "name": "Redwood Materials",
+  "matchedName": "REDWOOD MATERIALS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 3
+  }
+ },
+ "regal-rexnord": {
+  "name": "Regal Rexnord",
+  "matchedName": "REGAL REXNORD CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 16
+  }
+ },
+ "regeneron-pharmaceuticals": {
+  "name": "Regeneron Pharmaceuticals",
+  "matchedName": "REGENERON PHARMACEUTICALS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 123,
+  "h1bFirstTime": 34,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 123,
+   "2023": 40
+  }
+ },
+ "reliaquest": {
+  "name": "ReliaQuest",
+  "matchedName": "RELIAQUEST LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "reltio": {
+  "name": "Reltio",
+  "matchedName": "RELTIO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11,
+   "2023": 5
+  }
+ },
+ "replit": {
+  "name": "Replit",
+  "matchedName": "REPLIT INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "reply": {
+  "name": "Reply",
+  "matchedName": "REPLY INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "republic-finance": {
+  "name": "Republic Finance",
+  "matchedName": "REPUBLIC FINANCE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "rescale": {
+  "name": "Rescale",
+  "matchedName": "RESCALE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 6
+  }
+ },
+ "resultant": {
+  "name": "Resultant",
+  "matchedName": "RESULTANT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "revantage-corporate-services": {
+  "name": "Revantage Corporate Services",
+  "matchedName": "REVANTAGE CORPORATE SERVICES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 5
+  }
+ },
+ "revel": {
+  "name": "Revel",
+  "matchedName": "REVEL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "revenue-analytics": {
+  "name": "Revenue Analytics",
+  "matchedName": "REVENUE ANALYTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "revolution-medicines": {
+  "name": "Revolution Medicines",
+  "matchedName": "REVOLUTION MEDICINES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8
+  }
+ },
+ "riot-games": {
+  "name": "Riot Games",
+  "matchedName": "RIOT GAMES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 60,
+  "h1bFirstTime": 17,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 60,
+   "2023": 33
+  }
+ },
+ "rivian": {
+  "name": "Rivian",
+  "matchedName": "RIVIAN LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 110,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 110,
+   "2023": 8
+  }
+ },
+ "roblox": {
+  "name": "Roblox",
+  "matchedName": "ROBLOX CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 138,
+  "h1bFirstTime": 21,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 138,
+   "2023": 48
+  }
+ },
+ "robust-ai": {
+  "name": "Robust.ai",
+  "matchedName": "ROBUST AI INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "rockwell-automation": {
+  "name": "Rockwell Automation",
+  "matchedName": "ROCKWELL AUTOMATION INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 71,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 71,
+   "2023": 19
+  }
+ },
+ "rokt": {
+  "name": "Rokt",
+  "matchedName": "ROKT CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 7
+  }
+ },
+ "roku": {
+  "name": "Roku",
+  "matchedName": "ROKU INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 256,
+  "h1bFirstTime": 19,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 256,
+   "2023": 27
+  }
+ },
+ "ryan": {
+  "name": "Ryan",
+  "matchedName": "RYAN LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "salesforce": {
+  "name": "Salesforce",
+  "matchedName": "SALESFORCE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 498,
+  "h1bFirstTime": 11,
+  "h1bDenials": 9,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 498
+  }
+ },
+ "samsara": {
+  "name": "Samsara",
+  "matchedName": "SAMSARA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 51,
+  "h1bFirstTime": 4,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 51,
+   "2023": 20
+  }
+ },
+ "samsung-semiconductor": {
+  "name": "Samsung Semiconductor",
+  "matchedName": "SAMSUNG SEMICONDUCTOR INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 107,
+  "h1bFirstTime": 19,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 107,
+   "2023": 52
+  }
+ },
+ "sandhills-global": {
+  "name": "Sandhills Global",
+  "matchedName": "SANDHILLS GLOBAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "saviynt": {
+  "name": "Saviynt",
+  "matchedName": "SAVIYNT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 78,
+  "h1bFirstTime": 8,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 78,
+   "2023": 16
+  }
+ },
+ "scale-ai": {
+  "name": "Scale AI",
+  "matchedName": "SCALE AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 3
+  }
+ },
+ "scalian": {
+  "name": "Scalian",
+  "matchedName": "SCALIAN CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "schweitzer-engineering-laboratories": {
+  "name": "Schweitzer Engineering Laboratories",
+  "matchedName": "SCHWEITZER ENGINEERING LABORATORIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 56,
+  "h1bFirstTime": 21,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 56,
+   "2023": 18
+  }
+ },
+ "scopely": {
+  "name": "Scopely",
+  "matchedName": "SCOPELY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 5
+  }
+ },
+ "seatgeek": {
+  "name": "SeatGeek",
+  "matchedName": "SEATGEEK INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 6
+  }
+ },
+ "security-benefit": {
+  "name": "Security Benefit",
+  "matchedName": "SECURITY BENEFIT CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 5
+  }
+ },
+ "select-medical": {
+  "name": "Select Medical",
+  "matchedName": "SELECT MEDICAL CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "self-financial": {
+  "name": "Self Financial",
+  "matchedName": "SELF FINANCIAL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 3
+  }
+ },
+ "semtech": {
+  "name": "Semtech",
+  "matchedName": "SEMTECH CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "sentilink": {
+  "name": "SentiLink",
+  "matchedName": "SENTILINK CORP",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "serve-robotics": {
+  "name": "Serve Robotics",
+  "matchedName": "SERVE ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "servicerocket": {
+  "name": "ServiceRocket",
+  "matchedName": "SERVICEROCKET INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "sezzle": {
+  "name": "Sezzle",
+  "matchedName": "SEZZLE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 17,
+  "h1bFirstTime": 14,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 17,
+   "2023": 4
+  }
+ },
+ "shamrock-foods-company": {
+  "name": "Shamrock Foods Company",
+  "matchedName": "SHAMROCK FOODS COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 2
+  }
+ },
+ "shield-ai": {
+  "name": "Shield AI",
+  "matchedName": "SHIELD AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "shure": {
+  "name": "Shure",
+  "matchedName": "SHURE INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 5
+  }
+ },
+ "siemens": {
+  "name": "Siemens",
+  "matchedName": "SIEMENS CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 26,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 26,
+   "2023": 6
+  }
+ },
+ "sig-sauer": {
+  "name": "SIG SAUER",
+  "matchedName": "SIG SAUER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "sigma-computing": {
+  "name": "Sigma Computing",
+  "matchedName": "SIGMA COMPUTING INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 12
+  }
+ },
+ "silicon-laboratories": {
+  "name": "Silicon Laboratories",
+  "matchedName": "SILICON LABORATORIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 44,
+  "h1bFirstTime": 16,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 44,
+   "2023": 7
+  }
+ },
+ "simbe-robotics": {
+  "name": "Simbe Robotics",
+  "matchedName": "SIMBE ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "simons-foundation": {
+  "name": "Simons Foundation",
+  "matchedName": "SIMONS FOUNDATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 10,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 11
+  }
+ },
+ "singlestore": {
+  "name": "SingleStore",
+  "matchedName": "SINGLESTORE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12,
+   "2023": 4
+  }
+ },
+ "sitime": {
+  "name": "SiTime Corporation",
+  "matchedName": "SITIME CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9
+  }
+ },
+ "sk-hynix-america": {
+  "name": "SK hynix America",
+  "matchedName": "SK HYNIX AMERICA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "sk-hynix-memory-solutions-america": {
+  "name": "SK hynix memory solutions America Inc.",
+  "matchedName": "SK HYNIX MEMORY SOLUTIONS AMERICA",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 5,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 10
+  }
+ },
+ "skydio": {
+  "name": "Skydio",
+  "matchedName": "SKYDIO INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 13
+  }
+ },
+ "smithfield-foods": {
+  "name": "Smithfield Foods",
+  "matchedName": "SMITHFIELD FOODS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "smule": {
+  "name": "Smule",
+  "matchedName": "SMULE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "snap": {
+  "name": "Snap",
+  "matchedName": "SNAP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 385,
+  "h1bFirstTime": 72,
+  "h1bDenials": 8,
+  "approvalsByYear": {
+   "2022": 385,
+   "2023": 84
+  }
+ },
+ "snorkel-ai": {
+  "name": "Snorkel AI",
+  "matchedName": "SNORKEL AI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "snowflake": {
+  "name": "Snowflake",
+  "matchedName": "SNOWFLAKE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 212,
+  "h1bFirstTime": 18,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 212,
+   "2023": 110
+  }
+ },
+ "socotec": {
+  "name": "SOCOTEC",
+  "matchedName": "SOCOTEC INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "sophos": {
+  "name": "Sophos",
+  "matchedName": "SOPHOS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 46,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 46,
+   "2023": 8
+  }
+ },
+ "soros-fund-management": {
+  "name": "Soros Fund Management",
+  "matchedName": "SOROS FUND MANAGEMENT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 2
+  }
+ },
+ "southern-states": {
+  "name": "Southern States, LLC",
+  "matchedName": "SOUTHERN STATES LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "sparksoft": {
+  "name": "Sparksoft Corporation",
+  "matchedName": "SPARKSOFT CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 31,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 31,
+   "2023": 25
+  }
+ },
+ "speechify": {
+  "name": "Speechify",
+  "matchedName": "SPEECHIFY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "spry-methods": {
+  "name": "Spry Methods",
+  "matchedName": "SPRY METHODS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "sps-commerce": {
+  "name": "SPS Commerce",
+  "matchedName": "SPS COMMERCE INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "sri-international": {
+  "name": "SRI International",
+  "matchedName": "SRI INTERNATIONAL",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20,
+   "2023": 6
+  }
+ },
+ "stanley-black-and-decker": {
+  "name": "Stanley Black & Decker",
+  "matchedName": "STANLEY BLACK & DECKER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 95,
+  "h1bFirstTime": 24,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 95,
+   "2023": 29
+  }
+ },
+ "staples": {
+  "name": "Staples",
+  "matchedName": "STAPLES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 108,
+  "h1bFirstTime": 12,
+  "h1bDenials": 4,
+  "approvalsByYear": {
+   "2022": 108,
+   "2023": 63
+  }
+ },
+ "stefanini": {
+  "name": "Stefanini",
+  "matchedName": "STEFANINI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 4
+  }
+ },
+ "stem-xpert": {
+  "name": "Stem Xpert ",
+  "matchedName": "STEM XPERT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "strata-decision-technology": {
+  "name": "Strata Decision Technology",
+  "matchedName": "STRATA DECISION TECHNOLOGY LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "strava": {
+  "name": "Strava",
+  "matchedName": "STRAVA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 1
+  }
+ },
+ "stride": {
+  "name": "Stride",
+  "matchedName": "STRIDE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 5
+  }
+ },
+ "stripe": {
+  "name": "Stripe",
+  "matchedName": "STRIPE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 377,
+  "h1bFirstTime": 64,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 377,
+   "2023": 64
+  }
+ },
+ "stubhub": {
+  "name": "StubHub",
+  "matchedName": "STUBHUB INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 6
+  }
+ },
+ "stuller": {
+  "name": "Stuller",
+  "matchedName": "STULLER, INC.",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "sumup": {
+  "name": "SumUp",
+  "matchedName": "SUMUP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "super-micro-computer": {
+  "name": "Super Micro Computer",
+  "matchedName": "SUPER MICRO COMPUTER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 28,
+  "h1bFirstTime": 7,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 28,
+   "2023": 9
+  }
+ },
+ "swj-technology": {
+  "name": "SWJ TECHNOLOGY",
+  "matchedName": "SWJ TECHNOLOGY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "symbotic": {
+  "name": "Symbotic",
+  "matchedName": "SYMBOTIC LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 18
+  }
+ },
+ "symphony": {
+  "name": "Symphony Corp",
+  "matchedName": "SYMPHONY CORPORATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 24,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 17,
+   "2023": 24
+  }
+ },
+ "synack": {
+  "name": "Synack",
+  "matchedName": "SYNACK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "synopsys": {
+  "name": "Synopsys",
+  "matchedName": "SYNOPSYS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 333,
+  "h1bFirstTime": 62,
+  "h1bDenials": 11,
+  "approvalsByYear": {
+   "2022": 333,
+   "2023": 112
+  }
+ },
+ "syntax": {
+  "name": "Syntax",
+  "matchedName": "SYNTAX LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "syntiant": {
+  "name": "Syntiant",
+  "matchedName": "SYNTIANT CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 2
+  }
+ },
+ "sysco": {
+  "name": "Sysco",
+  "matchedName": "SYSCO CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "syska-hennessy-group": {
+  "name": "Syska Hennessy Group",
+  "matchedName": "SYSKA HENNESSY GROUP INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "take-two-interactive-software": {
+  "name": "Take-Two Interactive Software, Inc.",
+  "matchedName": "TAKE TWO INTERACTIVE SOFTWARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 5,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 3
+  }
+ },
+ "talan": {
+  "name": "Talan",
+  "matchedName": "TALAN LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "tandem-diabetes-care": {
+  "name": "Tandem Diabetes Care",
+  "matchedName": "TANDEM DIABETES CARE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 1
+  }
+ },
+ "tanium": {
+  "name": "Tanium",
+  "matchedName": "TANIUM INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 11,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 11
+  }
+ },
+ "tapestry": {
+  "name": "Tapestry",
+  "matchedName": "TAPESTRY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 34,
+  "h1bFirstTime": 8,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 34,
+   "2023": 18
+  }
+ },
+ "te-connectivity": {
+  "name": "TE Connectivity",
+  "matchedName": "TE CONNECTIVITY CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 49,
+  "h1bFirstTime": 10,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 49,
+   "2023": 22
+  }
+ },
+ "techstra-solutions": {
+  "name": "Techstra Solutions",
+  "matchedName": "TECHSTRA SOLUTIONS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "teletracking-technologies": {
+  "name": "TeleTracking Technologies, Inc.",
+  "matchedName": "TELETRACKING TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 1
+  }
+ },
+ "tenergy": {
+  "name": "Tenergy",
+  "matchedName": "TENERGY CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "tesla": {
+  "name": "Tesla",
+  "matchedName": "TESLA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1108,
+  "h1bFirstTime": 337,
+  "h1bDenials": 14,
+  "approvalsByYear": {
+   "2022": 1108,
+   "2023": 497
+  }
+ },
+ "texas-capital-bank": {
+  "name": "Texas Capital Bank",
+  "matchedName": "TEXAS CAPITAL BANK",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 16,
+   "2023": 2
+  }
+ },
+ "texas-instruments": {
+  "name": "Texas Instruments",
+  "matchedName": "TEXAS INSTRUMENTS INCORPORATED",
+  "h1bYear": 2022,
+  "h1bApprovals": 183,
+  "h1bFirstTime": 42,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 183,
+   "2023": 51
+  }
+ },
+ "textnow": {
+  "name": "TextNow, Inc.",
+  "matchedName": "TEXTNOW INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 1
+  }
+ },
+ "teza-technologies": {
+  "name": "Teza Technologies",
+  "matchedName": "TEZA TECHNOLOGIES LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "the-allen-institute-for-artificial-intelligence": {
+  "name": "The Allen Institute for Artificial Intelligence",
+  "matchedName": "THE ALLEN INSTITUTE FOR ARTIFICIAL INTELLIGENCE",
+  "h1bYear": 2023,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 6,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 6
+  }
+ },
+ "the-brattle-group": {
+  "name": "The Brattle Group",
+  "matchedName": "THE BRATTLE GROUP",
+  "h1bYear": 2022,
+  "h1bApprovals": 20,
+  "h1bFirstTime": 14,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 20
+  }
+ },
+ "the-new-school": {
+  "name": "The New School",
+  "matchedName": "THE NEW SCHOOL",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 4
+  }
+ },
+ "the-state-bar-of-california": {
+  "name": "The State Bar of California",
+  "matchedName": "THE STATE BAR OF CALIFORNIA",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 3
+  }
+ },
+ "the-toro-company": {
+  "name": "The Toro Company",
+  "matchedName": "THE TORO COMPANY",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "the-trade-desk": {
+  "name": "The Trade Desk",
+  "matchedName": "THE TRADE DESK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 31,
+  "h1bFirstTime": 6,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 31,
+   "2023": 12
+  }
+ },
+ "the-wonderful-company": {
+  "name": "The Wonderful Company",
+  "matchedName": "THE WONDERFUL COMPANY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 5
+  }
+ },
+ "thermo-fisher-scientific": {
+  "name": "Thermo Fisher Scientific",
+  "matchedName": "THERMO FISHER SCIENTIFIC INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 292,
+  "h1bFirstTime": 52,
+  "h1bDenials": 5,
+  "approvalsByYear": {
+   "2022": 292,
+   "2023": 76
+  }
+ },
+ "third-wave-systems": {
+  "name": "Third Wave Systems",
+  "matchedName": "THIRD WAVE SYSTEMS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "thorlabs": {
+  "name": "Thorlabs",
+  "matchedName": "THORLABS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 4
+  }
+ },
+ "thornton-tomasetti": {
+  "name": "Thornton Tomasetti",
+  "matchedName": "THORNTON TOMASETTI",
+  "h1bYear": 2022,
+  "h1bApprovals": 45,
+  "h1bFirstTime": 11,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 45,
+   "2023": 15
+  }
+ },
+ "thumbtack": {
+  "name": "Thumbtack",
+  "matchedName": "THUMBTACK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 9
+  }
+ },
+ "tiktok": {
+  "name": "TikTok",
+  "matchedName": "TIKTOK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 294,
+  "h1bFirstTime": 63,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 294,
+   "2023": 148
+  }
+ },
+ "tmeic-corporation-americas": {
+  "name": "TMEIC Corporation Americas",
+  "matchedName": "TMEIC CORPORATION AMERICAS",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 3
+  }
+ },
+ "tms-international": {
+  "name": "TMS International",
+  "matchedName": "TMS INTERNATIONAL LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "toast": {
+  "name": "Toast",
+  "matchedName": "TOAST INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 48,
+  "h1bFirstTime": 8,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 48,
+   "2023": 8
+  }
+ },
+ "torc-robotics": {
+  "name": "Torc Robotics",
+  "matchedName": "TORC ROBOTICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 9,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 15
+  }
+ },
+ "total-quality-logistics": {
+  "name": "Total Quality Logistics",
+  "matchedName": "TOTAL QUALITY LOGISTICS LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "tower-research-capital": {
+  "name": "Tower Research Capital",
+  "matchedName": "TOWER RESEARCH CAPITAL LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 29,
+  "h1bFirstTime": 12,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 29,
+   "2023": 9
+  }
+ },
+ "toyota-research-institute": {
+  "name": "Toyota Research Institute",
+  "matchedName": "TOYOTA RESEARCH INSTITUTE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 3
+  }
+ },
+ "traba": {
+  "name": "Traba",
+  "matchedName": "TRABA INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "trace3": {
+  "name": "Trace3",
+  "matchedName": "TRACE3 LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5
+  }
+ },
+ "transcend": {
+  "name": "Transcend Inc.",
+  "matchedName": "TRANSCEND INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "transunion": {
+  "name": "TransUnion",
+  "matchedName": "TRANSUNION LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 170,
+  "h1bFirstTime": 16,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 170,
+   "2023": 104
+  }
+ },
+ "trimble": {
+  "name": "Trimble",
+  "matchedName": "TRIMBLE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 55,
+  "h1bFirstTime": 18,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 55,
+   "2023": 17
+  }
+ },
+ "tripadvisor": {
+  "name": "Tripadvisor",
+  "matchedName": "TRIPADVISOR LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 33,
+  "h1bFirstTime": 10,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 33,
+   "2023": 15
+  }
+ },
+ "trm-labs": {
+  "name": "TRM Labs",
+  "matchedName": "TRM LABS INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "trulioo": {
+  "name": "Trulioo",
+  "matchedName": "TRULIOO INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "trumpf": {
+  "name": "TRUMPF",
+  "matchedName": "TRUMPF INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 2,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 3,
+   "2023": 1
+  }
+ },
+ "truveta": {
+  "name": "Truveta",
+  "matchedName": "TRUVETA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 8
+  }
+ },
+ "ttm-technologies": {
+  "name": "TTM Technologies",
+  "matchedName": "TTM TECHNOLOGIES INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2023": 1
+  }
+ },
+ "tubi": {
+  "name": "Tubi",
+  "matchedName": "TUBI INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 21,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 21,
+   "2023": 8
+  }
+ },
+ "tulane-university": {
+  "name": "Tulane University",
+  "matchedName": "TULANE UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 85,
+  "h1bFirstTime": 56,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 85,
+   "2023": 28
+  }
+ },
+ "tyler-technologies": {
+  "name": "Tyler Technologies",
+  "matchedName": "TYLER TECHNOLOGIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 7,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 20
+  }
+ },
+ "ubisoft": {
+  "name": "Ubisoft",
+  "matchedName": "UBISOFT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 12,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 12
+  }
+ },
+ "uipath": {
+  "name": "UiPath",
+  "matchedName": "UIPATH INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 55,
+  "h1bFirstTime": 9,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 55,
+   "2023": 7
+  }
+ },
+ "ujet": {
+  "name": "UJET",
+  "matchedName": "UJET INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4,
+   "2023": 1
+  }
+ },
+ "uline": {
+  "name": "Uline",
+  "matchedName": "ULINE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 30,
+  "h1bFirstTime": 1,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 30,
+   "2023": 19
+  }
+ },
+ "ultima-genomics": {
+  "name": "Ultima Genomics",
+  "matchedName": "ULTIMA GENOMICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 7,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 0
+  }
+ },
+ "uncountable": {
+  "name": "Uncountable",
+  "matchedName": "UNCOUNTABLE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "underwriters-laboratories": {
+  "name": "Underwriters Laboratories",
+  "matchedName": "UNDERWRITERS LABORATORIES INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "united-talent-agency": {
+  "name": "United Talent Agency",
+  "matchedName": "UNITED TALENT AGENCY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6
+  }
+ },
+ "university-of-arkansas": {
+  "name": "University of Arkansas",
+  "matchedName": "UNIVERSITY OF ARKANSAS",
+  "h1bYear": 2022,
+  "h1bApprovals": 42,
+  "h1bFirstTime": 23,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 42,
+   "2023": 19
+  }
+ },
+ "university-of-chicago": {
+  "name": "University of Chicago",
+  "matchedName": "UNIVERSITY OF CHICAGO",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "university-of-miami": {
+  "name": "University of Miami",
+  "matchedName": "UNIVERSITY OF MIAMI",
+  "h1bYear": 2022,
+  "h1bApprovals": 108,
+  "h1bFirstTime": 67,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 108,
+   "2023": 53
+  }
+ },
+ "university-of-nevada-reno": {
+  "name": "University of Nevada, Reno",
+  "matchedName": "UNIVERSITY OF NEVADA RENO",
+  "h1bYear": 2022,
+  "h1bApprovals": 63,
+  "h1bFirstTime": 34,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 63,
+   "2023": 26
+  }
+ },
+ "university-of-st-thomas": {
+  "name": "University of St. Thomas",
+  "matchedName": "UNIVERSITY OF ST THOMAS",
+  "h1bYear": 2022,
+  "h1bApprovals": 14,
+  "h1bFirstTime": 9,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 14,
+   "2023": 4
+  }
+ },
+ "us-foods": {
+  "name": "US Foods",
+  "matchedName": "US FOODS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 4
+  }
+ },
+ "utilidata": {
+  "name": "Utilidata",
+  "matchedName": "UTILIDATA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "utilisave": {
+  "name": "UtiliSave LLC",
+  "matchedName": "UTILISAVE LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "valkyrie-trading": {
+  "name": "Valkyrie Trading",
+  "matchedName": "VALKYRIE TRADING",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "vanderlande-industries": {
+  "name": "Vanderlande Industries",
+  "matchedName": "VANDERLANDE INDUSTRIES INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 19,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 19,
+   "2023": 3
+  }
+ },
+ "varex-imaging": {
+  "name": "Varex Imaging",
+  "matchedName": "VAREX IMAGING CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 3
+  }
+ },
+ "vast-data": {
+  "name": "VAST Data",
+  "matchedName": "VAST DATA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "veeam-software": {
+  "name": "Veeam Software",
+  "matchedName": "VEEAM SOFTWARE CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "veeva-systems": {
+  "name": "Veeva Systems",
+  "matchedName": "VEEVA SYSTEMS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 65,
+  "h1bFirstTime": 9,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 65,
+   "2023": 21
+  }
+ },
+ "veracyte": {
+  "name": "Veracyte",
+  "matchedName": "VERACYTE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "vercel": {
+  "name": "Vercel",
+  "matchedName": "VERCEL INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "verifone": {
+  "name": "Verifone",
+  "matchedName": "VERIFONE INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 16,
+  "h1bFirstTime": 4,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 16,
+   "2023": 2
+  }
+ },
+ "verkada": {
+  "name": "Verkada",
+  "matchedName": "VERKADA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 48,
+  "h1bFirstTime": 13,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 48,
+   "2023": 19
+  }
+ },
+ "vermont-information-processing": {
+  "name": "Vermont Information Processing",
+  "matchedName": "VERMONT INFORMATION PROCESSING INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "vertex-pharmaceuticals": {
+  "name": "Vertex Pharmaceuticals",
+  "matchedName": "VERTEX PHARMACEUTICALS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 140,
+  "h1bFirstTime": 34,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 140,
+   "2023": 31
+  }
+ },
+ "vertiv": {
+  "name": "Vertiv",
+  "matchedName": "VERTIV CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 6,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 6,
+   "2023": 4
+  }
+ },
+ "viasat": {
+  "name": "ViaSat",
+  "matchedName": "VIASAT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 53,
+  "h1bFirstTime": 10,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 53,
+   "2023": 21
+  }
+ },
+ "viavi-solutions": {
+  "name": "Viavi Solutions",
+  "matchedName": "VIAVI SOLUTIONS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 1,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 7
+  }
+ },
+ "vicor": {
+  "name": "Vicor",
+  "matchedName": "VICOR CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10
+  }
+ },
+ "vml": {
+  "name": "VML",
+  "matchedName": "VML LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 13,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 13,
+   "2023": 3
+  }
+ },
+ "volga-partners": {
+  "name": "Volga Partners",
+  "matchedName": "VOLGA PARTNERS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 0,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 0
+  }
+ },
+ "voloridge-investment-management": {
+  "name": "Voloridge Investment Management",
+  "matchedName": "VOLORIDGE INVESTMENT MANAGEMENT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "vortexa": {
+  "name": "Vortexa",
+  "matchedName": "VORTEXA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "voyant-photonics": {
+  "name": "Voyant Photonics",
+  "matchedName": "VOYANT PHOTONICS INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 1
+  }
+ },
+ "w-r-berkley": {
+  "name": "W.R. Berkley",
+  "matchedName": "W R BERKLEY CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "w-w-grainger": {
+  "name": "W.W. Grainger",
+  "matchedName": "W W GRAINGER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 27,
+  "h1bFirstTime": 3,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 27,
+   "2023": 4
+  }
+ },
+ "wawa": {
+  "name": "Wawa",
+  "matchedName": "WAWA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 9,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 9,
+   "2023": 7
+  }
+ },
+ "waymo": {
+  "name": "Waymo",
+  "matchedName": "WAYMO LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 197,
+  "h1bFirstTime": 49,
+  "h1bDenials": 3,
+  "approvalsByYear": {
+   "2022": 197,
+   "2023": 87
+  }
+ },
+ "welbehealth": {
+  "name": "WelbeHealth",
+  "matchedName": "WELBEHEALTH LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "wellmark": {
+  "name": "Wellmark, Inc.",
+  "matchedName": "WELLMARK INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 10,
+  "h1bFirstTime": 5,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 10,
+   "2023": 5
+  }
+ },
+ "western-governors-university": {
+  "name": "Western Governors University",
+  "matchedName": "WESTERN GOVERNORS UNIVERSITY",
+  "h1bYear": 2022,
+  "h1bApprovals": 23,
+  "h1bFirstTime": 6,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 23,
+   "2023": 9
+  }
+ },
+ "white-cap-supply-holdings": {
+  "name": "White Cap Supply Holdings",
+  "matchedName": "WHITE CAP SUPPLY HOLDINGS LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 2
+  }
+ },
+ "whoop": {
+  "name": "Whoop",
+  "matchedName": "WHOOP INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 4
+  }
+ },
+ "wikimedia-foundation": {
+  "name": "Wikimedia Foundation",
+  "matchedName": "WIKIMEDIA FOUNDATION",
+  "h1bYear": 2023,
+  "h1bApprovals": 3,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 3
+  }
+ },
+ "winsupply": {
+  "name": "Winsupply",
+  "matchedName": "WINSUPPLY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 7,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 7,
+   "2023": 6
+  }
+ },
+ "wise": {
+  "name": "Wise",
+  "matchedName": "WISE PLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2023": 2
+  }
+ },
+ "wonderbotz": {
+  "name": "WonderBotz",
+  "matchedName": "WONDERBOTZ LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "woolpert": {
+  "name": "Woolpert",
+  "matchedName": "WOOLPERT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 0,
+  "h1bFirstTime": 0,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 0
+  }
+ },
+ "woongjin": {
+  "name": "Woongjin, Inc",
+  "matchedName": "WOONGJIN INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "worldquant": {
+  "name": "WorldQuant",
+  "matchedName": "WORLDQUANT LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 22,
+  "h1bFirstTime": 2,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 22,
+   "2023": 8
+  }
+ },
+ "worldstrides": {
+  "name": "WorldStrides",
+  "matchedName": "WORLDSTRIDES",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "wurl": {
+  "name": "Wurl",
+  "matchedName": "WURL INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "xero": {
+  "name": "Xero",
+  "matchedName": "XERO INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 4,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 4
+  }
+ },
+ "xometry": {
+  "name": "Xometry",
+  "matchedName": "XOMETRY INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "xsolla": {
+  "name": "Xsolla",
+  "matchedName": "XSOLLA INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 1,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1
+  }
+ },
+ "yes-energy": {
+  "name": "Yes Energy",
+  "matchedName": "YES ENERGY LLC",
+  "h1bYear": 2022,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2
+  }
+ },
+ "yext": {
+  "name": "Yext",
+  "matchedName": "YEXT INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 15,
+  "h1bFirstTime": 4,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 15,
+   "2023": 5
+  }
+ },
+ "zekelman-industries": {
+  "name": "Zekelman Industries",
+  "matchedName": "ZEKELMAN INDUSTRIES INC",
+  "h1bYear": 2023,
+  "h1bApprovals": 2,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 2,
+   "2023": 2
+  }
+ },
+ "zeta-global": {
+  "name": "Zeta Global",
+  "matchedName": "ZETA GLOBAL CORP",
+  "h1bYear": 2022,
+  "h1bApprovals": 8,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 8,
+   "2023": 6
+  }
+ },
+ "ziprecruiter": {
+  "name": "ZipRecruiter",
+  "matchedName": "ZIPRECRUITER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 18,
+  "h1bFirstTime": 7,
+  "h1bDenials": 1,
+  "approvalsByYear": {
+   "2022": 18,
+   "2023": 4
+  }
+ },
+ "zoll-medical": {
+  "name": "ZOLL Medical",
+  "matchedName": "ZOLL MEDICAL CORPORATION",
+  "h1bYear": 2022,
+  "h1bApprovals": 5,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 5,
+   "2023": 3
+  }
+ },
+ "zoox": {
+  "name": "Zoox",
+  "matchedName": "ZOOX INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 199,
+  "h1bFirstTime": 38,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 199,
+   "2023": 81
+  }
+ },
+ "zotec-partners": {
+  "name": "Zotec Partners",
+  "matchedName": "ZOTEC PARTNERS LLC",
+  "h1bYear": 2023,
+  "h1bApprovals": 1,
+  "h1bFirstTime": 0,
+  "h1bDenials": 0,
+  "approvalsByYear": {
+   "2022": 1,
+   "2023": 1
+  }
+ },
+ "zscaler": {
+  "name": "Zscaler",
+  "matchedName": "ZSCALER INC",
+  "h1bYear": 2022,
+  "h1bApprovals": 126,
+  "h1bFirstTime": 10,
+  "h1bDenials": 2,
+  "approvalsByYear": {
+   "2022": 126,
+   "2023": 36
+  }
+ }
+}
