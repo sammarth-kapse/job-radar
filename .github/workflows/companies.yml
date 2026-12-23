@@ -1,0 +1,20 @@
+name: companies
+# The petition files change once a year, so this runs by hand. The scheduled run uses the result.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: crawl  # It publishes to the same branch as the crawl.
+  cancel-in-progress: false
+jobs:
+  companies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: gh auth setup-git
+      - run: uv run --no-dev job-radar companies --push
