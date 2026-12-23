@@ -261,7 +261,8 @@ _NO_CLEARANCE = re.compile(
     re.I,
 )
 _WISH = re.compile(
-    r"\b(plus|prefer\w*|nice|desir\w*|bonus|beneficial|helpful|advantage\w*|ideal\w*|optional)\b",
+    r"\b(plus|prefer\w*|nice|desir\w*|bonus|differential|beneficial|helpful"
+    r"|advantage\w*|ideal\w*|optional)\b",
     re.I,
 )
 _SOMETIMES = re.compile(
@@ -311,7 +312,9 @@ def citizenship_required(job: Job, profile: Profile) -> Gate:
         if _CLEARANCE.search(words) and not _NO_CLEARANCE.search(words):
             if optional or _WISH.search(words):
                 job.flag("clearance_preferred")
-            elif _SOMETIMES.search(words) or not _ASKS_CLEARANCE.search(words):
+            elif said is not title and (  # In a title, to name it is to ask for it.
+                _SOMETIMES.search(words) or not _ASKS_CLEARANCE.search(words)
+            ):
                 doubt = doubt or words
             else:
                 return Gate("skip", name, snippet(words))
@@ -335,7 +338,8 @@ _SPONSORS = re.compile(
     r"\bwe (do |can |will |also |are able to |are happy to )*sponsor\b"
     r"|\b(visa|immigration|H-?1B)\b[^.]{0,40}\b(available|offered|provided|supported)\b"
     r"|\b(offer|provide|support)s?\b[^.]{0,40}\b(visa|immigration|H-?1B)\b"
-    r"|\b(will(ing)?|open|able|happy) to (consider )?sponsor|\bsponsorship (is )?available"
+    r"|\b(will(ing)?|open|able|happy) to (consider )?sponsor"
+    r"|\bsponsorship ((is|(may|can|could|might) be) )?(available|considered|possible|offered)"
     r"|\bvisa sponsorship\s*:?\s*(yes|available)",
     re.I,
 )
@@ -362,6 +366,12 @@ _RIGHT_TO_WORK = re.compile(
     r"(permit|visa)\b|\bwork permit\b",
     re.I,
 )
+# "We cannot sponsor candidates with citizenship from Russia" says that others can be sponsored.
+_SOME_NATIONALITIES = re.compile(
+    r"\b(citizen(s|ship)?|nationals?|passports?) (from|of)\b(?! (the )?(US|UK|EU|United|European))"
+    r"|\b(Russian?|Belarus(ian)?|Iran(ian)?|Syrian?|North Korean?)\b",
+    re.I,
+)
 _MUST_ALREADY = re.compile(
     r"\b(must|require[sd]?|need(ed)? to|only|already|existing|valid|essential|necessary)\b", re.I
 )
@@ -375,11 +385,13 @@ def sponsorship(job: Job, profile: Profile) -> Gate:
     which gets a gate name of its own.
     """
     name = "no_sponsorship"
-    offered = never = this_role = None
+    offered = never = this_role = abroad = None
     for said in statements(job.text or ""):
         words = said.words
         if _QUESTION.search(words) or "export" in words.lower():
             continue  # "Without sponsorship for an export license" is not about visas.
+        if _SOME_NATIONALITIES.search(words):
+            continue
         refuses = bool(_NO_SPONSOR.search(words))
         shuts_students = bool(_NO_STUDENT_VISA.search(words)) and not _WELCOMES.search(words)
         if _SPONSORS.search(words) and not refuses:
@@ -396,10 +408,14 @@ def sponsorship(job: Job, profile: Profile) -> Gate:
             and _MUST_ALREADY.search(words)
             and not _SOMETIMES.search(words)
         )
-        if job.region == EUROPE and not offered and (refuses or must_already):
-            return Gate("skip", "right_to_work_required", snippet(words))
+        if job.region == EUROPE and (refuses or must_already):
+            abroad = abroad or words
     if offered:
         job.flag("sponsorship_offered")
+    if abroad:
+        # "Must be authorized to work in Ireland. Sponsorship may be available for some roles."
+        verdict: Verdict = "unclear" if offered else "skip"
+        return Gate(verdict, "right_to_work_required", snippet(abroad))
     if never:
         return Gate("unclear" if offered else "skip", name, snippet(never))
     if this_role and not offered:

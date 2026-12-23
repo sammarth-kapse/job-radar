@@ -141,6 +141,14 @@ def test_a_refusal_for_good(words: str) -> None:
     assert result(words, **INTERN)[0] != "skip"  # Internships are not ruled out by this.
 
 
+def test_extra_pay_for_a_clearance_is_not_a_demand() -> None:
+    words = "Those with an active clearance will receive a 10% differential."
+    gate, job = judged(words)
+    assert (gate.result, job.flags) == ("pass", ["clearance_preferred"])
+    title = "Software Engineer, Special Programs - Top Secret Clearance"
+    assert result(words, title=title) == ("skip", "citizenship_required")
+
+
 @pytest.mark.parametrize(
     "words",
     [
@@ -171,6 +179,15 @@ def test_words_that_only_look_like_a_refusal(words: str) -> None:
     assert result(words, **LONDON)[0] == "pass"
 
 
+def test_a_refusal_for_a_few_nationalities_says_nothing_about_the_others() -> None:
+    words = (
+        "We are unable to obtain immigration sponsorship for candidates who currently have "
+        "citizenship from Russia, Belarus or Iran."
+    )
+    assert result(words)[0] == "pass"
+    assert result(words, **LONDON)[0] == "pass"
+
+
 def test_sponsorship_on_offer_is_flagged() -> None:
     words = "We sponsor visas! However, we cannot sponsor every role."
     gate, job = judged(words)
@@ -184,7 +201,9 @@ def test_in_europe_the_question_is_the_right_to_work() -> None:
         "skip",
         "right_to_work_required",
     )
-    assert result(f"We provide visa sponsorship. {demand}", **LONDON)[0] == "pass"
+    assert result(f"We provide visa sponsorship. {demand}", **LONDON)[0] == "unclear"
+    maybe = "Company sponsorship may be available for eligible candidates applying for some roles."
+    assert result(f"Must be authorized to work in Ireland. {maybe}", **LONDON)[0] == "unclear"
     if_asked = "If required, please submit your residence permit and your work permit."
     assert result(if_asked, **LONDON)[0] == "pass"
     assert result("Must be able to work in a fast team.", **LONDON)[0] == "pass"
