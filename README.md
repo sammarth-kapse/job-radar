@@ -42,7 +42,7 @@ the repository never grows: `git clone --depth 1 --branch data <this repo>`.
 | `changes/<UTC time>-backlog-<n>.jsonl` | Jobs that were already open when their board was first read. Not news, so kept apart |
 | `skipped/<date>.jsonl` | Every job that was skipped, the gate, and the words that triggered it |
 | `health.json` | When it ran, how long it took, and what every active board answered |
-| `companies.json` | H-1B petitions per company, from the USCIS Employer Data Hub |
+| `companies.json` | H-1B petitions per company, from the USCIS Employer Data Hub, with the legal name that matched |
 | `state/` | What the next run needs to know |
 
 A record has a stable `key` (`system:board:id`), the company, title, type, level, region, places,

@@ -1,9 +1,10 @@
 """How many H-1B petitions each company had approved, from the USCIS Employer Data Hub.
 
 USCIS publishes one CSV per fiscal year. Its rows are per office and tax ID, under the legal
-name ("DATABRICKS INC", 9 rows), so they are added up per company. Matching is by exact name
-once legal forms are gone. A company that trades under another name stays unmatched, and "no
-match" means "not found", never "does not sponsor".
+name ("DATABRICKS INC", 9 rows), so they are added up per company. A match is `exact` when the
+names are the same once legal forms are gone, and `close` when the legal name only adds general
+words: Robinhood files as "ROBINHOOD MARKETS INC". A close match can be another company, so the
+legal name is always shown. "No match" means "not found", never "does not sponsor".
 
 The sums are kept next to the run's state, so every run can write `companies.json` for the
 companies that have an open job right now.
@@ -25,6 +26,19 @@ FILES = "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexpo
 YEARS = (2022, 2023)
 """The newest whole year that is a file, and the part of the next one. Later years exist only in
 the interactive tool; an export from it can be passed in by hand."""
+
+_WHERE = {
+    "the", "usa", "us", "america", "global", "group", "company", "inc", "corporation", "careers",
+}  # fmt: skip
+"""Words that a company adds to its own name on a job board."""
+_GENERAL = _WHERE | {
+    "com", "co", "corp", "opco", "pbc", "lp", "llp", "l", "p", "pllc", "americas", "north",
+    "american", "of", "technologies", "technology", "tech", "systems", "services", "service",
+    "solutions", "software", "holdings", "holding", "platforms", "labs", "enterprise",
+    "enterprises", "markets", "semiconductor", "international", "network", "networks",
+    "operating", "operations", "management",
+}  # fmt: skip
+"""Words that say nothing about which company it is. "Health" or "Robotics" would."""
 
 STORE = Path("state") / "petitions.json.gz"
 Petitions = dict[str, Record]
@@ -85,9 +99,13 @@ def save_petitions(folder: Path, petitions: Petitions) -> None:
 def company_history(jobs: Iterable[Record], petitions: Petitions) -> dict[str, Record]:
     """The history of every company that has an open job, by company key."""
     names = {record["companyKey"]: record["company"] for record in jobs}
+    by_core: dict[str, list[Record]] = {}
+    for key, petitioner in petitions.items():
+        by_core.setdefault(_core(key, _GENERAL), []).append(petitioner)
     history: dict[str, Record] = {}
     for key, name in sorted(names.items()):
-        found = petitions.get(key)
+        exact = petitions.get(key)
+        found = exact or max(by_core.get(_core(key, _WHERE), []), key=_most_approved, default=None)
         if not key or found is None:
             continue
         # The newest file covers part of a year, so the year shown is the one with the most.
@@ -97,6 +115,7 @@ def company_history(jobs: Iterable[Record], petitions: Petitions) -> dict[str, R
         history[key] = {
             "name": name,
             "matchedName": found["name"],
+            "match": "exact" if exact else "close",
             "h1bYear": int(year),
             "h1bApprovals": approved,
             "h1bFirstTime": first_time,
@@ -104,3 +123,16 @@ def company_history(jobs: Iterable[Record], petitions: Petitions) -> dict[str, R
             "approvalsByYear": {y: years[y][0] for y in sorted(years)},
         }
     return history
+
+
+def _core(key: str, words: set[str]) -> str:
+    """The key without such words at its end: "robinhood-markets" → "robinhood"."""
+    parts = key.removeprefix("the-").split("-")
+    while len(parts) > 1 and parts[-1] in words:
+        parts.pop()
+    return "-".join(parts)
+
+
+def _most_approved(petitioner: Record) -> int:
+    years: dict[str, list[int]] = petitioner["years"]
+    return max(approved for approved, _, _ in years.values())
