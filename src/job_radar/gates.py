@@ -127,6 +127,7 @@ def title_family(job: Job, profile: Profile) -> Gate:
 
 def _title_family(job: Job, title: str, profile: Profile) -> Gate:
     name = "title_family"
+    title = title.replace("_", " ")  # "Software Architect_HC" ends in a word of its own.
     if match := profile.titles.never.search(title):
         return Gate("skip", name, match[0])
     if match := profile.titles.want.search(title):

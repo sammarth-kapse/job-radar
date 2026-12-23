@@ -278,6 +278,7 @@ def test_months_of_a_window() -> None:
         ("Software Engineer", "Toronto, Canada / Austin, TX", ("pass", "all")),
         ("Software Engineer", "Remote", ("unclear", "location")),
         ("Software Engineer", "Remote - Worldwide", ("skip", "location")),
+        ("Software Engineer_HC", "Austin, TX", ("pass", "all")),
         ("Software Engineer", "", ("unclear", "location")),
         ("Staff Software Engineer", "Austin, TX", ("skip", "level")),
         ("Senior Software Engineer", "Austin, TX", ("unclear", "level")),
