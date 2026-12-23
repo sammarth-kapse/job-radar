@@ -9,7 +9,7 @@ never = [                       # Skipped, whatever else the title says.
   '\b(product|program|project) manager', '\bsales\b', 'recruiter',
 ]
 want = [                        # Kept.
-  'software (engineer|developer|development|intern)', 'back[- ]?end', '\bswe\b',
+  'software (engineer|dev|intern)', 'back[- ]?end', '\bswe\b',
   '(platform|infrastructure) engineer', 'site reliability|\bsre\b',
 ]
 maybe = [                       # Kept when the text is clearly about programming.

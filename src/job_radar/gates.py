@@ -96,7 +96,8 @@ _CODING = re.compile(
     r"\b(python|java|javascript|typescript|c\+\+|golang|rust|kotlin|scala|c#|sql|linux|git"
     r"|kubernetes|docker|algorithms?|data structures|computer science|programming|coding"
     r"|software (development|engineering)|distributed systems?|apis?|microservices?|backend"
-    r"|machine learning|databases?|aws|cloud)(?!\w)",
+    r"|machine learning|databases?|aws|cloud|devops|site reliability|sre|terraform|ci/cd|gpus?"
+    r"|pytorch)(?!\w)",
     re.I,
 )
 # Programs for students and graduates have the vaguest titles: "Technical Intern (Seasonal)".

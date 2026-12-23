@@ -10,6 +10,7 @@ _BLOCKS = {
     "address", "article", "blockquote", "br", "dd", "div", "dl", "dt", "footer", "h1", "h2",
     "h3", "h4", "h5", "h6", "header", "hr", "li", "main", "ol", "p", "section", "table", "tr", "ul",
 }  # fmt: skip
+_PASTED_IMAGE = re.compile(r"\[?data:image/[^\s\]\"')]+\]?")
 _SILENT = {"script", "style", "noscript", "template"}
 
 
@@ -54,6 +55,7 @@ def escaped_html_to_text(markup: str) -> str:
 
 
 def tidy(text: str) -> str:
+    text = _PASTED_IMAGE.sub("", text)
     text = text.replace("\u00a0", " ").replace("\u200b", "").replace("\r", "\n")
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
     kept: list[str] = []
