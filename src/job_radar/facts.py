@@ -146,6 +146,10 @@ _CURRENCY_AFTER = re.compile(
     r"(\d{2,3},\d{3})\s?(?:USD|EUR|GBP)\s?(?:-|–|to)\s?(\d{2,3},\d{3})\s?(?:USD|EUR|GBP)"
 )
 _SINGLE = re.compile(rf"{_MONEY}(?P<after>[^\n]{{0,40}})")
+_PERKS = re.compile(
+    r"\b(stipend|subsidy|reimburse\w*|allowance|meals?|housing|wellness|relocation|bonus|commuter)\b",
+    re.I,
+)
 _UNIT_WORDS: list[tuple[re.Pattern[str], PayUnit]] = [
     (re.compile(r"\b(hour|hourly|hr|hrs)\b|/h\b", re.I), "hour"),
     (re.compile(r"\b(month|monthly|mo)\b", re.I), "month"),
@@ -165,7 +169,8 @@ def pay_in(text: str) -> Pay | None:
     for match in _RANGE.finditer(text):
         low = _amount(match[2], match[3], match[4] or match[8])
         high = _amount(match[6], match[7], match[8])
-        unit = _unit(match[0]) or _unit(_line_start(text, match)) or _guess_unit(low)
+        near = match[0].removesuffix(match["after"]) + match["after"].split(". ")[0][:30]
+        unit = _unit(near) or _unit(_line_start(text, match)) or _guess_unit(low)
         if unit and low <= high and _plausible(low, unit) and _plausible(high, unit):
             return Pay(match[0][: match.start("after") - match.start()].strip(), low, high, unit)
     if after := _CURRENCY_AFTER.search(text):
@@ -173,7 +178,8 @@ def pay_in(text: str) -> Pay | None:
     for match in _SINGLE.finditer(text):
         amount = _amount(match[2], match[3], match[4])
         unit = _unit(match["after"][:20])
-        if unit and _plausible(amount, unit):
+        around = _line_start(text, match)[-30:] + match["after"].split("+")[0][:30]
+        if unit and _plausible(amount, unit) and not _PERKS.search(around):
             return Pay(match[0].strip(), amount, amount, unit)
     return None
 

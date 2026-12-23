@@ -364,6 +364,8 @@ class Pipeline:
             return
         if job.board_key in self.today.first_answers:
             job.flag("backlog")
+        if job.deadline and job.deadline < self.now - timedelta(days=1):
+            job.flag("deadline_passed")  # Its page is still up, but nobody may be reading.
         read_at = self.stamp if job.text is not None else ""
         self.today.jobs[job.key] = Tracked(job.record(self.stamp, self.stamp), read_at=read_at)
         if job.text:

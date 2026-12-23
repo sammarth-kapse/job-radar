@@ -39,6 +39,18 @@ def test_closing_dates_given_in_words(words: str, closes: str | None) -> None:
         ("is estimated to be $6,700/month", 6_700, 6_700, "month"),
         ("The base pay is 184,000 USD - 287,500 USD", 184_000, 287_500, "year"),
         ("£45,000 - £50,000", 45_000, 50_000, "year"),
+        (
+            "is $155,000 to $400,000 USD. Your base salary (or hourly wage)",
+            155_000,
+            400_000,
+            "year",
+        ),
+        (
+            "The salary for this role is $11,000 per month + housing stipend",
+            11_000,
+            11_000,
+            "month",
+        ),
     ],
 )
 def test_pay(words: str, low: float, high: float, unit: str) -> None:
@@ -47,8 +59,16 @@ def test_pay(words: str, low: float, high: float, unit: str) -> None:
     assert (pay.low, pay.high, pay.unit) == (low, high, unit)
 
 
-def test_money_that_is_not_pay() -> None:
-    assert pay_in("We raised $200M - $300M from great investors.") is None
+@pytest.mark.parametrize(
+    "words",
+    [
+        "We raised $200M - $300M from great investors.",
+        "- $1.5K monthly meal stipend",
+        "- Housing subsidy of $2,500 per month",
+    ],
+)
+def test_money_that_is_not_pay(words: str) -> None:
+    assert pay_in(words) is None
 
 
 @pytest.mark.parametrize(
