@@ -1,8 +1,10 @@
 name: crawl
 on:
   schedule:
-    # Every two hours. Not on the hour, when GitHub is busiest and drops scheduled runs.
-    - cron: "37 */2 * * *"
+    # Every two hours. Not on the hour, when GitHub is busiest and drops scheduled runs. A
+    # schedule runs on behalf of whoever last committed this line, so that has to be someone
+    # with write access to the repository.
+    - cron: "43 1-23/2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
