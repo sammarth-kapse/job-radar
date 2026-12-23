@@ -69,6 +69,7 @@ class Internet:
             ("Summer2027-Internships", "intern"),
             ("INTERN_INTL", "intl"),
             ("/boards/acme/", "acme"),
+            ("bigco.wd1.myworkdayjobs.com", "bigco"),
             ("careers.example/", "careers"),
             ("robots.txt", "robots"),
         ]:
@@ -77,6 +78,8 @@ class Internet:
                 break
         else:
             page = 404
+        if callable(page):
+            page = page(request)
         if isinstance(page, int):
             return httpx.Response(page)
         body = page if isinstance(page, str) else json.dumps(page)
@@ -213,3 +216,73 @@ def test_a_dead_board_is_asked_once_a_day(runner: Runner) -> None:
     assert not any("/boards/acme/" in url for url in runner.internet.asked[asked:])
     runner.run()
     assert any("/boards/acme/" in url for url in runner.internet.asked[asked:])
+
+
+class BigCo:
+    """A Workday board: a list without text, and one page per job."""
+
+    def __init__(self, *numbers: int) -> None:
+        self.numbers = list(numbers)
+
+    def __call__(self, request: httpx.Request) -> Any:
+        if request.method == "POST":
+            offset = json.loads(request.content)["offset"]
+            page = self.numbers[offset : offset + 20]
+            return {"total": len(self.numbers), "jobPostings": [self.item(n) for n in page]}
+        number = int(str(request.url).rsplit("_R", 1)[1])
+        if number not in self.numbers:
+            return 404
+        return {
+            "jobPostingInfo": {
+                "title": "Software Engineer",
+                "jobDescription": f"<p>Team {number} writes Go.</p>",
+                "location": "Austin, TX",
+                "startDate": "2026-12-20",
+                "canApply": True,
+            }
+        }
+
+    @staticmethod
+    def item(number: int) -> dict[str, Any]:
+        return {
+            "title": "Software Engineer",
+            "externalPath": f"/job/Austin-TX/Software-Engineer_R{number}",
+            "locationsText": "Austin, TX",
+            "postedOn": "Posted 3 Days Ago",
+        }
+
+
+def test_workday_news_costs_one_call_per_new_job_and_closing_shows_on_its_page(
+    runner: Runner,
+) -> None:
+    link = "https://bigco.wd1.myworkdayjobs.com/Careers/job/Austin-TX/Software-Engineer_R1"
+    runner.internet.pages["newgrad"] = [list_row(link)]
+    board = BigCo(1, 2)
+    runner.internet.pages["bigco"] = board
+    runner.run()
+    assert len(runner.lines("open.jsonl")) == 2
+
+    board.numbers.insert(0, 3)
+    asked = len(runner.internet.asked)
+    [new] = runner.run().new
+    assert new["key"] == "workday:bigco.wd1/Careers:R3"
+    assert sum("bigco" in url for url in runner.internet.asked[asked:]) == 2  # List, and R3.
+
+    # R2 is taken down. Lists read in part prove nothing, so its own page has to say so, and
+    # that page is read about once a day.
+    board.numbers.remove(2)
+    closed = [record["key"] for _ in range(20) for record in runner.run().closed]
+    assert closed == ["workday:bigco.wd1/Careers:R2"]
+
+
+def test_jobs_that_there_was_no_time_to_read_are_read_next_time(runner: Runner) -> None:
+    link = "https://bigco.wd1.myworkdayjobs.com/Careers/job/Austin-TX/Software-Engineer_R1"
+    runner.internet.pages["newgrad"] = [list_row(link)]
+    runner.internet.pages["bigco"] = BigCo(1)
+    runner.run()
+    state = load_state(runner.folder)
+    state.open["workday:bigco.wd1/Careers:R1"].read_at = ""
+    save_state(runner.folder, state)
+    asked = len(runner.internet.asked)
+    runner.run()
+    assert any(url.endswith("_R1") for url in runner.internet.asked[asked:])

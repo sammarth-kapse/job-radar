@@ -68,6 +68,8 @@ LONDON = {"title": "Software Intern", "place": "London, UK"}
     [
         "- Must be a U.S. Person due to required access to U.S. export-controlled information",
         "- U.S. citizenship is required.",
+        "- U.S. citizen able to pass a background investigation and to work now and then at "
+        "government or customer sites",
         "U.S. Citizenship, Lawful Permanent Residency, or Refugee/Asylee Status Required",
         "US Citizenship Required:\nYes",
         "- Eligible to obtain and maintain an active U.S. Secret security clearance",

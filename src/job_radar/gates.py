@@ -220,6 +220,10 @@ _REQUIRED = re.compile(
     r"|(limited|restricted) to|have to be|verification of)\b",
     re.I,
 )
+# A bullet that opens with it: "- U.S. citizen willing to undergo a background investigation".
+_DEMANDS_CITIZEN = re.compile(
+    r"^- (an? )?(US|United States) citizen(ship)?\b(?!.*(welcome|encourag))"
+)
 # Strong enough to count even under "Preferred qualifications".
 _PLAINLY_REQUIRED = re.compile(
     r"\b(status|citizenship|clearance|citizen)\s+(is |are )?(required|mandatory)\b"
@@ -275,7 +279,11 @@ def citizenship_required(job: Job, profile: Profile) -> Gate:
                 doubt = doubt or words
             elif optional or _WISH.search(words) or _SOMETIMES.search(words):
                 doubt = doubt or words
-            elif _REQUIRED.search(words) or len(words.split()) <= (12 if said.bullet else 8):
+            elif (
+                _REQUIRED.search(words)
+                or _DEMANDS_CITIZEN.search(words)
+                or len(words.split()) <= (12 if said.bullet else 8)
+            ):
                 return Gate("skip", name, snippet(words))
             else:
                 doubt = doubt or words
