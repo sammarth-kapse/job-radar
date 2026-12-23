@@ -1,0 +1,46 @@
+# What to keep. Copy this file to profile.toml and change it; the scheduled run reads the same
+# format from the repository secret JOB_RADAR_PROFILE.
+
+degree = "bachelors"            # bachelors, masters or phd
+
+[titles]                        # Regular expressions, tried on the title, upper or lower case.
+never = [                       # Skipped, whatever else the title says.
+  'front[- ]?end', '\b(ios|android|mobile)\b', '\bqa\b|\bsdet\b|\btest (engineer|automation)',
+  '\b(product|program|project) manager', '\bsales\b', 'recruiter',
+]
+want = [                        # Kept.
+  'software (engineer|developer|development|intern)', 'back[- ]?end', '\bswe\b',
+  '(platform|infrastructure) engineer', 'site reliability|\bsre\b',
+]
+maybe = [                       # Kept when the text is clearly about programming.
+  '\bengineer', 'developer', 'machine learning|\b(ai|ml)\b', '\bdata\b',
+]
+
+[levels]                        # intern, new_grad, entry, mid, senior, staff
+skip = ["staff"]
+max_years = 7                   # Skip postings whose lowest demand is above this.
+
+[types.FT]
+regions = ["US", "Europe"]      # US, Europe or elsewhere
+
+[types.Intern]
+regions = ["US", "Europe"]
+graduation = []                 # Months such as "2027-06" that a program's window must include.
+
+[gates]                         # skip, flag or off. [types.X.gates] overrides these for one type.
+title_family = "skip"
+location = "skip"
+level = "skip"
+citizenship_required = "flag"
+no_sponsorship = "flag"
+right_to_work_required = "flag"
+degree = "skip"
+graduation_window = "flag"
+program_type = "flag"
+
+[search]                        # Typed into the search box of boards too big to read in full.
+terms = ["software engineer", "software intern", "backend engineer", "platform engineer"]
+
+[boards]
+always = []                     # Read on every run: "greenhouse:acme", "workday:acme.wd5/Careers"
+companies = []                  # The same, by company name, for boards found on the lists.

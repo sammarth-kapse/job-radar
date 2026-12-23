@@ -2,20 +2,37 @@
 
 from __future__ import annotations
 
+import hashlib
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass, field
-from datetime import datetime
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta
+from html import unescape
 from typing import Any
+from urllib.parse import urlsplit
 
 from job_radar.boards import locate
-from job_radar.models import parse_moment
+from job_radar.models import Job, iso, parse_moment
 
 RAW = "https://raw.githubusercontent.com"
 SIMPLIFY = {
     "newgrad": f"{RAW}/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
     "intern": f"{RAW}/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
 }
+
+SPEEDYAPPLY = f"{RAW}/speedyapply/2027-SWE-College-Jobs/main/INTERN_INTL.md"
+
+# Names for the systems behind other careers pages, for the `ats` field only.
+_HOSTS = {
+    "oraclecloud.com": "oracle", "icims.com": "icims", "eightfold.ai": "eightfold",
+    "ultipro.com": "ukg", "jobvite.com": "jobvite", "paylocity.com": "paylocity",
+    "bamboohr.com": "bamboohr", "rippling.com": "rippling", "avature.net": "avature",
+    "dayforcehcm.com": "dayforce", "successfactors": "successfactors", "adp.com": "adp",
+    "greenhouse.io": "greenhouse", "lever.co": "lever", "ashbyhq.com": "ashby",
+    "smartrecruiters.com": "smartrecruiters", "workable.com": "workable",
+    "myworkday": "workday", "amazon": "amazon",
+}  # fmt: skip
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,7 +49,35 @@ class Row:
     posted_at: datetime | None = None
     posted_approx: bool = True
     terms: tuple[str, ...] = ()
-    sponsorship: str = ""
+
+    def dump(self) -> dict[str, Any]:
+        """As plain JSON. Closed rows only matter for the board they link to."""
+        return {**asdict(self), "posted_at": iso(self.posted_at)}
+
+    @classmethod
+    def load(cls, data: dict[str, Any]) -> Row:
+        moment = parse_moment(data["posted_at"])
+        lists = {name: tuple(data[name]) for name in ("locations", "terms")}
+        return cls(**{**data, **lists, "posted_at": moment})
+
+    def to_job(self) -> Job:
+        host = urlsplit(self.url).netloc.lower()
+        job = Job(
+            system="list",
+            board=self.source,
+            job_id=self.row_id,
+            company=self.company,
+            title=self.title,
+            apply_url=self.url,
+            locations=list(self.locations),
+            posted_at=self.posted_at,
+            posted_approx=True,
+            kind_hint="Intern" if self.source in ("intern", "intl") else "",
+            ats=next((name for part, name in _HOSTS.items() if part in host), "other"),
+        )
+        for term in self.terms:
+            job.source_flags.append(f"term:{term.lower().replace(' ', '_')}")
+        return job
 
 
 @dataclass(slots=True)
@@ -63,10 +108,39 @@ def parse_simplify(source: str, rows: Iterable[dict[str, Any]]) -> list[Row]:
             active=bool(row.get("active")) and bool(row.get("is_visible", True)),
             posted_at=parse_moment(row.get("date_posted")),
             terms=tuple(row.get("terms") or ()),
-            sponsorship=row.get("sponsorship") or "",
         )
         for row in rows
     ]
+
+
+_CELL_LINK = re.compile(r'<a href="([^"]+)"')
+_TAGS = re.compile(r"<[^>]+>")
+
+
+def parse_speedyapply(page: str, today: datetime) -> list[Row]:
+    """A Markdown table: company, position, place, link, age in days."""
+    rows: list[Row] = []
+    for line in page.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        link = _CELL_LINK.search(cells[-2]) if len(cells) >= 5 else None
+        if link is None:
+            continue
+        company, title, place = (_TAGS.sub("", cell).strip() for cell in cells[:3])
+        age = re.fullmatch(r"(\d+)d", cells[-1])
+        rows.append(
+            Row(
+                source="intl",
+                row_id=hashlib.sha256(link[1].encode()).hexdigest()[:12],
+                company=unescape(company),
+                title=unescape(title),
+                url=unescape(link[1]),
+                # "Hanoi, Vietnam +1" says how many more places there are, not which.
+                locations=tuple(filter(None, [re.sub(r"\s*\+\d+$", "", unescape(place))])),
+                active=True,
+                posted_at=today - timedelta(days=int(age[1])) if age else None,
+            )
+        )
+    return rows
 
 
 def boards_in(rows: Iterable[Row]) -> list[KnownBoard]:

@@ -1,0 +1,76 @@
+"""What one run remembers for the next. It is stored beside the published files."""
+
+from __future__ import annotations
+
+import gzip
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from job_radar.models import Record
+
+FILE = Path("state") / "state.json.gz"
+
+
+@dataclass(slots=True)
+class Tracked:
+    """An open job: its public record, and what is needed to notice that it closed."""
+
+    record: Record
+    misses: int = 0
+    """How many times in a row its board answered without it."""
+    read_at: str = ""
+    """When its own page was last read, for systems whose list leaves the text out."""
+
+
+@dataclass(slots=True)
+class BoardState:
+    system: str
+    board: str
+    name: str = ""
+    active: int = 0
+    """Postings that the public lists show as open on this board."""
+    status: str = ""
+    problem: str = ""
+    etag: str = ""
+    last_tried: str = ""
+    last_answered: str = ""
+    jobs: int = 0
+
+    @property
+    def key(self) -> str:
+        return f"{self.system}:{self.board}"
+
+
+@dataclass(slots=True)
+class State:
+    fingerprint: str = ""
+    """Of the rules the jobs were judged by. New rules mean every board is read in full."""
+    boards: dict[str, BoardState] = field(default_factory=dict)
+    open: dict[str, Tracked] = field(default_factory=dict)
+    skipped: dict[str, str] = field(default_factory=dict)
+    """Key → gate, so that each skip is written to the log once."""
+    lists: dict[str, dict[str, Any]] = field(default_factory=dict)
+    """The public lists as last read: their etag and their rows."""
+
+
+def load_state(folder: Path) -> State:
+    path = folder / FILE
+    if not path.exists():
+        return State()
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    return State(
+        fingerprint=data["fingerprint"],
+        boards={key: BoardState(**value) for key, value in data["boards"].items()},
+        open={key: Tracked(**value) for key, value in data["open"].items()},
+        skipped=data["skipped"],
+        lists=data["lists"],
+    )
+
+
+def save_state(folder: Path, state: State) -> None:
+    path = folder / FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = json.dumps(asdict(state), ensure_ascii=False, separators=(",", ":"))
+    path.write_bytes(gzip.compress(body.encode(), compresslevel=6, mtime=0))

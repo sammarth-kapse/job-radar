@@ -59,6 +59,7 @@ class Job:
     level_hint: str = ""
     place_hints: list[str] = field(default_factory=list)
     ats: str = ""
+    source_flags: list[str] = field(default_factory=list)
 
     # Filled in by the pipeline.
     type: JobType = "FT"
@@ -108,7 +109,7 @@ class Job:
             "payMin": pay.low if pay else None,
             "payMax": pay.high if pay else None,
             "payUnit": pay.unit if pay else None,
-            "flags": sorted(self.flags),
+            "flags": sorted({*self.flags, *self.source_flags}),
             "gate": {
                 "result": self.gate.result,
                 "name": self.gate.name,
@@ -124,6 +125,12 @@ _LEGAL_FORMS = re.compile(
 )
 
 
+def key_parts(key: str) -> tuple[str, str]:
+    """`ashby:Acme Inc:42` → `ashby:Acme Inc`, `42`."""
+    board, _, job_id = key.rpartition(":")
+    return board, job_id
+
+
 def company_key(name: str) -> str:
     """`Acme Robotics, Inc.` and `acme robotics` are the same company."""
     slug = _LEGAL_FORMS.sub("", name.lower().replace("&", " and ").strip(" .,"))
@@ -135,18 +142,25 @@ def iso(moment: datetime | None) -> str | None:
 
 
 def parse_moment(value: object) -> datetime | None:
-    """Read the date forms that job boards use. A bare date becomes midnight UTC."""
+    """Read the date forms that job boards use."""
     if value is None or value == "":
         return None
     if isinstance(value, int | float):
         seconds = value / 1000 if value > 10**11 else value
         return datetime.fromtimestamp(seconds, UTC)
+    words = str(value).strip().replace("Z", "+00:00")
     try:
-        moment = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+        if len(words) == 10:
+            return from_date(date.fromisoformat(words))
+        moment = datetime.fromisoformat(words)
     except ValueError:
         return None
     return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
 
 
 def from_date(day: date) -> datetime:
-    return datetime(day.year, day.month, day.day, tzinfo=UTC)
+    """Noon UTC, because that is the same calendar day everywhere from Honolulu to Tokyo.
+
+    Midnight would turn "closes December 31" into December 30 for every reader in America.
+    """
+    return datetime(day.year, day.month, day.day, 12, tzinfo=UTC)

@@ -1,60 +1,81 @@
-"""Command line: `job-radar run`."""
+"""Command line: `job-radar run` reads everything once and writes the data files."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
-import json
+import shutil
 import sys
+import tempfile
 import time
-from collections import Counter
-from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from job_radar.adapters import ADAPTERS, BoardRef
-from job_radar.crawl import Clock, crawl
+from job_radar import REPO_URL
+from job_radar.crawl import Clock
 from job_radar.http import Fetcher, new_client
 from job_radar.models import Record
-from job_radar.sources.lists import SIMPLIFY, Row, boards_in, parse_simplify
+from job_radar.pipeline import Pipeline
+from job_radar.profile import Profile, ProfileError, load_profile
+from job_radar.publish import fetch_branch, health_record, push_branch, write_run
+from job_radar.state import load_state, save_state
 
 
-async def run(out: Path, minutes: float) -> int:
+async def run_once(folder: Path, profile: Profile, minutes: float) -> Record:
+    """One run on the data in `folder`: it is read as the last run and replaced by this one."""
     started = time.monotonic()
-    now = datetime.now(UTC).isoformat(timespec="seconds")
+    state = load_state(folder)
     async with new_client() as client:
-        http = Fetcher(client)
-        rows: list[Row] = []
-        for name, url in SIMPLIFY.items():
-            rows += parse_simplify(name, (await http.get(url)).json())
-        boards = [b for b in boards_in(rows) if b.active and b.system in ADAPTERS]
-        refs = [BoardRef(b.system, b.board, b.name) for b in boards]
-        results = await crawl(refs, http, Clock.minutes(minutes))
-
-    jobs = sorted((job for r in results for job in r.listing.jobs), key=lambda job: job.key)
-    write_lines(out / "open.jsonl", (job.record(now, now) for job in jobs))
-    statuses = Counter(result.status for result in results)
-    print(f"boards: {dict(statuses)}  jobs: {len(jobs)}  seconds: {time.monotonic() - started:.0f}")
-    for result in results:
-        if not result.spoke or result.status == "dead":
-            print(f"  {result.ref.key}: {result.status} ({result.problem})")
-    for job in jobs[:: max(1, len(jobs) // 12)]:
-        print(f"  {job.company} | {job.title} | {'; '.join(job.locations)} | {job.posted_at}")
-    return 0 if jobs else 1
+        clock = Clock.minutes(minutes)
+        run = Pipeline(profile, state, Fetcher(client), clock, datetime.now(UTC))
+        changes = await run.run()
+    health = health_record(run, changes, time.monotonic() - started)
+    write_run(folder, run, changes, health)
+    save_state(folder, state)
+    return health
 
 
-def write_lines(path: Path, records: Iterable[Record]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w") as file:
-        for record in records:
-            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+def run_command(args: argparse.Namespace) -> int:
+    profile = load_profile(args.profile)
+    if not args.push:
+        summary(asyncio.run(run_once(args.data, profile, args.minutes)))
+        return 0
+    folder = Path(tempfile.mkdtemp(prefix="job-radar-"))
+    try:
+        came_from = fetch_branch(folder, args.remote, args.branch)
+        health = asyncio.run(run_once(folder, profile, args.minutes))
+        push_branch(folder, args.remote, args.branch, came_from, f"Data of {health['startedAt']}")
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    summary(health)
+    return 0
+
+
+def summary(health: Record) -> None:
+    """Counts only. The log of a scheduled run is public."""
+    counts = health["counts"]
+    print(f"{health['startedAt']}  {health['seconds']} s")
+    print("  " + "  ".join(f"{k} {v}" for k, v in counts.items() if not isinstance(v, dict)))
+    for system, facts in health["systems"].items():
+        print(f"  {system}: " + "  ".join(f"{key} {value}" for key, value in facts.items()))
+    active = {k: v for k, v in health["activeBoards"].items() if k != "withoutJobs"}
+    print("  active boards: " + "  ".join(f"{key} {value}" for key, value in active.items()))
+    if health["stoppedHosts"]:
+        print("  hosts that refused: " + ", ".join(health["stoppedHosts"]))
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="job-radar")
+    parser = argparse.ArgumentParser(prog="job-radar", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    runner = commands.add_parser("run", help="read the boards and write the data files")
-    runner.add_argument("--out", type=Path, default=Path("data"))
-    runner.add_argument("--minutes", type=float, default=18.0, help="time budget")
+    runner = commands.add_parser("run", help="read every source once and write the data files")
+    runner.add_argument("--profile", type=Path, help="TOML file (default: $JOB_RADAR_PROFILE)")
+    runner.add_argument("--data", type=Path, default=Path("data"), help="folder for the files")
+    runner.add_argument("--minutes", type=float, default=17.0, help="time budget")
+    runner.add_argument("--push", action="store_true", help="publish to a branch, not a folder")
+    runner.add_argument("--remote", default=REPO_URL, help="repository that holds the branch")
+    runner.add_argument("--branch", default="data", help="branch that --push replaces")
     args = parser.parse_args()
-    sys.exit(asyncio.run(run(args.out, args.minutes)))
+    try:
+        sys.exit(run_command(args))
+    except ProfileError as error:
+        sys.exit(f"job-radar: {error}")
