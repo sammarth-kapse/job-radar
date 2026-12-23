@@ -52,7 +52,7 @@ class Ask:
 class Adapter(Protocol):
     system: ClassVar[str]
     boards_at_once: ClassVar[int]
-    """Systems on one shared host gain nothing from more; Workday gives each tenant its own."""
+    """Enough to keep a host busy at its pace while some answers are slow."""
 
     async def list_jobs(self, ref: BoardRef, ask: Ask) -> Listing:
         """Raises `NotFound` when the board does not exist, `FetchError` when it did not answer."""

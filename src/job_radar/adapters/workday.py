@@ -38,7 +38,7 @@ LOOK_FOR_PINNED = 3
 
 class Workday:
     system: ClassVar[str] = "workday"
-    boards_at_once: ClassVar[int] = 60
+    boards_at_once: ClassVar[int] = 8
 
     async def list_jobs(self, ref: BoardRef, ask: Ask) -> Listing:
         if ask.known:

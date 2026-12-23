@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Literal
 
 from job_radar.adapters import ADAPTERS, Ask, BoardRef, Listing
-from job_radar.http import Fetcher, FetchError, NotFound
+from job_radar.http import FetchError, NotFound, Refused, Stopped
 
-Status = Literal["answered", "empty", "unchanged", "dead", "failed", "not_reached"]
+Status = Literal["answered", "empty", "unchanged", "dead", "refused", "failed", "not_reached"]
 
 
 @dataclass(slots=True)
@@ -41,34 +40,15 @@ class Clock:
         return asyncio.get_running_loop().time() >= self.ends_at
 
 
-async def crawl(
-    refs: Iterable[BoardRef],
-    http: Fetcher,
-    clock: Clock,
-    *,
-    etags: Mapping[str, str] | None = None,
-    worth_reading: Callable[[str], bool] = lambda title: True,
-    searches: tuple[str, ...] = (),
-) -> list[BoardResult]:
-    """Read every board. One board failing never affects another."""
-    known = etags or {}
-    lanes = {system: asyncio.Semaphore(a.boards_at_once) for system, a in ADAPTERS.items()}
-
-    async def one(ref: BoardRef) -> BoardResult:
-        async with lanes[ref.system]:
-            if clock.expired:
-                return BoardResult(ref, "not_reached", problem="time budget used up")
-            ask = Ask(http, known.get(ref.key), worth_reading, searches)
-            return await read_board(ref, ask)
-
-    return await asyncio.gather(*(one(ref) for ref in refs))
-
-
 async def read_board(ref: BoardRef, ask: Ask) -> BoardResult:
     try:
         listing = await ADAPTERS[ref.system].list_jobs(ref, ask)
     except NotFound as error:
         return BoardResult(ref, "dead", problem=str(error))
+    except Stopped as error:
+        return BoardResult(ref, "not_reached", problem=str(error))
+    except Refused as error:
+        return BoardResult(ref, "refused", problem=str(error))
     except FetchError as error:
         return BoardResult(ref, "failed", problem=str(error))
     except (KeyError, TypeError, ValueError, AttributeError) as error:

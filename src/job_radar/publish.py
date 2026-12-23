@@ -121,11 +121,7 @@ def health_record(run: Pipeline, changes: Changes, seconds: float) -> Record:
         },
         "problems": dict(sorted(today.problems.items())[:200]),
         "stoppedHosts": run.http.stopped_hosts,
-        "sharedPace": {
-            name: {"perSecond": round(pace.rate, 2), "slowdowns": pace.slowdowns}
-            for name, pace in run.http.shared.items()
-        },
-        "requests": _requests(run.http.requests),
+        "requests": dict(Counter(run.http.requests).most_common(25)),
     }
 
 
@@ -156,14 +152,6 @@ def _why(board: BoardState) -> str:
 def _source_problems(run: Pipeline) -> dict[str, str]:
     names = ["list:newgrad", "list:intern", "list:intl", "hn"]
     return {name: run.today.problems.get(name, "") for name in names}
-
-
-def _requests(by_host: Mapping[str, int]) -> dict[str, int]:
-    """Workday gives every company a host of its own; together they are one line."""
-    totals: Counter[str] = Counter()
-    for host, count in by_host.items():
-        totals["*.myworkdayjobs.com" if host.endswith("myworkdayjobs.com") else host] += count
-    return dict(totals.most_common(25))
 
 
 def write_lines(path: Path, records: Iterable[Record], *, add: bool = False) -> None:

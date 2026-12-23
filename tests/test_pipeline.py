@@ -15,7 +15,7 @@ import pytest
 from job_radar.compare import Changes
 from job_radar.crawl import Clock
 from job_radar.http import Fetcher
-from job_radar.pipeline import Pipeline
+from job_radar.pipeline import EVERYTHING, Pipeline
 from job_radar.profile import Profile, load_profile
 from job_radar.publish import health_record, write_run
 from job_radar.state import State, load_state, save_state
@@ -80,6 +80,8 @@ class Internet:
             page = 404
         if callable(page):
             page = page(request)
+        if page == "human check":
+            return httpx.Response(429, headers={"cf-mitigated": "challenge"})
         if isinstance(page, int):
             return httpx.Response(page)
         body = page if isinstance(page, str) else json.dumps(page)
@@ -92,6 +94,7 @@ class Runner:
         self.fetcher = fetcher
         self.folder = folder
         self.now = START
+        self.systems: tuple[str, ...] = EVERYTHING
         self.profile: Profile = load_profile()
 
     def run(self, minutes: float = 5) -> Changes:
@@ -99,7 +102,9 @@ class Runner:
 
         async def once(state: State) -> Changes:
             http = self.fetcher(self.internet)
-            pipeline = Pipeline(self.profile, state, http, Clock.minutes(minutes), self.now)
+            pipeline = Pipeline(
+                self.profile, state, http, Clock.minutes(minutes), self.now, self.systems
+            )
             changes = await pipeline.run()
             self.health = health_record(pipeline, changes, 1.0)
             write_run(self.folder, pipeline, changes, self.health)
@@ -223,6 +228,7 @@ class BigCo:
 
     def __init__(self, *numbers: int) -> None:
         self.numbers = list(numbers)
+        self.long_text = ""
 
     def __call__(self, request: httpx.Request) -> Any:
         if request.method == "POST":
@@ -234,8 +240,8 @@ class BigCo:
             return 404
         return {
             "jobPostingInfo": {
-                "title": "Software Engineer",
-                "jobDescription": f"<p>Team {number} writes Go.</p>",
+                "title": self.item(number)["title"],
+                "jobDescription": f"<p>{self.long_text or f'Team {number} writes Go.'}</p>",
                 "location": "Austin, TX",
                 "startDate": "2026-12-20",
                 "canApply": True,
@@ -286,3 +292,83 @@ def test_jobs_that_there_was_no_time_to_read_are_read_next_time(runner: Runner) 
     asked = len(runner.internet.asked)
     runner.run()
     assert any(url.endswith("_R1") for url in runner.internet.asked[asked:])
+
+
+BIGCO_LINK = "https://bigco.wd1.myworkdayjobs.com/Careers/job/Austin-TX/Software-Engineer_R1"
+
+
+def test_a_board_that_asks_for_a_human_is_left_alone_and_its_listed_jobs_still_pass(
+    runner: Runner,
+) -> None:
+    runner.internet.pages["newgrad"] = [list_row(BIGCO_LINK)]
+    runner.internet.pages["bigco"] = "human check"
+    runner.run()
+    assert runner.health["activeBoards"]["withoutJobs"] == {
+        "workday:bigco.wd1/Careers": "refused: asked for a human check"
+    }
+    [record] = runner.lines("open.jsonl")
+    assert (record["key"], record["applyUrl"]) == (f"list:newgrad:{BIGCO_LINK[-6:]}", BIGCO_LINK)
+    assert "text_missing" in record["flags"]
+
+    def times_asked() -> int:
+        return sum("bigco" in url for url in runner.internet.asked)
+
+    assert times_asked() == 1
+    for _ in range(11):
+        runner.run()
+    assert times_asked() == 1  # A day of rest.
+    runner.run()
+    assert times_asked() == 2  # Refused again, so now two days.
+    for _ in range(23):
+        runner.run()
+    assert times_asked() == 2
+
+
+def test_a_listed_job_is_replaced_and_not_closed_when_its_board_answers(runner: Runner) -> None:
+    runner.internet.pages["newgrad"] = [list_row(BIGCO_LINK)]
+    runner.internet.pages["bigco"] = "human check"
+    runner.run()
+    runner.internet.pages["bigco"] = BigCo(1)
+    closed = [record for _ in range(16) for record in runner.run().closed]
+    assert closed == []
+    assert [r["key"] for r in runner.lines("open.jsonl")] == ["workday:bigco.wd1/Careers:R1"]
+
+
+def test_a_page_that_ruled_its_job_out_is_not_read_again(runner: Runner) -> None:
+    """The title "Data Engineer" is vague, and the text of this one is not about programming."""
+    runner.internet.pages["newgrad"] = [list_row(BIGCO_LINK)]
+    board = BigCo(1)
+    board.item = lambda number: {**BigCo.item(number), "title": "Data Engineer"}  # type: ignore[method-assign]
+    board.long_text = "We make reports in Excel. " * 60
+    runner.internet.pages["bigco"] = board
+    runner.run()
+    [skip] = runner.lines("skipped/*.jsonl")
+    assert skip["gate"] == "title_family"
+    asked = len(runner.internet.asked)
+    runner.run()
+    assert not any(url.endswith("_R1") for url in runner.internet.asked[asked:])
+
+
+def test_reading_some_systems_leaves_the_others_as_they_were(runner: Runner) -> None:
+    runner.run()
+    runner.systems = ("workday",)
+    for _ in range(3):
+        assert runner.run().closed == []
+    assert [record["key"] for record in runner.lines("open.jsonl")] == ["greenhouse:acme:1"]
+
+
+def test_a_run_stops_at_its_time_limit_even_when_a_host_hangs(
+    fetcher: Build, tmp_path: Path
+) -> None:
+    runner = Runner(fetcher, tmp_path)
+    runner.run()
+    internet = runner.internet
+
+    async def hangs(request: httpx.Request) -> httpx.Response:
+        if "/boards/acme/" in str(request.url):
+            await asyncio.sleep(60)
+        return internet(request)
+
+    runner.internet = hangs  # type: ignore[assignment]
+    assert runner.run(minutes=0.01).closed == []
+    assert runner.health["systems"]["greenhouse"]["not_reached"] == 1

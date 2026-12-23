@@ -7,7 +7,7 @@ from itertools import pairwise
 import httpx
 import pytest
 
-from job_radar.http import Fetcher, FetchError, HostPacer, NotFound, Refused, SharedPace
+from job_radar.http import Fetcher, FetchError, HostPacer, NotFound, Refused, Stopped, service_of
 
 Build = Callable[..., Fetcher]
 URL = "https://boards.example/jobs"
@@ -57,8 +57,8 @@ def test_a_host_that_keeps_refusing_is_left_alone(fetcher: Build) -> None:
     http = fetcher(lambda request: httpx.Response(403), refusals_before_stop=2)
 
     async def scenario() -> None:
-        for _ in range(5):
-            with pytest.raises(Refused):
+        for number in range(5):
+            with pytest.raises(Refused if number < 2 else Stopped):
                 await http.get(URL)
 
     asyncio.run(scenario())
@@ -75,29 +75,15 @@ def test_a_broken_connection_is_a_failure_and_never_a_missing_page(fetcher: Buil
     assert not isinstance(caught.value, NotFound)
 
 
-def test_one_refusal_slows_every_host_of_a_service_and_good_answers_speed_it_up(
-    fetcher: Build,
-) -> None:
-    """One company's 429 is a message for all of them, and a burst of them is one message."""
-    answers = iter([429, 429, 429])
+def test_a_human_check_is_a_refusal_and_is_never_tried_again(fetcher: Build) -> None:
+    http = fetcher(lambda request: httpx.Response(429, headers={"cf-mitigated": "challenge"}))
+    with pytest.raises(Refused, match="human check"):
+        asyncio.run(http.get(URL))
+    assert http.requests == {"boards.example": 1}
 
-    async def slow_service(request: httpx.Request) -> httpx.Response:
-        status = next(answers, 200)
-        await asyncio.sleep(0.02)
-        return httpx.Response(status, json={})
 
-    pace = SharedPace(rate=2_000, slowest=10, fastest=4_000)
-    http = fetcher(slow_service, shared={"boards.example": pace}, first_pause=0.05)
-
-    async def scenario() -> None:
-        await asyncio.gather(*(http.get(f"https://c{n}.boards.example/") for n in range(40)))
-
-    asyncio.run(scenario())
-    assert (pace.slowdowns, pace.rate) == (1, 1_000)
-
-    async def quiet_stretch() -> None:
-        for _ in range(60):
-            await http.get(URL)
-
-    asyncio.run(quiet_stretch())
-    assert pace.rate > 1_000
+def test_companies_on_workday_share_one_pace() -> None:
+    assert service_of("https://acme.wd1.myworkdayjobs.com/x") == service_of(
+        "https://other.wd5.myworkdayjobs.com/y"
+    )
+    assert service_of(URL) == "boards.example"

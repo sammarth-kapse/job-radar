@@ -6,7 +6,7 @@ import asyncio
 import math
 import zlib
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -35,10 +35,15 @@ from job_radar.sources.lists import (
 from job_radar.sources.page import PageReader
 from job_radar.state import BoardState, State, Tracked
 
+OTHER = "other"
+"""Everything that is not a company board: single pages on other sites, and the hiring thread."""
+EVERYTHING = (*ADAPTERS, OTHER)
 RUNS_PER_DAY = 12
+LONGEST_REST = timedelta(days=8)
+TRUSTED_FOR = timedelta(days=2)
 ONCE_A_DAY = timedelta(hours=20)
 READS_AT_ONCE = 4
-LISTING_GATES = {"title_family", "location", "level"}
+READ = "read:"
 LISTS_WITHOUT_TEXT = {SmartRecruiters.system, Workday.system}
 
 
@@ -46,6 +51,8 @@ LISTS_WITHOUT_TEXT = {SmartRecruiters.system, Workday.system}
 class Skip:
     job: Job
     gate: Gate
+    read: bool = True
+    """Whether it took the job's own page to decide."""
 
 
 @dataclass(slots=True)
@@ -64,6 +71,8 @@ class Today:
     pages_read: Counter[str] = field(default_factory=Counter)
     gone: set[str] = field(default_factory=set)
     """Jobs whose own page says that they are no longer there."""
+    replaced: set[str] = field(default_factory=set)
+    """Jobs known from a list, whose own board has now brought them in."""
 
 
 def rules_fingerprint(profile: Profile) -> str:
@@ -74,13 +83,20 @@ def rules_fingerprint(profile: Profile) -> str:
 
 class Pipeline:
     def __init__(
-        self, profile: Profile, state: State, http: Fetcher, clock: Clock, now: datetime
+        self,
+        profile: Profile,
+        state: State,
+        http: Fetcher,
+        clock: Clock,
+        now: datetime,
+        systems: Collection[str] = EVERYTHING,
     ) -> None:
         self.profile = profile
         self.state = state
         self.http = http
         self.clock = clock
         self.now = now
+        self.systems = systems
         self.stamp = iso(now) or ""
         self.today = Today()
         self.pages = PageReader(http)
@@ -103,8 +119,9 @@ class Pipeline:
         async with asyncio.TaskGroup() as tasks:
             for board in self.boards_due():
                 tasks.create_task(in_lane(board))
-            tasks.create_task(self.read_hackernews())
-        waiting, pages = self.take_rows(rows)
+            if OTHER in self.systems:
+                tasks.create_task(self.read_hackernews())
+        waiting, pages = self.take_rows(rows) if OTHER in self.systems else ([], [])
         await asyncio.gather(self.read_each(waiting), self.read_again(), self.read_pages(pages))
         return self.conclude()
 
@@ -168,8 +185,13 @@ class Pipeline:
             named = board.key.lower() in always or company_key(board.name) in wanted
             return (board.active > 0 or named) and board.status != "dead"
 
-        priority = [board for board in self.state.boards.values() if is_priority(board)]
-        rest = [board for board in self.state.boards.values() if not is_priority(board)]
+        boards = [
+            board
+            for board in self.state.boards.values()
+            if board.system in self.systems and not self.is_resting(board)
+        ]
+        priority = [board for board in boards if is_priority(board)]
+        rest = [board for board in boards if not is_priority(board)]
         self._in_full = {
             board.key
             for board in self._daily_share(priority, lambda board: board.last_full)
@@ -189,6 +211,13 @@ class Pipeline:
         waiting = sorted((b for b in boards if self._is_older(last(b), ONCE_A_DAY)), key=last)
         never = sum(not last(board) for board in waiting)
         return waiting[: never + math.ceil(len(boards) / (RUNS_PER_DAY - 2))]
+
+    def is_resting(self, board: BoardState) -> bool:
+        """A board that refused is left alone for a day, then two, then four, then eight."""
+        if not board.refusals:
+            return False
+        rest = min(timedelta(days=2 ** (board.refusals - 1)), LONGEST_REST)
+        return not self._is_older(board.last_tried, rest)
 
     def _is_older(self, stamp: str, age: timedelta) -> bool:
         moment = parse_moment(stamp)
@@ -210,8 +239,15 @@ class Pipeline:
             known=(lambda job_id: self.is_known(f"{ref.key}:{job_id}")) if news_only else None,
             pinned=board.pinned,
         )
-        result = await read_board(ref, ask)
+        try:
+            async with asyncio.timeout_at(self.clock.ends_at):
+                result = await read_board(ref, ask)
+        except TimeoutError:
+            result = BoardResult(ref, "not_reached", problem="the run ended first")
         self.today.results[ref.key] = result
+        if result.status == "not_reached":
+            return  # Not asked, or not to the end: nothing is known, and it is first in line.
+        board.refusals = board.refusals + 1 if result.status == "refused" else 0
         if result.spoke and not board.last_answered:
             self.today.first_answers.add(ref.key)
         board.status, board.problem, board.last_tried = result.status, result.problem, self.stamp
@@ -243,9 +279,9 @@ class Pipeline:
             self.settle(job)
             return True
         if self.same_rules:
-            old_gate = self.state.skipped.get(job.key)
-            if old_gate and old_gate not in LISTING_GATES:
-                self.today.skips[job.key] = Skip(job, Gate("skip", old_gate))
+            decided = self.state.skipped.get(job.key, "")
+            if decided.startswith(READ):
+                self.today.skips[job.key] = Skip(job, Gate("skip", decided.removeprefix(READ)))
                 return True
             if old := self.state.open.get(job.key):
                 record = {**old.record, "lastSeen": self.stamp}
@@ -256,7 +292,7 @@ class Pipeline:
         complete_facts(job)
         gate = judge(job, self.profile)
         if gate.result == "skip":
-            self.today.skips[job.key] = Skip(job, gate)
+            self.today.skips[job.key] = Skip(job, gate, read=False)
             return True
         return False
 
@@ -299,9 +335,11 @@ class Pipeline:
         async def one(job: Job) -> None:
             async with lanes[job.system]:
                 try:
-                    if not self.clock.expired:
+                    async with asyncio.timeout_at(self.clock.ends_at):
                         await ADAPTERS[job.system].read(job, self.http)
-                        self.today.pages_read[job.system] += 1
+                    self.today.pages_read[job.system] += 1
+                except TimeoutError:
+                    pass  # It stays unread, and the next run reads it first.
                 except NotFound:
                     self.today.jobs.pop(job.key, None)
                     self.today.gone.add(job.key)
@@ -341,8 +379,9 @@ class Pipeline:
                 return
             ref = BoardRef(hackernews.SYSTEM, str(thread["id"]))
             known = {} if not self.same_rules else {**self.state.open, **self.state.skipped}
-            jobs = await hackernews.read_new_ads(self.http, thread, known)
-        except (FetchError, KeyError, TypeError) as error:
+            async with asyncio.timeout_at(self.clock.ends_at):
+                jobs = await hackernews.read_new_ads(self.http, thread, known)
+        except (FetchError, KeyError, TypeError, TimeoutError) as error:
             self.today.problems["hn"] = str(error)
             return
         self.today.results[ref.key] = BoardResult(ref, "answered")
@@ -352,7 +391,7 @@ class Pipeline:
             key = f"{ref.key}:{number}"
             if gate := self.state.skipped.get(key):
                 stub = Job(ref.system, ref.board, str(number), "", "", "")
-                self.today.skips[key] = Skip(stub, Gate("skip", gate))
+                self.today.skips[key] = Skip(stub, Gate("skip", gate.removeprefix(READ)))
             elif old := self.state.open.get(key):
                 self.today.jobs[key] = Tracked({**old.record, "lastSeen": self.stamp})
         for job in jobs:
@@ -381,8 +420,16 @@ class Pipeline:
             urls.add(address)
             link = locate(row.url)
             if link and self._on_a_board(link):
+                if (link.system, link.job_id) in self.today.ids:
+                    self.today.replaced.add(row.to_job().key)
                 continue
             job = self._from_link(link, row) or row.to_job()
+            if link and link.board and job.system != Workday.system:
+                # Its board does not answer, and its page is on the same system. The list's own
+                # words are all there is, and they are enough to pass as unclear.
+                if not self.take(job):
+                    self.settle(job)
+                continue
             old = self.state.open.get(job.key)
             untold = old is not None and not old.record["textHash"] and self.is_stale(job.key, old)
             if not self.take(job) or untold:
@@ -394,7 +441,7 @@ class Pipeline:
         if (link.system, link.job_id) in self.today.ids:
             return True
         board = self._by_lower.get(f"{link.system}:{link.board}".lower())
-        if board is None or not board.last_answered:
+        if board is None or self._is_older(board.last_answered, TRUSTED_FOR):
             return False
         result = self.today.results.get(board.key)
         # A search can overlook a job, so for those boards the link is followed.
@@ -404,7 +451,7 @@ class Pipeline:
         if link is None or link.system != Workday.system:
             return None
         board = self._by_lower.get(f"{link.system}:{link.board}".lower())
-        if board is None or not board.last_answered:
+        if board is None or self._is_older(board.last_answered, TRUSTED_FOR):
             return None
         return job_from_link(BoardRef(board.system, board.board, board.name), row.url, row.title)
 
@@ -414,8 +461,10 @@ class Pipeline:
         async def one(job: Job) -> None:
             async with lane:
                 try:
-                    if not self.clock.expired and await self.pages.read(job):
-                        self.today.pages_read["page"] += 1
+                    async with asyncio.timeout_at(self.clock.ends_at):
+                        self.today.pages_read["page"] += await self.pages.read(job)
+                except TimeoutError:
+                    return self.settle(job)
                 except NotFound:
                     self.today.jobs.pop(job.key, None)
                     self.today.gone.add(job.key)
@@ -439,7 +488,7 @@ class Pipeline:
             jobs,
             absent={key: self._seen(key) for key in self.state.open if key not in jobs},
             skipped=today.skips.keys(),
-            merged=merged,
+            merged=merged | today.replaced,
             now=self.stamp,
         )
         fresh = {
@@ -455,9 +504,11 @@ class Pipeline:
         self.new_skips = [
             skip
             for key, skip in today.skips.items()
-            if self.state.skipped.get(key) != skip.gate.name
+            if self.state.skipped.get(key, "").removeprefix(READ) != skip.gate.name
         ]
-        self.state.skipped = remembered | {k: skip.gate.name for k, skip in today.skips.items()}
+        self.state.skipped = remembered | {
+            key: f"{READ if skip.read else ''}{skip.gate.name}" for key, skip in today.skips.items()
+        }
         self.state.open = changes.open
         self.state.fingerprint = rules_fingerprint(self.profile)
         return changes

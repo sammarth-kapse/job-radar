@@ -80,10 +80,11 @@ commit. The push fails if another run published in between, so nothing is lost s
 
 ## How it treats the sites it reads
 
-- At most 2 requests a second per host. All Workday companies share one limit behind the
-  scenes, so they share one pace here, which halves on a "too many requests" and recovers slowly.
-- Conditional requests where the host supports them, back-off that the whole host respects, and
-  a stop for the rest of the run when a host keeps refusing.
+- At most 2 requests a second per host. Workday gives every company a host name of its own, but
+  it is one service, so all of them together count as one host.
+- Conditional requests where the host supports them, and back-off that the whole host respects.
+- A refusal is respected. A page that asks for proof of being human is never retried: that board
+  is left alone for a day, then two, then four. Five refusals in a row end the run for that host.
 - A user agent that names this project and links here.
 - Other careers pages are read only where `robots.txt` allows it, once per job.
 
@@ -92,7 +93,10 @@ commit. The push fails if another run published in between, so nothing is lost s
 - No sign-ins, no CAPTCHAs, no way around a block. LinkedIn, Indeed, Glassdoor and Handshake are
   never read.
 - No scoring and no applying. It finds and filters; judging is someone else's job.
-- It does not see everything. Companies with their own careers system appear only when a list
+- It does not see everything. Workday asks most callers from a data centre to prove they are
+  human, so a run on GitHub Actions reads few of its boards. The ones it could not read are named
+  in `health.json`, and their jobs from the public lists still come through, without the text.
+  From an ordinary connection, `job-radar run --systems workday --push` adds them. Companies with their own careers system appear only when a list
   links to them. SmartRecruiters gives the same empty answer for a company without openings and
   for one that does not exist, so a dead board there looks empty.
 

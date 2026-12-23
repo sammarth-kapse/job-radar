@@ -39,6 +39,8 @@ class BoardState:
     last_full: str = ""
     """When the whole board was last read, as opposed to only its news."""
     pinned: int = 0
+    refusals: int = 0
+    """In a row. Each one doubles the time that the board is left alone."""
     jobs: int = 0
     guessed: bool = False
     """The link only gave a job's number, so the board's name was guessed from the company's."""
@@ -55,7 +57,8 @@ class State:
     boards: dict[str, BoardState] = field(default_factory=dict)
     open: dict[str, Tracked] = field(default_factory=dict)
     skipped: dict[str, str] = field(default_factory=dict)
-    """Key → gate, so that each skip is written to the log once."""
+    """Key → gate, so that each skip is written to the log once. After `read:` when it took the
+    job's own page to decide, so that the page is not read again on every run."""
     lists: dict[str, dict[str, Any]] = field(default_factory=dict)
     """The public lists as last read: their etag and their rows."""
 
