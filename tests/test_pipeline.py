@@ -205,7 +205,7 @@ def test_a_site_that_never_describes_its_jobs_is_not_asked_for_all_of_them(runne
 
 
 def test_jobs_that_new_rules_let_through_are_news_only_when_fresh(runner: Runner) -> None:
-    today = greenhouse_job(3, "Account Executive", first_published="2026-12-23T04:00:00-05:00")
+    today = greenhouse_job(3, "Executive Editor", first_published="2026-12-23T04:00:00-05:00")
     runner.internet.pages["acme"]["jobs"].append(today)
     runner.run()
     titles = replace(runner.profile.titles, want=re.compile("executive", re.I))
