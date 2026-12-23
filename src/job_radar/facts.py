@@ -55,6 +55,10 @@ def type_of(job: Job) -> JobType:
     return "Intern" if "intern" in job.level_hint.lower() else "FT"
 
 
+def is_for_new_grads(title: str) -> bool:
+    return bool(_NEW_GRAD.search(title))
+
+
 def level_of(job: Job) -> Level | None:
     title = _MANAGES_THINGS.sub("", job.title)
     if job.type == "Intern":
@@ -66,7 +70,7 @@ def level_of(job: Job) -> Level | None:
     for pattern, level in _LADDER:
         if pattern.search(title):
             return level
-    if _NEW_GRAD.search(job.kind_hint):
+    if is_for_new_grads(job.kind_hint):
         return "new_grad"
     if asked := years_asked(job.text or ""):
         return "entry" if asked[0] <= 1 else "mid" if asked[0] <= 5 else "senior"

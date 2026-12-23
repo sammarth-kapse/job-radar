@@ -188,6 +188,13 @@ def test_a_link_to_an_unknown_careers_page_is_read_from_its_metadata(runner: Run
     assert not any("careers.example" in url for url in again)  # Read once a day at most.
 
 
+def test_a_list_can_tell_that_a_plain_title_is_an_internship(runner: Runner) -> None:
+    runner.internet.pages["intern"] = [list_row("https://job-boards.greenhouse.io/acme/jobs/1")]
+    runner.run()
+    [job] = runner.lines("open.jsonl")
+    assert (job["key"], job["type"], job["level"]) == ("greenhouse:acme:1", "Intern", "intern")
+
+
 def test_a_site_that_never_describes_its_jobs_is_not_asked_for_all_of_them(runner: Runner) -> None:
     links = [f"https://careers.example/job/{number}" for number in range(100, 112)]
     runner.internet.pages["newgrad"] += [list_row(link) for link in links]

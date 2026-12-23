@@ -26,6 +26,7 @@ from job_radar.models import Gate, Job, company_key, iso, key_parts, parse_momen
 from job_radar.profile import Profile
 from job_radar.sources import hackernews
 from job_radar.sources.lists import (
+    INTERNSHIPS,
     SIMPLIFY,
     SPEEDYAPPLY,
     Row,
@@ -106,6 +107,7 @@ class Pipeline:
         self.pages = PageReader(http)
         self.unread: list[Job] = []
         self._in_full: set[str] = set()
+        self._listed_internships: set[tuple[str, str]] = set()
         self.same_rules = state.fingerprint == rules_fingerprint(profile)
         self._by_lower = {key.lower(): board for key, board in state.boards.items()}
         self._merged_into = {
@@ -154,6 +156,8 @@ class Pipeline:
             except (FetchError, KeyError, TypeError) as error:
                 self.today.problems[f"list:{name}"] = str(error)
             rows += [Row.load(row) for row in known.get("rows", [])]
+        links = [locate(row.url) for row in rows if row.active and row.source in INTERNSHIPS]
+        self._listed_internships = {(link.system, link.job_id) for link in links if link}
         return rows
 
     def note_boards(self, rows: list[Row]) -> None:
@@ -293,7 +297,7 @@ class Pipeline:
                 return True
             if job.key in self._merged_into:
                 return True
-        complete_facts(job)
+        self.complete(job)
         gate = judge(job, self.profile)
         if gate.result == "skip":
             self.today.skips[job.key] = Skip(job, gate, read=False)
@@ -360,7 +364,7 @@ class Pipeline:
         """The final word on a job for this run."""
         if job.text is None and job.key in self.state.open:
             return  # Reading it again did not work. What was known before still stands.
-        complete_facts(job)
+        self.complete(job)
         job.gate = judge(job, self.profile)
         if job.gate.result == "skip":
             self.today.skips[job.key] = Skip(job, job.gate)
@@ -375,6 +379,14 @@ class Pipeline:
         self.today.jobs[job.key] = Tracked(job.record(self.stamp, self.stamp), read_at=read_at)
         if job.text:
             self.today.texts[job.key] = job.text
+
+    def complete(self, job: Job) -> None:
+        """The facts, with what the public lists know. A board can call an internship just
+        "Software Engineer", and then only the list of internships tells the two apart."""
+        listed = (job.system, job.job_id) in self._listed_internships
+        if listed and "Intern" not in job.kind_hint and not facts.is_for_new_grads(job.title):
+            job.kind_hint = f"{job.kind_hint} Intern".strip()
+        complete_facts(job)
 
     # --- Other sources ------------------------------------------------------------------------
 

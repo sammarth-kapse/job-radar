@@ -23,6 +23,9 @@ SIMPLIFY = {
 
 SPEEDYAPPLY = f"{RAW}/speedyapply/2027-SWE-College-Jobs/main/INTERN_INTL.md"
 
+INTERNSHIPS = ("intern", "intl")
+"""The lists that hold internships only."""
+
 # Names for the systems behind other careers pages, for the `ats` field only.
 _HOSTS = {
     "oraclecloud.com": "oracle", "icims.com": "icims", "eightfold.ai": "eightfold",
@@ -72,7 +75,7 @@ class Row:
             locations=list(self.locations),
             posted_at=self.posted_at,
             posted_approx=True,
-            kind_hint="Intern" if self.source in ("intern", "intl") else "",
+            kind_hint="Intern" if self.source in INTERNSHIPS else "",
             ats=next((name for part, name in _HOSTS.items() if part in host), "other"),
         )
         for term in self.terms:
