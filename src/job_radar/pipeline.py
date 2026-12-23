@@ -525,6 +525,7 @@ class Pipeline:
 
 def complete_facts(job: Job) -> None:
     """Fill in what the source left out, from the title and the text."""
+    job.title = " ".join(job.title.split())
     job.type = facts.type_of(job)
     job.level = facts.level_of(job)
     if job.text:

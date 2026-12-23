@@ -18,7 +18,7 @@ from functools import lru_cache
 
 from job_radar.facts import years_asked
 from job_radar.models import Gate, Job, Verdict
-from job_radar.places import ELSEWHERE, EUROPE, US, regions_of
+from job_radar.places import ELSEWHERE, EUROPE, US, place_in_title, regions_of
 from job_radar.profile import Profile
 from job_radar.text import snippet
 
@@ -103,7 +103,7 @@ _CODING = re.compile(
 _TECHNICAL = re.compile(r"engineer|technic|comput|digital|data|develop|program|\btech\b|r&d", re.I)
 _EARLY = {"intern", "new_grad", "entry"}
 _ENGINEER = re.compile(r"\b(engineer|developer|programmer|technical staff|architect)\b", re.I)
-ENOUGH_CODING = 4
+ENOUGH_CODING = 3
 PLENTY_OF_CODING = 7
 TOO_SHORT_TO_TELL = 1_000
 
@@ -153,7 +153,10 @@ def location(job: Job, profile: Profile) -> Gate:
     regions = frozenset[str]().union(*(found for _, found in named))
     unknown = [place for place, found in named if not found]
     if not regions:
-        regions = frozenset[str]().union(*(regions_of(hint) for hint in job.place_hints))
+        # "Remote", but the title ends in "- Austin, TX", or the source names an office.
+        regions = regions_of(place_in_title(job.title)) or frozenset[str]().union(
+            *(regions_of(hint) for hint in job.place_hints)
+        )
         unknown = [] if regions else unknown
     reachable = regions & wanted
     if reachable:
@@ -173,14 +176,12 @@ def level(job: Job, profile: Profile) -> Gate:
         return Gate("pass", name)  # Several roles, several levels.
     if job.level in profile.skip_levels:
         return Gate("skip", name, f"{job.level}: {job.title}")
-    years = years_asked(job.text or "") if job.type == "FT" else None
-    if years is not None and years > profile.max_years:
-        return Gate("skip", name, f"asks for {years}+ years")
+    asked = years_asked(job.text or "") if job.type == "FT" else None
+    if asked and asked[0] > profile.max_years:
+        return Gate("skip", name, snippet(asked[1]))
     if job.level == "senior":
         job.flag("senior")
-        return Gate(
-            "unclear", name, f"senior; asks for {years if years is not None else '?'}+ years"
-        )
+        return Gate("unclear", name, f"senior: {snippet(asked[1]) if asked else 'by its title'}")
     return Gate("pass", name)
 
 
@@ -211,13 +212,26 @@ _LICENCE_NOTICE = re.compile(
 )
 _ANOTHER_WAY_IN = re.compile(
     r"\bor\b[^.]{0,120}\b(authori[sz]ed to work|eligible (to|for)|work authori[sz]ation"
-    r"|(valid|work|employment) visa|visa holders?|able to obtain|(export|required|government|"
-    r"necessary) (licen[sc]e|authori[sz]ations?|approvals?))",
+    r"|(valid|work|employment|long[- ]term) visa|visa holders?|able to obtain"
+    r"|(a|an|export|required|government|necessary) (licen[sc]e|exemption|authori[sz]ations?"
+    r"|approvals?))",
     re.I,
 )
 _REQUIRED = re.compile(
     r"\b(must|shall|require[sd]?|requirements?|requiring|only|mandatory|proof of|needs? to be"
     r"|(limited|restricted) to|have to be|verification of)\b",
+    re.I,
+)
+# "Security clearance requirements:", when what follows does not say which.
+_ONLY_A_HEADING = re.compile(
+    r"^(security )?clearance( requirements?| level)?\s*:?"
+    r"(?!.*(secret|\bTS\b|active|obtain|must|yes))",
+    re.I,
+)
+# "H-1B and green card sponsorship available" is the opposite of a demand.
+_OFFERS_HELP = re.compile(
+    r"\b(visa|green card|H-?1B)\b[^.]{0,40}\b(sponsor|support|assist)[^.]*"
+    r"(?<!not )(?<!no )\b(available|offered|provided|for|candidates)\b",
     re.I,
 )
 # A bullet that opens with it: "- U.S. citizen willing to undergo a background investigation".
@@ -250,7 +264,7 @@ _WISH = re.compile(
 _SOMETIMES = re.compile(
     r"\bmay (also )?(be )?(requir|need|ask|necess)|\bsome (roles|positions|projects|teams)\b"
     r"|\bcertain (roles|positions|projects)\b|\bif (required|needed|applicable)\b|\bdepending on\b"
-    r"|\bcould require\b|\bmight\b",
+    r"|\bcould require\b|\bmight\b|\bany (required )?(citizenship|(security )?clearance)\b",
     re.I,
 )
 _ASKS_CLEARANCE = re.compile(
@@ -269,6 +283,10 @@ def citizenship_required(job: Job, profile: Profile) -> Gate:
     for said in (title, *statements(job.text or "")):
         words = said.words
         if words.endswith("?"):
+            continue
+        if _ONLY_A_HEADING.match(words):
+            continue
+        if _OFFERS_HELP.search(words) and not _NO_SPONSOR.search(words):
             continue
         optional = said.optional and not _PLAINLY_REQUIRED.search(words)
         if _CITIZEN.search(words) and not _FAIR_HIRING.search(words):
@@ -336,8 +354,9 @@ _WELCOMES = re.compile(
 )
 _NEVER_FOR_INTERNS = re.compile(r"\b(CPT|F-?1)\b|\b(student )?visa holders\b")
 _RIGHT_TO_WORK = re.compile(
-    r"\b(right|eligib\w+|authori[sz]\w+|permission|entitled|permitted)\b[^.]{0,40}\bto "
-    r"(live and |legally )?work\b|\b(valid|existing) (work )?(permit|visa)\b|\bwork permit\b",
+    r"\bright to (live and |legally )?work\b|\b(eligib|authori[sz]|entitl|permi)\w*\b[^.]{0,30}"
+    r"\bto (live and |legally )?work (in|for|within) (?!an?\b)|\b(valid|existing) (work )?"
+    r"(permit|visa)\b|\bwork permit\b",
     re.I,
 )
 _MUST_ALREADY = re.compile(
@@ -356,8 +375,8 @@ def sponsorship(job: Job, profile: Profile) -> Gate:
     offered = never = this_role = None
     for said in statements(job.text or ""):
         words = said.words
-        if _QUESTION.search(words):
-            continue
+        if _QUESTION.search(words) or "export" in words.lower():
+            continue  # "Without sponsorship for an export license" is not about visas.
         refuses = bool(_NO_SPONSOR.search(words))
         shuts_students = bool(_NO_STUDENT_VISA.search(words)) and not _WELCOMES.search(words)
         if _SPONSORS.search(words) and not refuses:
@@ -369,7 +388,11 @@ def sponsorship(job: Job, profile: Profile) -> Gate:
             never = never or words
         if refuses:
             this_role = this_role or words
-        must_already = _RIGHT_TO_WORK.search(words) and _MUST_ALREADY.search(words)
+        must_already = (
+            _RIGHT_TO_WORK.search(words)
+            and _MUST_ALREADY.search(words)
+            and not _SOMETIMES.search(words)
+        )
         if job.region == EUROPE and not offered and (refuses or must_already):
             return Gate("skip", "right_to_work_required", snippet(words))
     if offered:
@@ -386,7 +409,7 @@ def sponsorship(job: Job, profile: Profile) -> Gate:
 
 _UNDERGRAD_ONLY = re.compile(
     r"\brising (sophomore|junior|senior)s?\b|\b(sophomore|junior)s?( status| standing)?"
-    r"(/|,? or |, | and )(a )?(rising )?(junior|senior)s?\b"
+    r"(/|,? or |, | and )(a )?(rising )?(junior|senior)s?\b(?![- ]level)"
     r"|\b(current|currently|enrolled|pursuing|must be|open to)\b[^.]{0,50}\bundergraduates?\b",
     re.I,
 )
@@ -421,10 +444,12 @@ def degree(job: Job, profile: Profile) -> Gate:
                 if not _BELOW_PHD.search(text) and not one.optional:
                     return Gate("skip", name, snippet(one.words))
                 break
-    if profile.degree in ("masters", "phd") and not _BEYOND_BACHELOR.search(text):
+    program = job.type == "Intern" or job.level == "new_grad"
+    if program and profile.degree != "bachelors" and not _BEYOND_BACHELOR.search(text):
         for one in said:
             if _UNDERGRAD_ONLY.search(one.words) and not one.optional:
-                return Gate("skip", name, snippet(one.words))
+                open_to_more = _WISH.search(one.words) or "recent grad" in one.words
+                return Gate("unclear" if open_to_more else "skip", name, snippet(one.words))
         for one in said:
             if job.type == "Intern" and _BACHELOR.search(one.words) and not one.optional:
                 job.flag("bachelors_named")
@@ -536,9 +561,13 @@ def _month_index(year: int, month: int) -> int:
 _LONG_PROGRAM = re.compile(
     r"\bapprentice(ship)?\b|\bplacement year\b|\byear in industry\b|\b(12|13)[- ]month\b"
     r"|\bindustrial placement\b|\b(year|yearlong|year-long) placement\b|\bwerkstudent\w*"
-    r"|\bworking student\b|\bstudentische\b|\bausbildung\b|\bduales studium\b|\balternan\w+\b",
+    r"|\bstudentische\b|\bausbildung\b|\bduales studium\b|\balternan\w+\b",
     re.I,
 )
+
+
+# Depends on the country: a job for enrolled students in Germany, any internship elsewhere.
+_WORKING_STUDENT = re.compile(r"\bworking student\b", re.I)
 
 
 def program_type(job: Job, profile: Profile) -> Gate:
@@ -548,9 +577,9 @@ def program_type(job: Job, profile: Profile) -> Gate:
         return Gate("pass", name)
     if match := _LONG_PROGRAM.search(job.title):
         return Gate("skip", name, match[0])
-    for said in statements(job.text or ""):
-        if _LONG_PROGRAM.search(said.words):
-            return Gate("unclear", name, snippet(said.words))
+    for words in (job.title, *(said.words for said in statements(job.text or ""))):
+        if _LONG_PROGRAM.search(words) or _WORKING_STUDENT.search(words):
+            return Gate("unclear", name, snippet(words))
     return Gate("pass", name)
 
 

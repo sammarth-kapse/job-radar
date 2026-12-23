@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from job_radar.places import regions_of, with_country
+from job_radar.places import place_in_title, regions_of, with_country
 
 
 @pytest.mark.parametrize(
@@ -34,6 +34,8 @@ from job_radar.places import regions_of, with_country
             ],
         ),
         ({"Europe", "US"}, ["London, New York", "New York, NY, London, United Kingdom"]),
+        ({"Europe", "elsewhere"}, ["London, Warsaw, Singapore, Bangalore"]),
+        ({"elsewhere"}, ["London, ON, Canada", "Singapore", "Remote - Worldwide"]),
         (set(), ["Remote", "Hybrid", "", "Home Office", "Join us", "Ontario, CA", "New England"]),
     ],
 )  # fmt: skip
@@ -55,3 +57,16 @@ def test_a_separate_country_is_added_when_the_place_does_not_tell(
     place: str, country: str, full: str
 ) -> None:
     assert with_country(place, country) == full
+
+
+@pytest.mark.parametrize(
+    ("title", "place"),
+    [
+        ("Software Engineer, AI Data - Fresno, CA, USA", "Fresno, CA, USA"),
+        ("Software Intern (London)", "London"),
+        ("Software Engineer - Payments", ""),
+        ("Software Engineer", ""),
+    ],
+)
+def test_a_place_at_the_end_of_a_title(title: str, place: str) -> None:
+    assert place_in_title(title) == place

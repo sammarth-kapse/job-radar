@@ -196,9 +196,11 @@ def regions_of(place: str) -> frozenset[str]:
         if not (ending and match.start() == 0 and ending[1] != _iso_of(match[1])):
             regions.add(_COUNTRY_REGION[match[1]])
     cities = [(m.start(), _CITIES[m[1]]) for m in _CITY.finditer(low)]
-    american = {US} if any(code == "US" for _, code in cities) else set()
     if regions:
-        return frozenset(regions | american)
+        # "London, Singapore" is two places, while "London, ON, Canada" is one.
+        return frozenset(
+            regions | {r for c in _whole_cities(low, text) if (r := _region_of_code(c))}
+        )
 
     if _PROVINCE_CODE.search(text):
         return frozenset({ELSEWHERE})
@@ -221,6 +223,32 @@ def regions_of(place: str) -> frozenset[str]:
         region = _region_of_code(code_at_end[1])
         regions |= {region} if region else set()
     return frozenset(regions)
+
+
+_TITLE_END = re.compile(r"\s+[-–—|]\s+([^-–—|()]+)$|\(([^()]+)\)$")
+
+
+def place_in_title(title: str) -> str:
+    """`Software Engineer - Austin, TX` → `Austin, TX`; empty when the end names no place."""
+    match = _TITLE_END.search(title.strip())
+    ending = (match[1] or match[2]).strip() if match else ""
+    return ending if regions_of(ending) else ""
+
+
+_STATE_NEXT = re.compile(
+    rf",?\s*(({_CODES}|ON|QC|BC|AB|MB|NS|NB|SK)(?!\w)"
+    rf"|(?i:{'|'.join(STATES)}|ontario|quebec|british columbia)\b)"
+)
+
+
+def _whole_cities(low: str, text: str) -> list[str]:
+    """Countries of the cities that stand for themselves: American ones, and all others that no
+    state or province follows, because "London, ON" is not the London everybody knows."""
+    return [
+        _CITIES[match[1]]
+        for match in _CITY.finditer(low)
+        if _CITIES[match[1]] == "US" or not _STATE_NEXT.match(text, match.end())
+    ]
 
 
 def _iso_of(country: str) -> str:

@@ -66,9 +66,8 @@ def level_of(job: Job) -> Level | None:
     for pattern, level in _LADDER:
         if pattern.search(title):
             return level
-    years = years_asked(job.text or "")
-    if years is not None:
-        return "entry" if years <= 1 else "mid" if years <= 5 else "senior"
+    if asked := years_asked(job.text or ""):
+        return "entry" if asked[0] <= 1 else "mid" if asked[0] <= 5 else "senior"
     hint = job.level_hint.lower()
     return "entry" if "entry" in hint else "mid" if "associate" in hint else None
 
@@ -113,14 +112,14 @@ _EXPERIENCE = re.compile(
 )
 
 
-def years_asked(text: str) -> int | None:
-    """The fewest years of experience that any line asks for, or None when none is asked.
+def years_asked(text: str) -> tuple[int, str] | None:
+    """The fewest years of experience that any line asks for, with that line's words.
 
     "BS and 8 years, MS and 5, or PhD and 2" asks for 2: the lowest number is what a reader
     could qualify with, so it is the one that may count against a job.
     """
     found = [
-        _number(match[1])
+        (_number(match[1]), f"{_line_start(text, match)}{match[0]}{match['after']}".strip())
         for match in _YEARS.finditer(text)
         if _EXPERIENCE.search(match["after"]) or _EXPERIENCE.search(_line_start(text, match))
     ]

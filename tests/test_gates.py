@@ -68,6 +68,7 @@ LONDON = {"title": "Software Intern", "place": "London, UK"}
     [
         "- Must be a U.S. Person due to required access to U.S. export-controlled information",
         "- U.S. citizenship is required.",
+        "- Visa sponsorship is not available; candidates must be US citizens or green card holders",
         "- U.S. citizen able to pass a background investigation and to work now and then at "
         "government or customer sites",
         "U.S. Citizenship, Lawful Permanent Residency, or Refugee/Asylee Status Required",
@@ -97,6 +98,9 @@ def test_citizenship_or_clearance_required(words: str) -> None:
         "Residents)",
         "Nice to have\n- Active Secret security clearance",
         "- An active security clearance is a plus",
+        "- H-1B and Green Card sponsorship available for exceptional talent.",
+        "- Visa sponsorship and green card support for qualified candidates.",
+        "Security Clearance Requirements:\nWe will talk about this in the first call.",
     ],
 )
 def test_words_that_only_look_like_a_citizenship_demand(words: str) -> None:
@@ -111,6 +115,10 @@ def test_words_that_only_look_like_a_citizenship_demand(words: str) -> None:
         "Applicant must be a U.S. citizen, lawful permanent resident, or eligible to obtain the "
         "required authorizations from the U.S. Department of State.",
         "- Some projects may require a security clearance.",
+        "Employment may be contingent on verification of US citizenship or lawful permanent "
+        "resident status, or confirmation that a license, exemption, or exception applies.",
+        "- Must meet contract eligibility requirements, including any citizenship or security "
+        "clearance requirements associated with assigned work.",
     ],
 )
 def test_an_export_notice_or_another_way_in_is_unclear(words: str) -> None:
@@ -153,11 +161,14 @@ def test_a_refusal_for_one_role_is_flagged_and_passes(words: str) -> None:
         "Will you now or in the future require sponsorship for employment visa status?",
         "Company-sponsored benefits such as health insurance do not apply.",
         "You can opt out at any time, not only in the future.",
+        "Offers may be conditioned on your authorization to receive controlled software without "
+        "sponsorship for an export license.",
     ],
 )
 def test_words_that_only_look_like_a_refusal(words: str) -> None:
     gate, job = judged(words)
     assert (gate.result, job.flags) == ("pass", [])
+    assert result(words, **LONDON)[0] == "pass"
 
 
 def test_sponsorship_on_offer_is_flagged() -> None:
@@ -174,6 +185,9 @@ def test_in_europe_the_question_is_the_right_to_work() -> None:
         "right_to_work_required",
     )
     assert result(f"We provide visa sponsorship. {demand}", **LONDON)[0] == "pass"
+    if_asked = "If required, please submit your residence permit and your work permit."
+    assert result(if_asked, **LONDON)[0] == "pass"
+    assert result("Must be able to work in a fast team.", **LONDON)[0] == "pass"
     assert result("Do you currently have the right to work in the UK?", **LONDON)[0] == "pass"
 
 
@@ -185,6 +199,8 @@ def test_in_europe_the_question_is_the_right_to_work() -> None:
         ("- Currently pursuing a PhD in Computer Science", "skip", "pass"),
         ("- Rising senior or graduate student in Computer Science", "pass", "pass"),
         ("- Pursuing a Bachelor's or Master's degree", "pass", "pass"),
+        ("- Rising senior or recent graduate in Computer Science", "pass", "unclear"),
+        ("We prefer sophomores and juniors but are open to others.", "pass", "unclear"),
         ("- Currently enrolled in a bachelor's degree program", "pass", "unclear"),
     ],
 )
@@ -207,6 +223,15 @@ def test_who_a_program_is_for(words: str, bachelors: str, phd: str) -> None:
 )
 def test_graduation_window(words: str, expected: str) -> None:
     assert result(f"Graduate students welcome.\n{words}", **INTERN)[0] == expected
+
+
+def test_a_senior_level_job_is_not_a_program_for_seniors() -> None:
+    assert result("We seek a Junior/Senior level engineer.", title="Jr./Sr. Software Engineer")[
+        1
+    ] in (
+        "all",
+        "level",
+    )
 
 
 def test_new_graduates_of_earlier_years_only() -> None:
@@ -235,6 +260,10 @@ def test_months_of_a_window() -> None:
         ("Software Engineer, Firmware", "Austin, TX", ("skip", "title_family")),
         ("Account Executive", "Austin, TX", ("skip", "title_family")),
         ("Apprentice Software Intern", "London, UK", ("skip", "program_type")),
+        ("Working Student - Software Intern", "Amsterdam", ("unclear", "program_type")),
+        ("Software Engineer - Mumbai, India", "Remote", ("skip", "location")),
+        ("Software Engineer - Fresno, CA, USA", "Remote", ("pass", "all")),
+        ("Senior Software  Engineer", "Austin, TX", ("unclear", "level")),
     ],
 )
 def test_what_the_listing_tells(title: str, place: str, expected: tuple[str, str]) -> None:

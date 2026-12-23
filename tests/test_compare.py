@@ -84,6 +84,15 @@ def test_new_wording_that_fails_a_gate_is_dropped_and_not_closed() -> None:
     assert ([r["key"] for r in found.dropped], found.closed, found.open) == (["a:b:1"], [], {})
 
 
+def test_copies_that_differ_only_in_the_city_of_their_title() -> None:
+    jobs = {
+        f"a:b:{number}": job(f"a:b:{number}", title=f"Engineer - {city}")
+        for number, city in enumerate(["Austin, TX", "Fresno, CA", "Payments"])
+    }
+    kept, merged = merge_copies(jobs, tracked=set())
+    assert (set(kept), merged) == ({"a:b:0", "a:b:2"}, {"a:b:1"})
+
+
 def test_copies_of_one_opening_become_one_record_with_every_place() -> None:
     jobs = {
         "a:b:1": job("a:b:1"),

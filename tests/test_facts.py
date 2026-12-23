@@ -63,7 +63,8 @@ def test_money_that_is_not_pay() -> None:
     ],
 )
 def test_the_fewest_years_asked_for(words: str, years: int | None) -> None:
-    assert years_asked(words) == years
+    asked = years_asked(words)
+    assert (asked and asked[0]) == years
 
 
 @pytest.mark.parametrize(

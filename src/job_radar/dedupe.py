@@ -1,7 +1,8 @@
 """One opening, one record.
 
 Companies often post one opening several times, once per city. Those copies have the same
-company, title and text, so they become one record that lists every place.
+company, text and title, apart from a city at the title's end, so they become one record that
+lists every place.
 """
 
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Container, Mapping
 
+from job_radar.places import place_in_title
 from job_radar.state import Tracked
 
 
@@ -24,7 +26,8 @@ def merge_copies(
     for key, job in jobs.items():
         record = job.record
         if record["textHash"]:
-            same = (record["companyKey"], record["type"], record["title"].lower())
+            title = record["title"].removesuffix(place_in_title(record["title"])).lower()
+            same = (record["companyKey"], record["type"], title)
             groups[(*same, record["textHash"])].append(key)
 
     kept = dict(jobs)
