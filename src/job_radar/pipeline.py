@@ -286,20 +286,23 @@ class Pipeline:
         if job.text is not None:
             self.settle(job)
             return True
+        old = self.state.open.get(job.key)
+        if old:
+            # It is on its board. When the rules changed its page is read again, and this stands
+            # until that has worked.
+            record = {**old.record, "lastSeen": self.stamp}
+            self.today.jobs[job.key] = Tracked(record, read_at=old.read_at)
         if self.same_rules:
             decided = self.state.skipped.get(job.key, "")
             if decided.startswith(READ):
                 self.today.skips[job.key] = Skip(job, Gate("skip", decided.removeprefix(READ)))
                 return True
-            if old := self.state.open.get(job.key):
-                record = {**old.record, "lastSeen": self.stamp}
-                self.today.jobs[job.key] = Tracked(record, read_at=old.read_at)
-                return True
-            if job.key in self._merged_into:
+            if old or job.key in self._merged_into:
                 return True
         self.complete(job)
         gate = judge(job, self.profile)
         if gate.result == "skip":
+            self.today.jobs.pop(job.key, None)
             self.today.skips[job.key] = Skip(job, gate, read=False)
             return True
         return False
@@ -363,14 +366,15 @@ class Pipeline:
     def settle(self, job: Job) -> None:
         """The final word on a job for this run."""
         if job.text is None and job.key in self.state.open:
-            return  # Reading it again did not work. What was known before still stands.
+            return  # Reading it again did not work. What was known before stands.
         self.complete(job)
         job.gate = judge(job, self.profile)
         if job.gate.result == "skip":
             self.today.skips[job.key] = Skip(job, job.gate)
             self.today.jobs.pop(job.key, None)
             return
-        newly_allowed = not self.same_rules and job.key in self.state.skipped
+        known_before = job.key in self.state.skipped or job.key in self._merged_into
+        newly_allowed = known_before and not self.same_rules
         if job.board_key in self.today.first_answers or newly_allowed:
             job.flag("backlog")  # It was open before we looked, or before the rules changed.
         if job.deadline and job.deadline < self.now - timedelta(days=1):

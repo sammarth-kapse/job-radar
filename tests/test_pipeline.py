@@ -361,6 +361,24 @@ def test_a_listed_job_is_replaced_and_not_closed_when_its_board_answers(runner: 
     assert [r["key"] for r in runner.lines("open.jsonl")] == ["workday:bigco.wd1/Careers:R1"]
 
 
+def test_new_rules_do_not_close_jobs_whose_page_could_not_be_read_again(runner: Runner) -> None:
+    runner.internet.pages["newgrad"] = [list_row(BIGCO_LINK)]
+    board = BigCo(1, 2)
+    runner.internet.pages["bigco"] = board
+    runner.run()
+    before = {record["key"]: record["textHash"] for record in runner.lines("open.jsonl")}
+
+    def broken(request: httpx.Request) -> Any:
+        return {} if "/job/" in str(request.url) else board(request)
+
+    runner.internet.pages["bigco"] = broken
+    for fingerprint in ("second", "third", "fourth"):
+        runner.profile = replace(runner.profile, fingerprint=fingerprint)
+        changes = runner.run()
+        assert (changes.closed, changes.new) == ([], [])
+    assert {r["key"]: r["textHash"] for r in runner.lines("open.jsonl")} == before
+
+
 def test_a_page_that_ruled_its_job_out_is_not_read_again(runner: Runner) -> None:
     """The title "Data Engineer" is vague, and the text of this one is not about programming."""
     runner.internet.pages["newgrad"] = [list_row(BIGCO_LINK)]
