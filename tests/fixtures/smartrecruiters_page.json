@@ -1,0 +1,19 @@
+{
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 101,
+  "content": [
+    {
+      "id": "744000168692684",
+      "name": "Polish Customer Service Agent",
+      "uuid": "82b9f08f-1c4b-4a35-9070-0deda4cd44ed",
+      "refNumber": "REF303816A",
+      "company": {"identifier": "BoschGroup", "name": "Bosch Group"},
+      "releasedDate": "2026-12-23T08:21:02.801Z",
+      "location": {"city": "Barcelona", "region": "CT", "country": "es", "remote": false, "hybrid": true, "fullLocation": "Barcelona, CT, Spain"},
+      "typeOfEmployment": {"id": "permanent", "label": "Full-time"},
+      "experienceLevel": {"id": "entry_level", "label": "Entry Level"},
+      "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000168692684"
+    }
+  ]
+}

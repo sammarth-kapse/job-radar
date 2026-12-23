@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "id": "b7d1dbcd-ca72-472f-b15e-5b4b0f886be0",
+      "title": "Software Engineer, Agent",
+      "department": "Engineering",
+      "team": "Agent Engineering",
+      "employmentType": "FullTime",
+      "location": "London",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2025-02-13T20:44:17.436+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": {"postalAddress": {"addressRegion": "England", "addressCountry": "United Kingdom", "addressLocality": "London"}},
+      "jobUrl": "https://jobs.ashbyhq.com/Sierra/b7d1dbcd-ca72-472f-b15e-5b4b0f886be0",
+      "applyUrl": "https://jobs.ashbyhq.com/Sierra/b7d1dbcd-ca72-472f-b15e-5b4b0f886be0/application",
+      "descriptionHtml": "<h2><strong>About us</strong></h2><p>Sierra is the leading platform for customer-facing AI agents.</p>",
+      "descriptionPlain": "ABOUT US\n\nSierra is the leading platform for customer-facing AI agents.",
+      "compensation": {
+        "compensationTierSummary": "£150K – £315K • Offers Equity",
+        "scrapeableCompensationSalarySummary": "£150K - £315K",
+        "compensationTiers": [],
+        "summaryComponents": [
+          {"compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "GBP", "minValue": 150000, "maxValue": 315000},
+          {"compensationType": "EquityPercentage", "interval": "NONE", "currencyCode": null, "minValue": null, "maxValue": null}
+        ]
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

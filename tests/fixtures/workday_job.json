@@ -1,0 +1,19 @@
+{
+  "jobPostingInfo": {
+    "id": "376a5ba42fa0105253778283e7650000",
+    "title": "Software Engineering Intern",
+    "jobDescription": "<p><span style=\"color:#000000\">NVIDIA&#39;s technology is at the heart of AI revolution.</span></p>",
+    "location": "Armenia, Yerevan",
+    "additionalLocations": ["Armenia, Remote"],
+    "postedOn": "Posted 30 Days Ago",
+    "startDate": "2026-11-23",
+    "endDate": "2026-12-31",
+    "timeType": "Full time",
+    "jobReqId": "JR2030226",
+    "country": {"descriptor": "Armenia", "id": "db69b632446c11de98360015c5e6daf6"},
+    "canApply": true,
+    "posted": true,
+    "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Armenia-Yerevan/Software-Engineering-Intern_JR2030226"
+  },
+  "hiringOrganization": {"name": "AM01 NVIDIA Armenia LLC", "url": ""}
+}

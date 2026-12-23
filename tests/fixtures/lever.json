@@ -1,0 +1,20 @@
+[
+  {
+    "additionalPlain": "Salary\n \nThe estimated salary range for this position is estimated to be $6,700/month. Further note that total compensation for this position will be determined by each individual’s relevant qualifications.\n",
+    "additional": "<div><strong>Salary</strong></div>\n<div>The estimated salary range for this position is estimated to be $6,700/month.</div>",
+    "categories": {"commitment": "Internship", "location": "Honolulu, HI", "team": "Echo", "allLocations": ["Honolulu, HI"]},
+    "createdAt": 1765492275446,
+    "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations.\n",
+    "description": "<div><strong>A World-Changing Company</strong></div>",
+    "id": "a49d4181-a289-435a-b581-7f5af0497c8e",
+    "lists": [
+      {"text": "What We Value", "content": "\n<li>Ability to be adaptive and introspective.</li>\n<li>Programming languages (e.g. Python, R, SQL) is a plus.</li>\n"},
+      {"text": "Requirements", "content": "\n<li>Active US Security clearance or eligibility and willingness to obtain a US Security clearance.</li>\n"}
+    ],
+    "text": "Deployment Strategist, Internship - US Government",
+    "country": "US",
+    "workplaceType": "onsite",
+    "hostedUrl": "https://jobs.lever.co/palantir/a49d4181-a289-435a-b581-7f5af0497c8e",
+    "applyUrl": "https://jobs.lever.co/palantir/a49d4181-a289-435a-b581-7f5af0497c8e/apply"
+  }
+]

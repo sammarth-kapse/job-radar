@@ -63,7 +63,7 @@ class Workday:
     ) -> tuple[list[dict[str, Any]], int]:
         body = {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": search}
         answer = (await http.post(f"{_api(ref.board)}/jobs", body)).json()
-        return answer.get("jobPostings") or [], answer.get("total") or 0
+        return answer["jobPostings"] or [], answer.get("total") or 0
 
     def _add(self, ref: BoardRef, jobs: dict[str, Job], items: list[dict[str, Any]]) -> None:
         host, site = _split(ref.board)
