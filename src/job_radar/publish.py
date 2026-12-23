@@ -119,6 +119,7 @@ def health_record(run: Pipeline, changes: Changes, seconds: float) -> Record:
             name: ("failed" if problem else "read")
             for name, problem in _source_problems(run).items()
         },
+        "otherPagesRead": today.pages_read["page"],
         "problems": dict(sorted(today.problems.items())[:200]),
         "stoppedHosts": run.http.stopped_hosts,
         "requests": dict(Counter(run.http.requests).most_common(25)),

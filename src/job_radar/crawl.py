@@ -27,17 +27,23 @@ class BoardResult:
 
 @dataclass(frozen=True, slots=True)
 class Clock:
-    """The time budget of a run. Boards not reached in time are first in line next time."""
+    """The time budget of a run. What is not reached in time is first in line next time."""
 
+    lists_until: float
+    """Boards get the first part, so that there is always time to read the newest jobs."""
     ends_at: float
 
     @classmethod
     def minutes(cls, amount: float) -> Clock:
-        return cls(asyncio.get_running_loop().time() + amount * 60)
+        now = asyncio.get_running_loop().time()
+        return cls(lists_until=now + amount * 60 * 0.6, ends_at=now + amount * 60)
 
-    @property
-    def expired(self) -> bool:
-        return asyncio.get_running_loop().time() >= self.ends_at
+    @staticmethod
+    def until(moment: float) -> asyncio.Timeout:
+        """Stop the work inside at this moment. When it has passed, do not start."""
+        if asyncio.get_running_loop().time() >= moment:
+            raise TimeoutError
+        return asyncio.timeout_at(moment)
 
 
 async def read_board(ref: BoardRef, ask: Ask) -> BoardResult:

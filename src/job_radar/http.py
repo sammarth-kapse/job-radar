@@ -106,11 +106,12 @@ class Fetcher:
         self._first_pause = first_pause
         self._limit = refusals_before_stop
         self._refusals: dict[str, int] = {}
+        self._stopped: set[str] = set()
         self.requests: dict[str, int] = {}
 
     @property
     def stopped_hosts(self) -> list[str]:
-        return sorted(host for host, count in self._refusals.items() if count >= self._limit)
+        return sorted(self._stopped)
 
     async def get(
         self, url: str, *, params: Mapping[str, str] | None = None, etag: str | None = None
@@ -126,7 +127,7 @@ class Fetcher:
         problem = "no attempt made"
         refused = False
         for attempt in range(self._attempts):
-            if self._refusals.get(host, 0) >= self._limit:
+            if host in self._stopped:
                 raise Stopped(f"{host} kept refusing, so this run stopped asking")
             await self._pacer.turn(host)
             self.requests[host] = self.requests.get(host, 0) + 1
@@ -155,6 +156,8 @@ class Fetcher:
                 self._pacer.hold(host, min(pause, LONGEST_PAUSE))
         if refused:
             self._refusals[host] = self._refusals.get(host, 0) + 1
+            if self._refusals[host] >= self._limit:
+                self._stopped.add(host)
             raise Refused(problem)
         raise FetchError(problem)
 
