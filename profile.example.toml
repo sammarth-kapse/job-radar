@@ -18,7 +18,7 @@ maybe = [                       # Kept when the text is clearly about programmin
 
 [levels]                        # intern, new_grad, entry, mid, senior, staff
 skip = ["staff"]
-max_years = 7                   # Skip postings whose lowest demand is above this.
+max_years = 10                  # Skip postings whose lowest demand is above this.
 
 [types.FT]
 regions = ["US", "Europe"]      # US, Europe or elsewhere

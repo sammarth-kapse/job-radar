@@ -12,6 +12,7 @@ from pathlib import Path
 from job_radar.compare import Changes
 from job_radar.models import Record
 from job_radar.pipeline import Pipeline, Skip
+from job_radar.sponsors import company_history, load_petitions
 from job_radar.state import BoardState
 
 KEEP_DAYS = 14
@@ -30,8 +31,20 @@ def write_run(folder: Path, run: Pipeline, changes: Changes, health: Record) -> 
         folder / "skipped" / f"{run.now:%Y-%m-%d}.jsonl", map(skip_record, run.new_skips), add=True
     )
     (folder / "health.json").write_text(json.dumps(health, indent=1, ensure_ascii=False) + "\n")
+    write_companies(folder)
     for name in ("changes", "skipped"):
         drop_old(folder / name, run.now.date() - timedelta(days=KEEP_DAYS))
+
+
+def write_companies(folder: Path) -> None:
+    """`companies.json`, once the petition files have been read. See `sponsors`."""
+    petitions = load_petitions(folder)
+    if not petitions or not (folder / "open.jsonl").exists():
+        return
+    with (folder / "open.jsonl").open(encoding="utf-8") as lines:
+        history = company_history(map(json.loads, lines), petitions)
+    body = json.dumps(history, indent=1, ensure_ascii=False)
+    (folder / "companies.json").write_text(body + "\n", encoding="utf-8")
 
 
 def events(changes: Changes, texts: Mapping[str, str]) -> Iterable[Record]:

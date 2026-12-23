@@ -54,7 +54,8 @@ _OTHER = {
     "hong kong": "HK", "india": "IN", "indonesia": "ID", "iraq": "IQ", "israel": "IL",
     "jamaica": "JM", "japan": "JP", "jordan": "JO", "kazakhstan": "KZ", "kenya": "KE",
     "kuwait": "KW", "lebanon": "LB", "malaysia": "MY", "mexico": "MX", "méxico": "MX",
-    "morocco": "MA", "nepal": "NP", "new zealand": "NZ", "nicaragua": "NI", "nigeria": "NG",
+    "morocco": "MA", "maroc": "MA",
+    "nepal": "NP", "new zealand": "NZ", "nicaragua": "NI", "nigeria": "NG",
     "oman": "OM", "pakistan": "PK", "panama": "PA", "paraguay": "PY", "peru": "PE",
     "philippines": "PH", "qatar": "QA", "russia": "RU", "rwanda": "RW", "saudi arabia": "SA",
     "senegal": "SN", "singapore": "SG", "south africa": "ZA", "south korea": "KR",
@@ -65,6 +66,7 @@ _OTHER = {
     "republic of georgia": "GE",
     # Wider than a country.
     "apac": "", "latam": "", "latin america": "", "asia": "", "africa": "", "middle east": "",
+    "worldwide": "", "world wide": "", "global": "", "globally": "", "anywhere": "",
 }  # fmt: skip
 _COUNTRY_REGION = {name: EUROPE for name in _EUROPEAN} | {name: ELSEWHERE for name in _OTHER}
 _ISO = {code: name for table in (_OTHER, _EUROPEAN) for name, code in table.items() if code}
@@ -104,6 +106,7 @@ _CITIES_BY_COUNTRY = {
     "HR": "zagreb",
     "HU": "budapest",
     "IE": "cork, dublin, galway, limerick",
+    "IS": "reykjavik, reykjavík",
     "IT": "milan, milano, rome, turin",
     "LT": "vilnius",
     "LU": "luxembourg",
@@ -138,6 +141,7 @@ _CITIES_BY_COUNTRY = {
     "JP": "kyoto, osaka, tokyo",
     "KE": "nairobi",
     "KR": "seoul",
+    "MA": "casablanca",
     "MX": "cdmx, ciudad de méxico, guadalajara, mexico city, monterrey",
     "MY": "kuala lumpur, penang",
     "NG": "lagos",

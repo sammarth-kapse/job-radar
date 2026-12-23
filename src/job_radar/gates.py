@@ -54,6 +54,13 @@ _SPELLINGS = [
 ]
 
 
+# Pasted text often loses the space: "a strong record.Must be returning to school".
+# And a question keeps its answer: "Is a clearance required? No".
+_SENTENCE_END = re.compile(
+    r"(?<=[.!?;])\s+(?=[A-Z(\"*])(?!(?:Yes|No)\b)|(?<=[a-z]{3}\.)(?=[A-Z][a-z])"
+)
+
+
 @lru_cache(maxsize=512)
 def statements(text: str) -> tuple[Statement, ...]:
     """Split a posting into sentences, each knowing whether its section is a wish list."""
@@ -70,7 +77,7 @@ def statements(text: str) -> tuple[Statement, ...]:
             if line.endswith((":", "?")) and len(following) <= 60:
                 # "US Citizenship Required:" with its "No" on the next line is one statement.
                 line = f"{line} {following}"
-        for sentence in re.split(r"(?<=[.!?;])\s+(?=[A-Z(\"*])", line):
+        for sentence in _SENTENCE_END.split(line):
             found.append(Statement(sentence.strip(), optional, bullet))
     return tuple(found)
 
@@ -95,28 +102,47 @@ _CODING = re.compile(
 # Programs for students and graduates have the vaguest titles: "Technical Intern (Seasonal)".
 _TECHNICAL = re.compile(r"engineer|technic|comput|digital|data|develop|program|\btech\b|r&d", re.I)
 _EARLY = {"intern", "new_grad", "entry"}
+_ENGINEER = re.compile(r"\b(engineer|developer|programmer|technical staff|architect)\b", re.I)
 ENOUGH_CODING = 4
+PLENTY_OF_CODING = 7
+TOO_SHORT_TO_TELL = 1_000
 
 
 def title_family(job: Job, profile: Profile) -> Gate:
-    """Is this the kind of work the profile is after?"""
+    """Is this the kind of work the profile is after?
+
+    The title decides when it can. When it cannot, the text does: a job whose text names
+    enough programming passes as unclear.
+    """
+    if job.system != "hn":
+        return _title_family(job, job.title, profile)
+    # One ad on Hacker News lists several roles. One that fits is enough.
+    roles = [role for role in re.split(r"\s*[|,;/]\s*|\s+(?:and|&)\s+", job.title) if role]
+    gates = [_title_family(job, role, profile) for role in roles or [job.title]]
+    return min(gates, key=lambda gate: ("pass", "unclear", "skip").index(gate.result))
+
+
+def _title_family(job: Job, title: str, profile: Profile) -> Gate:
     name = "title_family"
-    if match := profile.titles.never.search(job.title):
+    if match := profile.titles.never.search(title):
         return Gate("skip", name, match[0])
-    if match := profile.titles.want.search(job.title):
+    if match := profile.titles.want.search(title):
         return Gate("pass", name, match[0])
-    match = profile.titles.maybe.search(job.title)
-    if match is None and job.level not in _EARLY:
-        return Gate("skip", name, "no title word matches")
-    if match is None and not _TECHNICAL.search(job.title):
-        return Gate("skip", name, "no title word matches")
+    match = profile.titles.maybe.search(title)
+    vague = job.level in _EARLY and _TECHNICAL.search(title)
     if job.text is None:
-        return Gate("unclear", name, match[0] if match else job.title)
+        if match or vague:
+            return Gate("unclear", name, match[0] if match else title)
+        return Gate("skip", name, "no title word matches")
     signals = sorted({found[0].lower() for found in _CODING.finditer(job.text)})
-    if len(signals) < ENOUGH_CODING:
+    enough = ENOUGH_CODING if match or vague else PLENTY_OF_CODING
+    short = bool(match) and len(job.text) < TOO_SHORT_TO_TELL
+    if (match or vague or _ENGINEER.search(title)) and (len(signals) >= enough or short):
+        job.flag("title_unclear")
+        return Gate("unclear", name, f"text names: {', '.join(signals[:6])}")
+    if match or vague:
         return Gate("skip", name, f"title unclear, text names only: {', '.join(signals) or '-'}")
-    job.flag("title_unclear")
-    return Gate("unclear", name, f"text names: {', '.join(signals[:6])}")
+    return Gate("skip", name, "no title word matches")
 
 
 def location(job: Job, profile: Profile) -> Gate:
@@ -143,6 +169,8 @@ def location(job: Job, profile: Profile) -> Gate:
 
 def level(job: Job, profile: Profile) -> Gate:
     name = "level"
+    if job.system == "hn":
+        return Gate("pass", name)  # Several roles, several levels.
     if job.level in profile.skip_levels:
         return Gate("skip", name, f"{job.level}: {job.title}")
     years = years_asked(job.text or "") if job.type == "FT" else None
@@ -159,9 +187,11 @@ def level(job: Job, profile: Profile) -> Gate:
 # --- Citizenship and clearance ----------------------------------------------------------------
 
 _CITIZEN = re.compile(
-    r"\b(US|USA|United States|American)\s+(citizen(s|ship)?|nationals?)\b"
+    r"\b(US|USA|United States|American)\s+(citizen(s|ship)?\b|nationals\b"
+    r"|national(?=\s*([,.;)/]|$|or\b|and\b)))"  # Not "US national security".
     r"|\bcitizen(s|ship)? of the (US|United States)\b|\bUS[- ]?persons?\b"
-    r"|\b(lawful )?permanent residen(ts?|cy)\b|\bgreen card\b",
+    r"|\b(lawful|US) permanent residen(ts?|cy)\b|\bpermanent residents? of the (US|United States)\b"
+    r"|\bgreen card\b",
     re.I,
 )
 _FAIR_HIRING = re.compile(
@@ -190,6 +220,12 @@ _REQUIRED = re.compile(
     r"|(limited|restricted) to|have to be|verification of)\b",
     re.I,
 )
+# Strong enough to count even under "Preferred qualifications".
+_PLAINLY_REQUIRED = re.compile(
+    r"\b(status|citizenship|clearance|citizen)\s+(is |are )?(required|mandatory)\b"
+    r"|\bmust (be|have|possess|hold|qualify)\b",
+    re.I,
+)
 _CLEARANCE = re.compile(
     r"\b(security|secret|top[- ]secret|TS|DoD|DOE|government|federal|interim|active|[QL][- ]level|"
     r"[QL])\b[^.]{0,40}\bclearances?\b|\bclearances?\b[^.]{0,40}\b(secret|TS|government|level)\b"
@@ -214,7 +250,8 @@ _SOMETIMES = re.compile(
     re.I,
 )
 _ASKS_CLEARANCE = re.compile(
-    r"\b(must|requir\w*|abilit(y|ies) to|able to|eligib\w*|possess\w*|hold\w*|active|current(ly)?"
+    r"clearances?( level| required| type)?\s*:\s*(active |current )?(top |TS|secret|DoD|DOE)"
+    r"|\b(must|requir\w*|abilit(y|ies) to|able to|eligib\w*|possess\w*|hold\w*|active|current(ly)?"
     r"|maintain\w*|obtain\w*)\b",
     re.I,
 )
@@ -224,22 +261,26 @@ def citizenship_required(job: Job, profile: Profile) -> Gate:
     """US citizenship, permanent residency, "US person" status or a clearance."""
     name = "citizenship_required"
     doubt: str | None = None
-    for said in statements(job.text or ""):
+    title = Statement(statements(job.title)[0].words, optional=False, bullet=True)
+    for said in (title, *statements(job.text or "")):
         words = said.words
+        if words.endswith("?"):
+            continue
+        optional = said.optional and not _PLAINLY_REQUIRED.search(words)
         if _CITIZEN.search(words) and not _FAIR_HIRING.search(words):
             if _NOT_REQUIRED.search(words):
                 continue
             if _LICENCE_NOTICE.search(words) or _ANOTHER_WAY_IN.search(words):
                 job.flag("export_control")
                 doubt = doubt or words
-            elif said.optional or _WISH.search(words) or _SOMETIMES.search(words):
+            elif optional or _WISH.search(words) or _SOMETIMES.search(words):
                 doubt = doubt or words
-            elif _REQUIRED.search(words) or said.bullet or len(words.split()) <= 8:
+            elif _REQUIRED.search(words) or len(words.split()) <= (12 if said.bullet else 8):
                 return Gate("skip", name, snippet(words))
             else:
                 doubt = doubt or words
         if _CLEARANCE.search(words) and not _NO_CLEARANCE.search(words):
-            if said.optional or _WISH.search(words):
+            if optional or _WISH.search(words):
                 job.flag("clearance_preferred")
             elif _SOMETIMES.search(words) or not _ASKS_CLEARANCE.search(words):
                 doubt = doubt or words
@@ -254,9 +295,11 @@ def citizenship_required(job: Job, profile: Profile) -> Gate:
 
 _QUESTION = re.compile(r"\?\s*\*?$|^\W*(do|does|will|are|is|would|have) you\b", re.I)
 _NO = r"\b(not|no|unable|cannot|without|never|ineligible|nor|neither|unavailable)\b|n't\b"
+# "Company-sponsored benefits do not apply" is about something else.
+_SPONSOR = r"\b(?<!-)(sponsor(s|ship|ships|ing)?|be sponsored)\b"
 _NO_SPONSOR = re.compile(
-    rf"({_NO})[^.]{{0,110}}\bsponsor|\bsponsor\w*\b[^.]{{0,60}}({_NO})"
-    r"|\bsponsor\w*[^.:]{0,40}:\s*(no|none|n/?a)\b",
+    rf"({_NO})[^.]{{0,110}}{_SPONSOR}|{_SPONSOR}[^.]{{0,60}}({_NO})"
+    rf"|{_SPONSOR}[^.:]{{0,40}}:\s*(no|none|n/?a)\b",
     re.I,
 )
 _SPONSORS = re.compile(
@@ -340,14 +383,16 @@ _UNDERGRAD_ONLY = re.compile(
     re.I,
 )
 _BACHELOR = re.compile(r"\b(bachelor'?s?|BS|BA|BSc|undergraduate)\b", re.I)
+# "MS" and "BS" count in capitals only; the words around them in any case.
 _BEYOND_BACHELOR = re.compile(
-    r"\bmaster'?s?\b|\bMSc?\b|\bMEng\b|\bgrad(uate)? (students?|degree|program|school|level)\b"
-    r"|(?<!under)\bgraduate or undergraduate|undergraduate(s)?( student)?s?(/| or | and |, )"
-    r"(post)?graduate|\badvanced degree|\bpost-?grad|\bPhD\b|\bdoctora"
-    r"|\b(degree|bachelor'?s?( degree)?|BS) or (higher|above|equivalent)\b",
+    r"\b(MSc?|MEng|PhD)\b"
+    r"|(?i:\bmaster'?s?\b|\bgrad(uate)? (students?|degree|program|school|level)\b"
+    r"|\bgraduate or undergraduate|undergraduates?( students?)?(/| or | and |, )(post)?graduate"
+    r"|\badvanced degree|\bpost-?grad|\bdoctora"
+    r"|\b(degree|bachelor'?s?( degree)?|BS) or (higher|above|equivalent)\b)"
 )
 _PHD = re.compile(r"\bph\.?\s?d\b|\bdoctora(l|te)\b", re.I)
-_BELOW_PHD = re.compile(r"\b(master'?s?|MSc?|MEng|BSc?|bachelor'?s?)\b")
+_BELOW_PHD = re.compile(r"\b(MSc?|MEng|BSc?)\b|(?i:\b(master|bachelor)'?s?\b)")
 
 
 def degree(job: Job, profile: Profile) -> Gate:
@@ -404,6 +449,14 @@ _GRADUATING = re.compile(
     r"|\bcomplet\w+ (your |their |a )?(degree|studies)\b",
     re.I,
 )
+# "Summer 2027 internship" and "after the internship in Summer 2027" are not graduation dates.
+_PROGRAM_DATE = re.compile(
+    r"\b(spring|summer|fall|autumn|winter)[\s,']*(of )?(20\d\d)?\s*"
+    r"(intern\w*|co-?op\w*|program\w*|term|session|cohort|position|role)\b"
+    r"|\b(intern(ship)?|co-?op|program|role|position)s?\b[^.,;]{0,30}"
+    r"\b(spring|summer|fall|autumn|winter)[\s,']*(20\d\d)?",
+    re.I,
+)
 FIRST, LAST = -10_000, 10_000
 
 
@@ -425,6 +478,8 @@ def graduation_window(job: Job, profile: Profile) -> Gate:
     job.flag("graduation_window")
     if any(first <= month <= last for first, last, _ in named for month in mine):
         return Gate("pass", name, evidence)
+    if any(_WISH.search(words) or "encourage" in words for _, _, words in named):
+        return Gate("unclear", name, evidence)
     if job.type == "FT" and all(first > max(mine) for first, _, _ in named):
         return Gate("unclear", name, evidence)  # Asks for someone who finishes even later.
     return Gate("skip", name, evidence)
@@ -432,6 +487,7 @@ def graduation_window(job: Job, profile: Profile) -> Gate:
 
 def graduation_months(words: str) -> tuple[int, int] | None:
     """`between December 2027 and June 2028` → first and last month, counted from year 0."""
+    words = _PROGRAM_DATE.sub("", words)
     spans: list[tuple[int, int]] = []
     found = list(_WHEN.finditer(words))
     for number, match in enumerate(found):
