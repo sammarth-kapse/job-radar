@@ -116,3 +116,9 @@ def test_terms() -> None:
         "fall_2027",
         "summer_2027",
     ]
+
+
+def test_the_kind_of_job_can_give_its_level() -> None:
+    job = Job("greenhouse", "acme", "1", "Acme", "Software Engineer", "https://acme.example/1")
+    job.kind_hint = "Full-Time: New Grad"
+    assert (type_of(job), level_of(job)) == ("FT", "new_grad")

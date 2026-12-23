@@ -11,6 +11,7 @@ from job_radar.models import Job, parse_moment
 from job_radar.text import escaped_html_to_text
 
 API = "https://boards-api.greenhouse.io/v1/boards"
+_KIND_FIELD = re.compile(r"\b(employment|worker|worker sub|requisition|job|time) type\b", re.I)
 
 
 class Greenhouse:
@@ -44,7 +45,15 @@ class Greenhouse:
             posted_approx=not item.get("first_published"),
             deadline=parse_moment(item.get("application_deadline")),
             text=escaped_html_to_text(item.get("content") or ""),
+            kind_hint=kind_in(item.get("metadata") or []),
         )
+
+
+def kind_in(fields: list[dict[str, Any]]) -> str:
+    """Companies add fields of their own. Some name the kind of job only there: Jane Street's
+    interns apply to a "Software Engineer" whose Employment Type is "Summer Internship"."""
+    values = (field["value"] for field in fields if _KIND_FIELD.search(field.get("name") or ""))
+    return " / ".join(value for value in values if isinstance(value, str))
 
 
 def split_places(name: str) -> list[str]:

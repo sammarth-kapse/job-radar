@@ -12,7 +12,7 @@ import pytest
 
 from conftest import recorded
 from job_radar.adapters import ADAPTERS, Ask, BoardRef, Listing
-from job_radar.adapters.greenhouse import split_places
+from job_radar.adapters.greenhouse import kind_in, split_places
 from job_radar.crawl import read_board
 from job_radar.http import Fetcher, NotFound
 from job_radar.models import Job, Pay
@@ -48,6 +48,17 @@ def test_greenhouse(fetcher: Build) -> None:
         "- Lead a team.",
         "- Ship & support services.",
     ]
+
+
+def test_greenhouse_companies_name_the_kind_of_job_in_a_field_of_their_own() -> None:
+    fields = [
+        {"name": "Employment Type", "value": "Summer Internship"},
+        {"name": "Talent identifier", "value": "Intern Conversion"},
+        {"name": "Time Type", "value": None},
+        {"name": "Duration", "value": "June-September"},
+    ]
+    assert kind_in(fields) == "Summer Internship"
+    assert kind_in([]) == ""
 
 
 def test_lever(fetcher: Build) -> None:

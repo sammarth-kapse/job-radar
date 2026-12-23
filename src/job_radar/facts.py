@@ -66,6 +66,8 @@ def level_of(job: Job) -> Level | None:
     for pattern, level in _LADDER:
         if pattern.search(title):
             return level
+    if _NEW_GRAD.search(job.kind_hint):
+        return "new_grad"
     if asked := years_asked(job.text or ""):
         return "entry" if asked[0] <= 1 else "mid" if asked[0] <= 5 else "senior"
     hint = job.level_hint.lower()
