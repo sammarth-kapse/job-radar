@@ -217,7 +217,8 @@ _ANOTHER_WAY_IN = re.compile(
     r"\bor\b[^.]{0,120}\b(authori[sz]ed to work|eligible (to|for)|work authori[sz]ation"
     r"|(valid|work|employment|long[- ]term) visa|visa holders?|able to obtain"
     r"|(a|an|export|required|government|necessary) (licen[sc]e|exemption|authori[sz]ations?"
-    r"|approvals?))",
+    r"|approvals?))"
+    r"|\beither (be )?\(?(A|i|1)\)|\bany applicable\b",  # The other ways follow on later lines.
     re.I,
 )
 _REQUIRED = re.compile(

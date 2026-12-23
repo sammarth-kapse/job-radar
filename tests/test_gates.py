@@ -114,6 +114,8 @@ def test_words_that_only_look_like_a_citizenship_demand(words: str) -> None:
         "to an export license review process prior to employment.",
         "Applicant must be a U.S. citizen, lawful permanent resident, or eligible to obtain the "
         "required authorizations from the U.S. Department of State.",
+        "To follow export regulations, applicant must either be (A) a U.S. person,\n(B) eligible "
+        "to access the information without an authorization, or (C) likely to obtain one.",
         "- Some projects may require a security clearance.",
         "Employment may be contingent on verification of US citizenship or lawful permanent "
         "resident status, or confirmation that a license, exemption, or exception applies.",
