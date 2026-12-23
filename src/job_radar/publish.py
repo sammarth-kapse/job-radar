@@ -108,6 +108,10 @@ def health_record(run: Pipeline, changes: Changes, seconds: float) -> Record:
         },
         "problems": dict(sorted(today.problems.items())[:200]),
         "stoppedHosts": run.http.stopped_hosts,
+        "sharedPace": {
+            name: {"perSecond": round(pace.rate, 2), "slowdowns": pace.slowdowns}
+            for name, pace in run.http.shared.items()
+        },
         "requests": _requests(run.http.requests),
     }
 

@@ -7,7 +7,7 @@ from itertools import pairwise
 import httpx
 import pytest
 
-from job_radar.http import Fetcher, FetchError, HostPacer, NotFound, Refused
+from job_radar.http import Fetcher, FetchError, HostPacer, NotFound, Refused, SharedPace
 
 Build = Callable[..., Fetcher]
 URL = "https://boards.example/jobs"
@@ -73,3 +73,31 @@ def test_a_broken_connection_is_a_failure_and_never_a_missing_page(fetcher: Buil
     with pytest.raises(FetchError) as caught:
         asyncio.run(fetcher(handler).get(URL))
     assert not isinstance(caught.value, NotFound)
+
+
+def test_one_refusal_slows_every_host_of_a_service_and_good_answers_speed_it_up(
+    fetcher: Build,
+) -> None:
+    """One company's 429 is a message for all of them, and a burst of them is one message."""
+    answers = iter([429, 429, 429])
+
+    async def slow_service(request: httpx.Request) -> httpx.Response:
+        status = next(answers, 200)
+        await asyncio.sleep(0.02)
+        return httpx.Response(status, json={})
+
+    pace = SharedPace(rate=2_000, slowest=10, fastest=4_000)
+    http = fetcher(slow_service, shared={"boards.example": pace}, first_pause=0.05)
+
+    async def scenario() -> None:
+        await asyncio.gather(*(http.get(f"https://c{n}.boards.example/") for n in range(40)))
+
+    asyncio.run(scenario())
+    assert (pace.slowdowns, pace.rate) == (1, 1_000)
+
+    async def quiet_stretch() -> None:
+        for _ in range(60):
+            await http.get(URL)
+
+    asyncio.run(quiet_stretch())
+    assert pace.rate > 1_000

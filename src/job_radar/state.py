@@ -36,6 +36,9 @@ class BoardState:
     etag: str = ""
     last_tried: str = ""
     last_answered: str = ""
+    last_full: str = ""
+    """When the whole board was last read, as opposed to only its news."""
+    pinned: int = 0
     jobs: int = 0
     guessed: bool = False
     """The link only gave a job's number, so the board's name was guessed from the company's."""

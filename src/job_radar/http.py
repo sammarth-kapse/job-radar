@@ -79,6 +79,49 @@ class HostPacer:
         self._next_start[host] = max(until, self._next_start.get(host, 0.0))
 
 
+class SharedPace:
+    """One pace for many hosts that are one service behind the scenes.
+
+    Every Workday company has a host name of its own, but the limit is per caller across all of
+    them, and it is not published. So the pace is found the way TCP finds one: a little faster
+    after a stretch of good answers, half as fast after a "too many requests".
+    """
+
+    def __init__(self, rate: float, slowest: float, fastest: float) -> None:
+        self.rate = rate
+        self.slowdowns = 0
+        self._slowest, self._fastest = slowest, fastest
+        self._next_start = 0.0
+        self._slowed_at = -1.0
+        self._good = 0
+
+    async def turn(self) -> float:
+        """Wait for a start time and return it."""
+        clock = asyncio.get_running_loop().time
+        while True:
+            now = clock()
+            if now >= self._next_start:
+                self._next_start = now + 1 / self.rate
+                return now
+            await asyncio.sleep(self._next_start - now)
+
+    def went_well(self) -> None:
+        self._good += 1
+        if self._good >= 60:
+            self._good = 0
+            self.rate = min(self._fastest, self.rate * 1.15)
+
+    def too_fast(self, started: float, pause: float) -> None:
+        """Slow down, once per burst: requests already under way will be refused as well."""
+        now = asyncio.get_running_loop().time()
+        self._next_start = max(self._next_start, now + pause)
+        if started > self._slowed_at:
+            self._slowed_at = now + pause
+            self.slowdowns += 1
+            self._good = 0
+            self.rate = max(self._slowest, self.rate / 2)
+
+
 class Fetcher:
     def __init__(
         self,
@@ -88,6 +131,7 @@ class Fetcher:
         attempts: int = 4,
         first_pause: float = 2.0,
         refusals_before_stop: int = 5,
+        shared: Mapping[str, SharedPace] | None = None,
     ) -> None:
         self._client = client
         self._pacer = HostPacer(rate)
@@ -95,6 +139,8 @@ class Fetcher:
         self._first_pause = first_pause
         self._limit = refusals_before_stop
         self._refusals: dict[str, int] = {}
+        self.shared = dict(shared or {})
+        """Pace by the ending of a host name."""
         self.requests: dict[str, int] = {}
 
     @property
@@ -112,12 +158,15 @@ class Fetcher:
 
     async def _send(self, method: str, url: str, **options: Any) -> Reply:
         host = urlsplit(url).netloc
+        service = next((name for name in self.shared if host.endswith(name)), host)
+        pace = self.shared.get(service)
         problem = "no attempt made"
         refused = False
         for attempt in range(self._attempts):
-            if self._refusals.get(host, 0) >= self._limit:
-                raise Refused(f"{host} kept refusing, so this run stopped asking")
+            if self._refusals.get(service, 0) >= self._limit:
+                raise Refused(f"{service} kept refusing, so this run stopped asking")
             await self._pacer.turn(host)
+            started = await pace.turn() if pace else 0.0
             self.requests[host] = self.requests.get(host, 0) + 1
             try:
                 response = await self._client.request(method, url, **options)
@@ -126,20 +175,24 @@ class Fetcher:
                 pause = self._backoff(attempt)
             else:
                 status = response.status_code
-                if status < 400:
-                    self._refusals[host] = 0
+                if status < 400 or status in (404, 410):
+                    self._refusals[service] = 0
+                    if pace:
+                        pace.went_well()
+                    if status >= 400:
+                        raise NotFound(f"HTTP {status}")
                     return Reply(status, response.content, response.headers.get("etag"))
-                if status in (404, 410):
-                    self._refusals[host] = 0
-                    raise NotFound(f"HTTP {status}")
                 problem, refused = f"HTTP {status}", status in REFUSALS
                 if status not in RETRYABLE:
                     break
                 pause = _retry_after(response) or self._backoff(attempt)
+                if pace and status == 429:
+                    pace.too_fast(started, min(pause, LONGEST_PAUSE))
+                    continue
             if attempt + 1 < self._attempts:
                 self._pacer.hold(host, min(pause, LONGEST_PAUSE))
         if refused:
-            self._refusals[host] = self._refusals.get(host, 0) + 1
+            self._refusals[service] = self._refusals.get(service, 0) + 1
             raise Refused(problem)
         raise FetchError(problem)
 

@@ -30,7 +30,9 @@ class Listing:
     etag: str | None = None
     unchanged: bool = False
     complete: bool = True
-    """False when only a search was read: a job missing from it may still be open."""
+    """False when only a part was read: a job missing from it may still be open."""
+    pinned: int | None = None
+    """How many jobs the company keeps at the top of a list that is otherwise newest first."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +44,9 @@ class Ask:
     worth_reading: Callable[[str], bool] = lambda title: True
     """Tells a system that can only be searched when the results have stopped being relevant."""
     searches: tuple[str, ...] = ()
+    known: Callable[[str], bool] | None = None
+    """Set when only news is wanted: tells whether a job's id was seen before."""
+    pinned: int = 0
 
 
 class Adapter(Protocol):

@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import asyncio
+import math
 import zlib
-from collections import Counter
-from collections.abc import Iterable
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from job_radar import facts, gates, places
 from job_radar.adapters import ADAPTERS, Ask, BoardRef
+from job_radar.adapters.smartrecruiters import SmartRecruiters
 from job_radar.adapters.workday import Workday, job_from_link
 from job_radar.boards import Link, locate
 from job_radar.compare import Changes, Seen, compare
@@ -37,6 +39,7 @@ RUNS_PER_DAY = 12
 ONCE_A_DAY = timedelta(hours=20)
 READS_AT_ONCE = 4
 LISTING_GATES = {"title_family", "location", "level"}
+LISTS_WITHOUT_TEXT = {SmartRecruiters.system, Workday.system}
 
 
 @dataclass(slots=True)
@@ -59,6 +62,8 @@ class Today:
     """Boards that answered for the first time ever: their jobs are backlog, not news."""
     problems: dict[str, str] = field(default_factory=dict)
     pages_read: Counter[str] = field(default_factory=Counter)
+    gone: set[str] = field(default_factory=set)
+    """Jobs whose own page says that they are no longer there."""
 
 
 def rules_fingerprint(profile: Profile) -> str:
@@ -79,6 +84,7 @@ class Pipeline:
         self.stamp = iso(now) or ""
         self.today = Today()
         self.pages = PageReader(http)
+        self._in_full: set[str] = set()
         self.same_rules = state.fingerprint == rules_fingerprint(profile)
         self._by_lower = {key.lower(): board for key, board in state.boards.items()}
         self._merged_into = {
@@ -98,7 +104,8 @@ class Pipeline:
             for board in self.boards_due():
                 tasks.create_task(in_lane(board))
             tasks.create_task(self.read_hackernews())
-        await self.read_rows(rows)
+        waiting, pages = self.take_rows(rows)
+        await asyncio.gather(self.read_each(waiting), self.read_again(), self.read_pages(pages))
         return self.conclude()
 
     # --- What to read -------------------------------------------------------------------------
@@ -151,8 +158,8 @@ class Pipeline:
     def boards_due(self) -> list[BoardState]:
         """Boards with something open on every run, the rest once a day.
 
-        The rest is spread by age: each run takes the ones that waited longest. A dropped run
-        then only delays them, where fixed time slots would lose a day.
+        Whatever happens once a day is spread by age: each run takes the ones that waited
+        longest. A dropped run then only delays them, where fixed time slots would lose a day.
         """
         always = {key.lower() for key in self.profile.always}
         wanted = {company_key(name) for name in self.profile.companies}
@@ -163,13 +170,25 @@ class Pipeline:
 
         priority = [board for board in self.state.boards.values() if is_priority(board)]
         rest = [board for board in self.state.boards.values() if not is_priority(board)]
-        waiting = sorted(
-            (board for board in rest if self._is_older(board.last_tried, ONCE_A_DAY)),
-            key=lambda board: board.last_tried,
-        )
-        never_tried = sum(not board.last_tried for board in waiting)
-        share = max(never_tried, -(-len(rest) // (RUNS_PER_DAY - 2)))
-        return sorted(priority, key=lambda board: board.last_tried) + waiting[:share]
+        self._in_full = {
+            board.key
+            for board in self._daily_share(priority, lambda board: board.last_full)
+            if board.system == Workday.system
+        }
+        due = self._daily_share(rest, lambda board: board.last_tried)
+        self._in_full |= {board.key for board in due}
+        # News first. Boards that were never read come next, then the full reads.
+        order = {True: 1, False: 0}
+        priority.sort(key=lambda board: (order[board.key in self._in_full], board.last_tried))
+        return priority + due
+
+    def _daily_share(
+        self, boards: list[BoardState], last: Callable[[BoardState], str]
+    ) -> list[BoardState]:
+        """Those not done within a day, oldest first: a tenth of all, plus any never done."""
+        waiting = sorted((b for b in boards if self._is_older(last(b), ONCE_A_DAY)), key=last)
+        never = sum(not last(board) for board in waiting)
+        return waiting[: never + math.ceil(len(boards) / (RUNS_PER_DAY - 2))]
 
     def _is_older(self, stamp: str, age: timedelta) -> bool:
         moment = parse_moment(stamp)
@@ -182,7 +201,15 @@ class Pipeline:
         if self.clock.expired:
             self.today.results[ref.key] = BoardResult(ref, "not_reached")
             return
-        ask = Ask(self.http, board.etag or None, self.worth_reading, self.profile.searches)
+        news_only = board.system == Workday.system and board.key not in self._in_full
+        ask = Ask(
+            self.http,
+            etag=board.etag or None,
+            worth_reading=self.worth_reading,
+            searches=self.profile.searches,
+            known=(lambda job_id: self.is_known(f"{ref.key}:{job_id}")) if news_only else None,
+            pinned=board.pinned,
+        )
         result = await read_board(ref, ask)
         self.today.results[ref.key] = result
         if result.spoke and not board.last_answered:
@@ -193,11 +220,17 @@ class Pipeline:
         board.last_answered = self.stamp
         if result.status == "unchanged":
             return
-        board.etag, board.jobs = result.listing.etag or "", len(result.listing.jobs)
-        unread = [job for job in result.listing.jobs if not self.take(job)]
-        if not result.listing.complete:
-            unread += self.missing_from_search(result)
-        await self.read_each(unread)
+        if not news_only:
+            board.last_full = self.stamp
+            board.jobs = len(result.listing.jobs)
+            board.pinned = result.listing.pinned or 0
+        board.etag = result.listing.etag or ""
+        await self.read_each([job for job in result.listing.jobs if not self.take(job)])
+
+    def is_known(self, key: str) -> bool:
+        return self.same_rules and (
+            key in self.state.open or key in self.state.skipped or key in self._merged_into
+        )
 
     def worth_reading(self, title: str) -> bool:
         titles = self.profile.titles
@@ -214,7 +247,11 @@ class Pipeline:
             if old_gate and old_gate not in LISTING_GATES:
                 self.today.skips[job.key] = Skip(job, Gate("skip", old_gate))
                 return True
-            if self.carry_over(job.key):
+            if old := self.state.open.get(job.key):
+                record = {**old.record, "lastSeen": self.stamp}
+                self.today.jobs[job.key] = Tracked(record, read_at=old.read_at)
+                return True
+            if job.key in self._merged_into:
                 return True
         complete_facts(job)
         gate = judge(job, self.profile)
@@ -223,66 +260,69 @@ class Pipeline:
             return True
         return False
 
-    def carry_over(self, key: str) -> bool:
-        """Keep a job as it was read less than a day ago."""
-        main = self._merged_into.get(key, key)
-        old = self.state.open.get(main)
+    async def read_again(self) -> None:
+        """Once a day, the own page of every open job whose board's list leaves the text out.
+
+        That is where a new closing date, new wording or a closed job shows. Jobs that were
+        never read, because a run was short of time, go first.
+        """
+        waiting: list[Job] = []
+        for key, old in self.state.open.items():
+            board, job_id = key_parts(key)
+            system, name = board.split(":", 1)
+            if system not in LISTS_WITHOUT_TEXT or not self.is_stale(key, old):
+                continue
+            if self.today.jobs.get(key, old).read_at != old.read_at:
+                continue  # Its board was read in full just now, and the job with it.
+            record = old.record
+            job = Job(system, name, job_id, record["company"], record["title"], record["applyUrl"])
+            job.posted_at = parse_moment(record["postedAt"])
+            job.locations = list(record["locations"]) if not old.read_at else []
+            waiting.append(job)
+        never = [job for job in waiting if not self.state.open[job.key].read_at]
+        again = [job for job in waiting if self.state.open[job.key].read_at]
+        again.sort(key=lambda job: self.state.open[job.key].read_at)
+        await self.read_each(never)
+        await self.read_each(again, newest_first=False)
+
+    def is_stale(self, key: str, job: Tracked) -> bool:
+        if job.misses:
+            return True
         # Spread over eight hours, so that jobs found together are not all read again together.
-        jitter = timedelta(minutes=zlib.crc32(main.encode()) % 480)
-        if old is None or self._is_older(old.read_at, ONCE_A_DAY + jitter):
-            return False
-        if main == key:
-            record = {**old.record, "lastSeen": self.stamp}
-            self.today.jobs[key] = Tracked(record, read_at=old.read_at)
-        return True
+        jitter = timedelta(minutes=zlib.crc32(key.encode()) % 480)
+        return self._is_older(job.read_at, ONCE_A_DAY + jitter)
 
-    def missing_from_search(self, result: BoardResult) -> list[Job]:
-        """Open jobs that a search did not return. Their own pages know whether they closed."""
-        listed = {job.key for job in result.listing.jobs}
-        return [
-            Job(
-                system=result.ref.system,
-                board=result.ref.board,
-                job_id=key_parts(key)[1],
-                company=old.record["company"],
-                title=old.record["title"],
-                apply_url=old.record["applyUrl"],
-            )
-            for key, old in self.state.open.items()
-            if key_parts(key)[0] == result.ref.key and key not in listed
-        ]
-
-    async def read_each(self, jobs: list[Job]) -> None:
-        """Read the pages of single jobs, newest first, for as long as the run has time."""
-        lane = asyncio.Semaphore(READS_AT_ONCE)
+    async def read_each(self, jobs: list[Job], *, newest_first: bool = True) -> None:
+        """Read the pages of single jobs, for as long as the run has time."""
+        lanes: dict[str, asyncio.Semaphore] = defaultdict(lambda: asyncio.Semaphore(READS_AT_ONCE))
 
         async def one(job: Job) -> None:
-            async with lane:
+            async with lanes[job.system]:
                 try:
                     if not self.clock.expired:
                         await ADAPTERS[job.system].read(job, self.http)
                         self.today.pages_read[job.system] += 1
                 except NotFound:
-                    return  # Taken down between the list and now: the same as not listed.
+                    self.today.jobs.pop(job.key, None)
+                    self.today.gone.add(job.key)
+                    return
                 except (FetchError, KeyError, TypeError, IndexError) as error:
                     self.today.problems[job.key] = f"page not read: {error}"[:200]
                 self.settle(job)
 
-        newest_first = sorted(jobs, key=lambda job: iso(job.posted_at) or "", reverse=True)
-        await asyncio.gather(*map(one, newest_first))
+        if newest_first:
+            jobs = sorted(jobs, key=lambda job: iso(job.posted_at) or "", reverse=True)
+        await asyncio.gather(*map(one, jobs))
 
     def settle(self, job: Job) -> None:
         """The final word on a job for this run."""
-        if job.text is None and (old := self.state.open.get(job.key)):
-            # Reading it again failed. What was known before is still the best answer.
-            self.today.jobs[job.key] = Tracked(
-                {**old.record, "lastSeen": self.stamp}, read_at=old.read_at
-            )
-            return
+        if job.text is None and job.key in self.state.open:
+            return  # Reading it again did not work. What was known before still stands.
         complete_facts(job)
         job.gate = judge(job, self.profile)
         if job.gate.result == "skip":
             self.today.skips[job.key] = Skip(job, job.gate)
+            self.today.jobs.pop(job.key, None)
             return
         if job.board_key in self.today.first_answers:
             job.flag("backlog")
@@ -318,8 +358,9 @@ class Pipeline:
         for job in jobs:
             self.settle(job)
 
-    async def read_rows(self, rows: Iterable[Row]) -> None:
-        """Jobs from the public lists that no board brought in."""
+    def take_rows(self, rows: Iterable[Row]) -> tuple[list[Job], list[Job]]:
+        """Jobs from the public lists that no board brought in, and that have to be read:
+        first those on a board whose search overlooked them, then those on other sites."""
         for key in (*self.state.open, *self.state.skipped):
             board, job_id = key_parts(key)
             self.today.ids.setdefault((board.split(":", 1)[0], job_id), key)
@@ -342,9 +383,11 @@ class Pipeline:
             if link and self._on_a_board(link):
                 continue
             job = self._from_link(link, row) or row.to_job()
-            if not self.take(job):
+            old = self.state.open.get(job.key)
+            untold = old is not None and not old.record["textHash"] and self.is_stale(job.key, old)
+            if not self.take(job) or untold:
                 (links if job.system == Workday.system else pages).append(job)
-        await asyncio.gather(self.read_each(links), self.read_pages(pages))
+        return links, pages
 
     def _on_a_board(self, link: Link) -> bool:
         """True when a board already answers for this link, whether it still has the job or not."""
@@ -374,6 +417,8 @@ class Pipeline:
                     if not self.clock.expired and await self.pages.read(job):
                         self.today.pages_read["page"] += 1
                 except NotFound:
+                    self.today.jobs.pop(job.key, None)
+                    self.today.gone.add(job.key)
                     return
                 except FetchError as error:
                     self.today.problems[job.key] = f"page not read: {error}"[:200]
@@ -418,8 +463,11 @@ class Pipeline:
         return changes
 
     def _seen(self, key: str) -> Seen:
+        if key in self.today.gone:
+            return Seen.ABSENT
         result = self.today.results.get(key_parts(key)[0])
-        if result is None or not result.spoke:
+        # A list that was read in part leaves out jobs that are still open.
+        if result is None or not result.spoke or not (result.listing.complete):
             return Seen.SILENT
         return Seen.UNCHANGED if result.status == "unchanged" else Seen.ABSENT
 

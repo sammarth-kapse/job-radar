@@ -13,7 +13,7 @@ from pathlib import Path
 
 from job_radar import REPO_URL
 from job_radar.crawl import Clock
-from job_radar.http import Fetcher, new_client
+from job_radar.http import Fetcher, SharedPace, new_client
 from job_radar.models import Record
 from job_radar.pipeline import Pipeline
 from job_radar.profile import Profile, ProfileError, load_profile
@@ -27,7 +27,8 @@ async def run_once(folder: Path, profile: Profile, minutes: float) -> Record:
     state = load_state(folder)
     async with new_client() as client:
         clock = Clock.minutes(minutes)
-        run = Pipeline(profile, state, Fetcher(client), clock, datetime.now(UTC))
+        http = Fetcher(client, shared={"myworkdayjobs.com": SharedPace(3.0, 0.5, 8.0)})
+        run = Pipeline(profile, state, http, clock, datetime.now(UTC))
         changes = await run.run()
     health = health_record(run, changes, time.monotonic() - started)
     write_run(folder, run, changes, health)
@@ -43,8 +44,9 @@ def run_command(args: argparse.Namespace) -> int:
     folder = Path(tempfile.mkdtemp(prefix="job-radar-"))
     try:
         came_from = fetch_branch(folder, args.remote, args.branch)
-        summary(asyncio.run(run_once(folder, profile, args.minutes)))
-        push_branch(folder, args.remote, args.branch, came_from, "Data of the last run")
+        health = asyncio.run(run_once(folder, profile, args.minutes))
+        summary(health)
+        push_branch(folder, args.remote, args.branch, came_from, f"Data of {health['startedAt']}")
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     return 0
@@ -59,6 +61,7 @@ def summary(health: Record) -> None:
         print(f"  {system}: " + "  ".join(f"{key} {value}" for key, value in facts.items()))
     active = {k: v for k, v in health["activeBoards"].items() if k != "withoutJobs"}
     print("  active boards: " + "  ".join(f"{key} {value}" for key, value in active.items()))
+    print(f"  shared pace: {health['sharedPace']}  requests: {sum(health['requests'].values())}")
     if health["stoppedHosts"]:
         print("  hosts that refused: " + ", ".join(health["stoppedHosts"]))
 

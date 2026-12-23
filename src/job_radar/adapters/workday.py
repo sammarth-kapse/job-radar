@@ -6,15 +6,19 @@ What the live system does, and what that means here:
 - Only the first page tells the total. Later pages say 0.
 - The list has no text, no exact date and sometimes only "3 Locations", so each job that
   might matter needs one more call.
-- Big companies have thousands of openings. Up to `READ_ALL` jobs the whole list is read.
-  Above that the search box is used, once per search term, and each search stops when two
-  pages in a row hold nothing relevant. The listing is then marked incomplete, because a job
-  that a search did not return may still be open.
+- The list is newest first, except that companies can pin jobs to the top. Some pin 40, all
+  weeks old. A reader that stops at the first page it knows would never see their new jobs.
+
+So there are two ways to read a board. Once a day it is read in full: every page up to
+`READ_ALL` jobs, and above that the search box, once per search term, until two pages in a row
+bring nothing relevant and new. In between only the news is read: from the top, past the
+pinned jobs, to the first page where everything is known.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any, ClassVar
 from urllib.parse import quote
@@ -27,8 +31,9 @@ from job_radar.places import with_country
 from job_radar.text import html_to_text
 
 PAGE = 20
-READ_ALL = 200
+READ_ALL = 400
 DEEPEST = 2000
+LOOK_FOR_PINNED = 3
 
 
 class Workday:
@@ -36,16 +41,34 @@ class Workday:
     boards_at_once: ClassVar[int] = 60
 
     async def list_jobs(self, ref: BoardRef, ask: Ask) -> Listing:
+        if ask.known:
+            return await self._news(ref, ask, ask.known)
         jobs: dict[str, Job] = {}
-        first, total = await self._page(ref, ask.http, "", 0)
-        if total <= READ_ALL or not ask.searches:
-            self._add(ref, jobs, first)
-            for offset in range(PAGE, min(total, DEEPEST), PAGE):
-                items, _ = await self._page(ref, ask.http, "", offset)
-                self._add(ref, jobs, items)
-            return Listing(list(jobs.values()), complete=total <= DEEPEST)
-        for search in ask.searches:
-            await self._search(ref, ask, search, jobs)
+        ages: list[int] = []
+        items, total = await self._page(ref, ask.http, "", 0)
+        in_full = total <= READ_ALL or not ask.searches
+        pages = range(PAGE, min(total, DEEPEST), PAGE)
+        self._add(ref, jobs, items)
+        ages += map(_age, items)
+        for offset in pages if in_full else pages[: LOOK_FOR_PINNED - 1]:
+            items, _ = await self._page(ref, ask.http, "", offset)
+            self._add(ref, jobs, items)
+            ages += map(_age, items)
+        if not in_full:
+            for search in ask.searches:
+                await self._search(ref, ask, search, jobs)
+        complete = in_full and total <= DEEPEST
+        return Listing(list(jobs.values()), complete=complete, pinned=count_pinned(ages))
+
+    async def _news(self, ref: BoardRef, ask: Ask, known: Callable[[str], bool]) -> Listing:
+        jobs: dict[str, Job] = {}
+        for offset in range(0, DEEPEST, PAGE):
+            items, _ = await self._page(ref, ask.http, "", offset)
+            before = len(jobs)
+            self._add(ref, jobs, items)
+            found = list(jobs)[before:]
+            if len(items) < PAGE or (offset >= ask.pinned and all(map(known, found))):
+                break
         return Listing(list(jobs.values()), complete=False)
 
     async def _search(self, ref: BoardRef, ask: Ask, search: str, jobs: dict[str, Job]) -> None:
@@ -53,8 +76,10 @@ class Workday:
         while offset < min(total, DEEPEST) and dull_pages < 2:
             items, count = await self._page(ref, ask.http, search, offset)
             total = count if offset == 0 else total
+            before = len(jobs)
             self._add(ref, jobs, items)
-            relevant = any(ask.worth_reading(item.get("title") or "") for item in items)
+            found = list(jobs.values())[before:]
+            relevant = any(ask.worth_reading(job.title) for job in found)
             dull_pages = 0 if relevant else dull_pages + 1
             offset += PAGE
 
@@ -72,7 +97,6 @@ class Workday:
             if not path or not title:
                 continue  # Workday sometimes returns a placeholder for a job being taken down.
             place = item.get("locationsText") or ""
-            posted_at = _posted(item.get("postedOn") or "")
             job = Job(
                 system=self.system,
                 board=ref.board,
@@ -81,7 +105,7 @@ class Workday:
                 title=title.strip(),
                 apply_url=f"https://{host}/{site}{path}",
                 locations=[] if re.fullmatch(r"\d+ Locations?", place) else [place] * bool(place),
-                posted_at=posted_at,
+                posted_at=_posted(item),
                 posted_approx=True,
             )
             jobs.setdefault(job.job_id, job)
@@ -136,12 +160,22 @@ def _api(board: str) -> str:
     return f"https://{host}/wday/cxs/{host.split('.')[0]}/{quote(site)}"
 
 
-def _posted(words: str) -> datetime | None:
-    """The list only says "Posted 8 Days Ago"; reading the job replaces this with a date."""
-    today = datetime.now(UTC).replace(hour=12, minute=0, second=0, microsecond=0)
-    if "Today" in words:
-        return today
-    if "Yesterday" in words:
-        return today - timedelta(days=1)
+def count_pinned(ages: list[int]) -> int:
+    """The list starts over where a job is much newer than the one before it."""
+    drops = [at for at in range(1, len(ages)) if ages[at] <= ages[at - 1] - 3]
+    return drops[-1] if drops else 0
+
+
+def _age(item: dict[str, Any]) -> int:
+    """Days since posting, from words such as "Posted 30+ Days Ago"."""
+    words = item.get("postedOn") or ""
     match = re.search(r"(\d+)\+? Days? Ago", words)
-    return today - timedelta(days=int(match[1])) if match else None
+    return int(match[1]) if match else 1 if "Yesterday" in words else 0
+
+
+def _posted(item: dict[str, Any]) -> datetime | None:
+    """The list has no date, only an age. Reading the job replaces this with the real one."""
+    if not item.get("postedOn"):
+        return None
+    today = datetime.now(UTC).replace(hour=12, minute=0, second=0, microsecond=0)
+    return today - timedelta(days=_age(item))

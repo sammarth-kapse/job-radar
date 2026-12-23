@@ -116,36 +116,81 @@ def test_workable(fetcher: Build) -> None:
 WORKDAY = BoardRef("workday", "nvidia.wd5/NVIDIAExternalCareerSite", "NVIDIA")
 
 
-def test_workday_searches_a_big_company_until_results_stop_being_relevant(fetcher: Build) -> None:
-    asked: list[tuple[str, int]] = []
+class WorkdayList:
+    """A list of numbered jobs that behaves like the live one."""
 
-    def handler(request: httpx.Request) -> httpx.Response:
-        assert str(request.url) == (
-            "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
-        )
+    def __init__(self, ages: list[int], title: str = "Software Engineer") -> None:
+        self.jobs = [
+            {
+                "title": title,
+                "externalPath": f"/job/Austin/Engineer_R{number}",
+                "locationsText": "Austin, TX",
+                "postedOn": f"Posted {age} Days Ago" if age else "Posted Today",
+            }
+            for number, age in enumerate(ages)
+        ]
+        self.asked: list[tuple[str, int]] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
-        assert body["limit"] == 20
-        asked.append((body["searchText"], body["offset"]))
-        page = recorded("workday_page.json")
-        if body["offset"] > 0:  # Live behaviour: later pages forget the total.
-            page["total"] = 0
-            page["jobPostings"] = [
-                {"title": "Tax Analyst", "externalPath": f"/job/X/Tax_R{body['offset']}"}
-            ]
-        return httpx.Response(200, json=page)
+        search, offset = body["searchText"], body["offset"]
+        self.asked.append((search, offset))
+        page = self.jobs[offset : offset + body["limit"]]
+        if search and offset >= 20:
+            page = [{**job, "title": "Tax Analyst"} for job in page]
+        # Later pages say that there are no jobs at all.
+        return httpx.Response(
+            200, json={"total": 0 if offset else len(self.jobs), "jobPostings": page}
+        )
 
-    ask = Ask(fetcher(handler), None, lambda title: "Software" in title, ("software intern",))
+
+def test_workday_list_as_recorded(fetcher: Build) -> None:
+    http = fetcher(lambda request: httpx.Response(200, json=recorded("workday_page.json")))
+    ask = Ask(http, known=lambda job_id: False)
+    first, second = listing(WORKDAY, ask).jobs
+    assert first.key == "workday:nvidia.wd5/NVIDIAExternalCareerSite:JR2030226"
+    assert first.locations == []  # "2 Locations" says nothing about where.
+    assert second.locations == ["Germany, Munich"]
+    assert second.apply_url == (
+        "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+        "/job/Germany-Munich/Software-Engineering-Intern---2027_JR2029184"
+    )
+
+
+def test_workday_reads_every_page_of_a_normal_company(fetcher: Build) -> None:
+    live = WorkdayList(ages=[1] * 50)
+    found = listing(WORKDAY, Ask(fetcher(live), searches=("software",)))
+    assert live.asked == [("", 0), ("", 20), ("", 40)]
+    assert (len(found.jobs), found.complete, found.pinned) == (50, True, 0)
+
+
+def test_workday_searches_a_big_company_until_results_stop_being_relevant(fetcher: Build) -> None:
+    live = WorkdayList(ages=[1] * 1000)
+    ask = Ask(fetcher(live), None, lambda title: "Software" in title, ("software",))
     found = listing(WORKDAY, ask)
-    assert asked == [
-        ("", 0),
-        ("software intern", 0),
-        ("software intern", 20),
-        ("software intern", 40),
-    ]
+    # Three pages to look for pinned jobs, then the search: nothing new on two pages, so stop.
+    assert live.asked == [("", 0), ("", 20), ("", 40), ("software", 0), ("software", 20)]
     assert not found.complete
-    assert {job.job_id for job in found.jobs} == {"JR2030226", "JR2029184", "R20", "R40"}
-    assert found.jobs[0].locations == []  # "2 Locations" says nothing about where.
-    assert found.jobs[1].locations == ["Germany, Munich"]
+
+
+def test_workday_news_is_looked_for_below_the_pinned_jobs(fetcher: Build) -> None:
+    """36 old jobs pinned to the top, all known. The two new ones come after them."""
+    live = WorkdayList(ages=[30] * 36 + [0, 0] + [5] * 62)
+    assert listing(WORKDAY, Ask(fetcher(live))).pinned == 36
+
+    live.asked.clear()
+    new = {"R36", "R37"}
+    ask = Ask(fetcher(live), known=lambda job_id: job_id not in new, pinned=36)
+    found = listing(WORKDAY, ask)
+    assert new <= {job.job_id for job in found.jobs}
+    assert live.asked == [("", 0), ("", 20), ("", 40)]
+    assert not found.complete
+
+
+def test_workday_news_is_one_request_when_there_is_none(fetcher: Build) -> None:
+    live = WorkdayList(ages=[1] * 100)
+    listing(WORKDAY, Ask(fetcher(live), known=lambda job_id: True))
+    assert live.asked == [("", 0)]
 
 
 def test_workday_reads_a_job(fetcher: Build) -> None:
