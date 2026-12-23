@@ -35,10 +35,12 @@ class PageReader:
 
     async def read(self, job: Job) -> bool:
         """Fill the job in from its page. False when the page does not describe it."""
-        host = urlsplit(job.apply_url).netloc.lower()
-        if host.endswith(NEVER) or not await self._allowed(job.apply_url):
+        url, host = job.apply_url, urlsplit(job.apply_url).netloc.lower()
+        if host.endswith(NEVER) or not await self._allowed(url):
             return False
-        reply = await self._http.get(job.apply_url)
+        # iCIMS shows the posting in a frame inside its page, and the metadata is in the frame.
+        frame = {"in_iframe": "1"} if host.endswith(".icims.com") else None
+        reply = await self._http.get(url.split("?")[0] if frame else url, params=frame)
         posting = find_posting(reply.body.decode("utf-8", errors="replace"))
         if posting is None:
             return False

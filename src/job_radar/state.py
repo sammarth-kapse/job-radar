@@ -51,6 +51,15 @@ class BoardState:
 
 
 @dataclass(slots=True)
+class PageHost:
+    """A careers site outside the six systems: do its pages describe their jobs at all?"""
+
+    pages: int = 0
+    described: int = 0
+    last_tried: str = ""
+
+
+@dataclass(slots=True)
 class State:
     fingerprint: str = ""
     """Of the rules the jobs were judged by. New rules mean every board is read in full."""
@@ -61,6 +70,7 @@ class State:
     job's own page to decide, so that the page is not read again on every run."""
     lists: dict[str, dict[str, Any]] = field(default_factory=dict)
     """The public lists as last read: their etag and their rows."""
+    page_hosts: dict[str, PageHost] = field(default_factory=dict)
 
 
 def load_state(folder: Path) -> State:
@@ -74,6 +84,7 @@ def load_state(folder: Path) -> State:
         open={key: Tracked(**value) for key, value in data["open"].items()},
         skipped=data["skipped"],
         lists=data["lists"],
+        page_hosts={host: PageHost(**value) for host, value in data.get("page_hosts", {}).items()},
     )
 
 

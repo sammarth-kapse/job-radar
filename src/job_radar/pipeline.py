@@ -10,6 +10,7 @@ from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from job_radar import facts, gates, places
 from job_radar.adapters import ADAPTERS, Ask, BoardRef
@@ -33,7 +34,7 @@ from job_radar.sources.lists import (
     parse_speedyapply,
 )
 from job_radar.sources.page import PageReader
-from job_radar.state import BoardState, State, Tracked
+from job_radar.state import BoardState, PageHost, State, Tracked
 
 OTHER = "other"
 """Everything that is not a company board: single pages on other sites, and the hiring thread."""
@@ -43,6 +44,9 @@ LONGEST_REST = timedelta(days=8)
 TRUSTED_FOR = timedelta(days=2)
 ONCE_A_DAY = timedelta(hours=20)
 READS_AT_ONCE = 8
+SITES_AT_ONCE = 60
+PAGES_TO_JUDGE_A_SITE = 5
+SILENT_SITES_REST = timedelta(days=30)
 READ = "read:"
 LISTS_WITHOUT_TEXT = {SmartRecruiters.system, Workday.system}
 
@@ -362,8 +366,9 @@ class Pipeline:
             self.today.skips[job.key] = Skip(job, job.gate)
             self.today.jobs.pop(job.key, None)
             return
-        if job.board_key in self.today.first_answers:
-            job.flag("backlog")
+        newly_allowed = not self.same_rules and job.key in self.state.skipped
+        if job.board_key in self.today.first_answers or newly_allowed:
+            job.flag("backlog")  # It was open before we looked, or before the rules changed.
         if job.deadline and job.deadline < self.now - timedelta(days=1):
             job.flag("deadline_passed")  # Its page is still up, but nobody may be reading.
         read_at = self.stamp if job.text is not None else ""
@@ -458,27 +463,43 @@ class Pipeline:
         return job_from_link(BoardRef(board.system, board.board, board.name), row.url, row.title)
 
     async def read_pages(self, jobs: list[Job]) -> None:
-        lane = asyncio.Semaphore(60)
+        """Pages on other sites, one at a time per site. Many sites do not describe their jobs
+        in a readable way, and after a few pages without anything a site is left alone."""
+        by_host: dict[str, list[Job]] = defaultdict(list)
+        for job in jobs:
+            by_host[urlsplit(job.apply_url).netloc.lower()].append(job)
+        lane = asyncio.Semaphore(SITES_AT_ONCE)
 
-        async def one(job: Job) -> None:
+        async def one_site(host: str) -> None:
             async with lane:
-                try:
-                    async with self.clock.until(self.clock.ends_at):
-                        self.today.pages_read["page"] += await self.pages.read(job)
-                except TimeoutError:
-                    return self.settle(job)
-                except NotFound:
-                    self.today.jobs.pop(job.key, None)
-                    self.today.gone.add(job.key)
-                    return
-                except FetchError as error:
-                    self.today.problems[job.key] = f"page not read: {error}"[:200]
-                self.settle(job)
-                if job.key in self.today.jobs:
-                    # Pages without a description are tried again tomorrow, not on every run.
-                    self.today.jobs[job.key].read_at = self.stamp
+                known = self.state.page_hosts.setdefault(host, PageHost())
+                for job in by_host[host]:
+                    await self.read_page(job, known)
 
-        await asyncio.gather(*map(one, jobs))
+        await asyncio.gather(*map(one_site, by_host))
+
+    async def read_page(self, job: Job, host: PageHost) -> None:
+        silent = host.pages >= PAGES_TO_JUDGE_A_SITE and not host.described
+        if not silent or self._is_older(host.last_tried, SILENT_SITES_REST):
+            try:
+                async with self.clock.until(self.clock.ends_at):
+                    described = await self.pages.read(job)
+                host.pages, host.last_tried = host.pages + 1, self.stamp
+                host.described += described
+                self.today.pages_read["page"] += described
+            except TimeoutError:
+                return self.settle(job)
+            except NotFound:
+                self.today.jobs.pop(job.key, None)
+                self.today.gone.add(job.key)
+                return None
+            except FetchError as error:
+                self.today.problems[job.key] = f"page not read: {error}"[:200]
+        self.settle(job)
+        if job.key in self.today.jobs:
+            # Pages without a description are tried again tomorrow, not on every run.
+            self.today.jobs[job.key].read_at = self.stamp
+        return None
 
     # --- The end ------------------------------------------------------------------------------
 

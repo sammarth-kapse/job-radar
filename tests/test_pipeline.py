@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -184,6 +186,24 @@ def test_a_link_to_an_unknown_careers_page_is_read_from_its_metadata(runner: Run
     runner.run()
     again = runner.internet.asked[asked:]
     assert not any("careers.example" in url for url in again)  # Read once a day at most.
+
+
+def test_a_site_that_never_describes_its_jobs_is_not_asked_for_all_of_them(runner: Runner) -> None:
+    links = [f"https://careers.example/job/{number}" for number in range(100, 112)]
+    runner.internet.pages["newgrad"] += [list_row(link) for link in links]
+    runner.internet.pages["careers"] = "<p>Please turn on JavaScript.</p>"
+    runner.run()
+    assert sum("careers.example/job/" in url for url in runner.internet.asked) == 5
+    assert sum(r["key"].startswith("list:") for r in runner.lines("open.jsonl")) == 12
+
+
+def test_jobs_that_new_rules_let_through_are_not_news(runner: Runner) -> None:
+    runner.run()
+    titles = replace(runner.profile.titles, want=re.compile("executive", re.I))
+    runner.profile = replace(runner.profile, titles=titles, fingerprint="other")
+    runner.run()
+    [event] = [e for e in runner.lines("changes/*T1237Z*.jsonl") if e["key"].endswith(":2")]
+    assert event["event"] == "backlog"
 
 
 def test_robots_txt_is_respected_and_the_job_still_passes(runner: Runner) -> None:
