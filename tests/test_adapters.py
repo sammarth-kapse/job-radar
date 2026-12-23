@@ -6,6 +6,7 @@ import asyncio
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime
+from typing import Any
 
 import httpx
 import pytest
@@ -51,7 +52,7 @@ def test_greenhouse(fetcher: Build) -> None:
 
 
 def test_greenhouse_companies_name_the_kind_of_job_in_a_field_of_their_own() -> None:
-    fields = [
+    fields: list[dict[str, Any]] = [
         {"name": "Employment Type", "value": "Summer Internship"},
         {"name": "Talent identifier", "value": "Intern Conversion"},
         {"name": "Time Type", "value": None},
