@@ -374,6 +374,7 @@ def test_new_rules_do_not_close_jobs_whose_page_could_not_be_read_again(runner: 
     runner.internet.pages["bigco"] = broken
     for fingerprint in ("second", "third", "fourth"):
         runner.profile = replace(runner.profile, fingerprint=fingerprint)
+        runner.now += timedelta(days=1)  # Once a day the board is listed to the end.
         changes = runner.run()
         assert (changes.closed, changes.new) == ([], [])
     assert {r["key"]: r["textHash"] for r in runner.lines("open.jsonl")} == before
