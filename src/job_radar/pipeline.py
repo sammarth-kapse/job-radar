@@ -431,7 +431,7 @@ class Pipeline:
     def take_rows(self, rows: Iterable[Row]) -> list[Job]:
         """Take the jobs from the public lists that no board brought in. Returns those on other
         sites whose page is to be read."""
-        for key in (*self.state.open, *self.state.skipped):
+        for key in (*self.state.open, *self.state.skipped, *self._merged_into):
             board, job_id = key_parts(key)
             self.today.ids.setdefault((board.split(":", 1)[0], job_id), key)
         for name in (*SIMPLIFY, "intl"):

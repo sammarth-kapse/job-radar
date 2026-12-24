@@ -212,6 +212,18 @@ def test_a_job_taken_off_its_board_is_open_while_its_page_is(runner: Runner) -> 
     assert len(runner.run().closed) == 1  # Here too, it takes two answers.
 
 
+def test_a_job_merged_with_its_twin_is_still_on_its_board(runner: Runner) -> None:
+    twin = greenhouse_job(3, location={"name": "Boston, MA"})
+    runner.internet.pages["acme"]["jobs"].append(twin)
+    runner.internet.pages["newgrad"].append(list_row(twin["absolute_url"]))
+    runner.run()
+    runner.now += timedelta(hours=2)
+    runner.internet.pages["acme"] = 500  # Now the board's jobs are known only from before.
+    runner.run()
+    assert not any("job-boards.greenhouse.io" in url for url in runner.internet.asked)
+    assert [record["key"][:11] for record in runner.lines("open.jsonl")] == ["greenhouse:"]
+
+
 def test_a_job_that_neither_its_board_nor_its_page_has_is_asked_for_once(runner: Runner) -> None:
     link = "https://job-boards.greenhouse.io/acme/jobs/7"
     runner.internet.pages["newgrad"] = [list_row(link)]
