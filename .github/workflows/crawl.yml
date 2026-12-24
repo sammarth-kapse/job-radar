@@ -1,10 +1,11 @@
 name: crawl
 on:
   schedule:
-    # Every two hours. Not on the hour, when GitHub is busiest and drops scheduled runs. A
-    # schedule runs on behalf of whoever last committed this line, so that has to be someone
+    # The jobs are read every two hours. GitHub starts scheduled runs late and drops some, so it
+    # gets a chance every half hour, and a run ends at once when the published jobs are fresh.
+    # A schedule runs on behalf of whoever last committed this line, so that has to be someone
     # with write access to the repository.
-    - cron: "43 1-23/2 * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +23,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
       - run: gh auth setup-git  # Lets git push from the folder that holds the data branch.
+      - name: See how old the published jobs are
+        id: published
+        run: |
+          at=$(gh api "repos/$GITHUB_REPOSITORY/commits/data" --jq .commit.committer.date) || at=1970-01-01
+          echo "minutes_ago=$(( ($(date +%s) - $(date -d "$at" +%s)) / 60 ))" | tee -a "$GITHUB_OUTPUT"
       - name: Read the boards and publish
-        if: env.JOB_RADAR_PROFILE != ''  # Without its profile a run would publish the wrong jobs.
+        # Without its profile a run would publish the wrong jobs. One started by hand always reads.
+        if: >-
+          env.JOB_RADAR_PROFILE != ''
+          && (github.event_name != 'schedule' || steps.published.outputs.minutes_ago >= 90)
         run: uv run --no-dev job-radar run --push

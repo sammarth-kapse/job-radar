@@ -1,7 +1,7 @@
 # job-radar
 
 Companies publish their openings as public JSON, the same JSON their own careers page is built
-from. job-radar reads about 4,000 of those boards every two hours, keeps the postings that match
+from. job-radar aims to read about 4,000 of those boards every two hours, keeps the postings that match
 a profile, and publishes what is **new, changed and closed** as plain files on a branch.
 
 Job aggregators show a posting hours or days after it goes up, without its closing date, and
@@ -98,6 +98,8 @@ commit. The push fails if another run published in between, so nothing is lost s
   human, so a run on GitHub Actions reads few of its boards. The ones it could not read are named
   in `health.json`, and their jobs from the public lists still come through, without the text.
   From an ordinary connection, `job-radar run --systems workday --push` adds them.
+- It is not punctual. GitHub starts scheduled runs late, sometimes by hours. The schedule asks
+  every half hour, and a run ends at once when the published jobs are less than 90 minutes old.
 - Companies with their own careers system appear only when a list links to them.
 - SmartRecruiters gives the same empty answer for a company without openings and for one that
   does not exist, so a dead board there looks empty.
