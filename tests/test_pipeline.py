@@ -73,6 +73,7 @@ class Internet:
             ("/boards/acme/", "acme"),
             ("bigco.wd1.myworkdayjobs.com", "bigco"),
             ("careers.example/", "careers"),
+            ("job-boards.greenhouse.io/", "hosted"),
             ("robots.txt", "robots"),
         ]:
             if part in url and not (name == "careers" and "robots" in url):
@@ -193,6 +194,32 @@ def test_a_list_can_tell_that_a_plain_title_is_an_internship(runner: Runner) -> 
     runner.run()
     [job] = runner.lines("open.jsonl")
     assert (job["key"], job["type"], job["level"]) == ("greenhouse:acme:1", "Intern", "intern")
+
+
+def test_a_job_taken_off_its_board_is_open_while_its_page_is(runner: Runner) -> None:
+    link = "https://job-boards.greenhouse.io/acme/jobs/7"
+    runner.internet.pages["newgrad"] = [list_row(f"{link}/apply")]
+    posting = {"@type": "JobPosting", "description": "Build services in Python."}
+    page = f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+    runner.internet.pages |= {"hosted": page, "robots": ""}
+    runner.run()
+    [job] = [r for r in runner.lines("open.jsonl") if r["key"].startswith("list:")]
+    assert (job["applyUrl"], "unlisted" in job["flags"]) == (link, True)
+
+    runner.internet.pages["hosted"] = "<p>This job is no longer open.</p>"
+    runner.now += timedelta(days=2)
+    assert runner.run().closed == []
+    assert len(runner.run().closed) == 1  # Here too, it takes two answers.
+
+
+def test_a_job_that_neither_its_board_nor_its_page_has_is_asked_for_once(runner: Runner) -> None:
+    link = "https://job-boards.greenhouse.io/acme/jobs/7"
+    runner.internet.pages["newgrad"] = [list_row(link)]
+    for _ in range(3):
+        runner.run()
+    assert runner.internet.asked.count(link) == 1
+    [skip] = [r for r in runner.lines("skipped/*.jsonl") if r["key"].startswith("list:")]
+    assert skip["gate"] == "closed"
 
 
 def test_a_site_that_never_describes_its_jobs_is_not_asked_for_all_of_them(runner: Runner) -> None:

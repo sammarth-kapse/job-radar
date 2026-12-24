@@ -64,7 +64,9 @@ under a heading such as "Nice to have", and look for the demand, the negation an
 exception. Their tests are wording from live postings, mostly in pairs that look alike.
 
 **A failure is not an answer.** A job is closed when its board answers twice without it. A
-timeout, a refusal, or a board that breaks on page three changes nothing.
+timeout, a refusal, or a board that breaks on page three changes nothing. Some companies take a
+job off their board and keep its page open for whoever has the link. If a public list still shows
+such a job, its own page decides, and it is flagged `unlisted`.
 
 **The board list builds itself.** Nobody publishes a directory of job boards, but public job
 lists link to thousands of postings, and each link names its board. Boards with something open

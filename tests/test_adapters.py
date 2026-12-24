@@ -93,6 +93,43 @@ def test_ashby(fetcher: Build) -> None:
     assert job.text == "ABOUT US\nSierra is the leading platform for customer-facing AI agents."
 
 
+def test_ashby_reads_the_careers_page_of_a_company_without_a_feed(fetcher: Build) -> None:
+    posting = {
+        "@type": "JobPosting",
+        "description": "<p>Build things</p>",
+        "datePosted": "2026-12-01",
+    }
+    brief = {
+        "id": "928f",
+        "title": "Software Engineer Intern ",
+        "locationName": "San Francisco, CA",
+        "secondaryLocations": [{"locationName": "Remote (US)"}],
+        "workplaceType": "Hybrid",
+        "employmentType": "Intern",
+    }
+    company = {"name": "Acme", "allowJobPostIndexing": True}
+    data = {"organization": company, "jobBoard": {"jobPostings": [brief]}}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "api.ashbyhq.com":
+            return httpx.Response(404)
+        if request.url.path == "/acme/928f":
+            block = f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+            return httpx.Response(200, text=block)
+        return httpx.Response(200, text=f"<script>window.__appData = {json.dumps(data)};</script>")
+
+    http, ref = fetcher(handler), BoardRef("ashby", "acme")
+    [job] = listing(ref, Ask(http)).jobs
+    assert (job.company, job.title, job.text) == ("Acme", "Software Engineer Intern", None)
+    assert job.locations == ["San Francisco, CA", "Remote (US)"]
+    read(job, http)
+    assert (job.text, job.posted_at) == ("Build things", datetime(2026, 12, 1, 12, tzinfo=UTC))
+
+    company["allowJobPostIndexing"] = False  # It asks not to be found that way.
+    with pytest.raises(NotFound):
+        listing(ref, Ask(http))
+
+
 def test_smartrecruiters_reads_all_pages_and_then_single_jobs(fetcher: Build) -> None:
     offsets: list[str] = []
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import re
 import zlib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Collection, Iterable
@@ -52,6 +53,7 @@ PAGES_TO_JUDGE_A_SITE = 5
 SILENT_SITES_REST = timedelta(days=30)
 READ = "read:"
 LISTS_WITHOUT_TEXT = {SmartRecruiters.system, Workday.system}
+_APPLY_PAGE = re.compile(r"/(apply|application)/?$")
 
 
 @dataclass(slots=True)
@@ -78,6 +80,8 @@ class Today:
     pages_read: Counter[str] = field(default_factory=Counter)
     gone: set[str] = field(default_factory=set)
     """Jobs whose own page says that they are no longer there."""
+    off_board: set[str] = field(default_factory=set)
+    """Jobs that a list still shows, and their own board no longer does."""
     replaced: set[str] = field(default_factory=set)
     """Jobs known from a list, whose own board has now brought them in."""
 
@@ -320,7 +324,9 @@ class Pipeline:
         for key, old in self.state.open.items():
             board, job_id = key_parts(key)
             system, name = board.split(":", 1)
-            if system not in LISTS_WITHOUT_TEXT or not self.is_stale(key, old):
+            if system not in LISTS_WITHOUT_TEXT and old.record["textHash"]:
+                continue
+            if not self.is_stale(key, old):
                 continue
             if system not in self.systems:
                 continue
@@ -443,9 +449,12 @@ class Pipeline:
                 continue
             urls.add(address)
             link = locate(row.url)
-            if link and self._on_a_board(link):
-                if (link.system, link.job_id) in self.today.ids:
-                    self.today.replaced.add(row.to_job().key)
+            if link and (link.system, link.job_id) in self.today.ids:
+                self.today.replaced.add(row.to_job().key)
+                continue
+            if link and self._answered_without(link):
+                if link.system not in LISTS_WITHOUT_TEXT:
+                    pages += self._off_its_board(row)
                 continue
             job = self._from_link(link, row) or row.to_job()
             if link and link.board and job.system != Workday.system:
@@ -461,10 +470,19 @@ class Pipeline:
                 (self.unread if job.system == Workday.system else pages).append(job)
         return pages
 
-    def _on_a_board(self, link: Link) -> bool:
-        """True when a board already answers for this link, whether it still has the job or not."""
-        if (link.system, link.job_id) in self.today.ids:
-            return True
+    def _off_its_board(self, row: Row) -> list[Job]:
+        """A company can take a job off its board and leave its page open to whoever has the
+        link. The page decides, once a day. (SmartRecruiters gives a renewed job a new number,
+        so there a missing one says nothing, and the renewed one is on the board.)"""
+        job = row.to_job()
+        job.apply_url = _APPLY_PAGE.sub("", job.apply_url)
+        self.today.off_board.add(job.key)
+        old = self.state.open.get(job.key)
+        is_decided = self.take(job) and not (old and self.is_stale(job.key, old))
+        return [] if is_decided else [job]
+
+    def _answered_without(self, link: Link) -> bool:
+        """True when the link's board has answered, and the job was not on it."""
         board = self._by_lower.get(f"{link.system}:{link.board}".lower())
         if board is None or self._is_older(board.last_answered, TRUSTED_FOR):
             return False
@@ -497,11 +515,16 @@ class Pipeline:
         await asyncio.gather(*map(one_site, by_host))
 
     async def read_page(self, job: Job, host: PageHost) -> None:
+        off_board = job.key in self.today.off_board
         silent = host.pages >= PAGES_TO_JUDGE_A_SITE and not host.described
-        if not silent or self._is_older(host.last_tried, SILENT_SITES_REST):
+        if off_board or not silent or self._is_older(host.last_tried, SILENT_SITES_REST):
             try:
                 async with self.clock.until(self.clock.ends_at):
                     described = await self.pages.read(job)
+                if off_board:
+                    if not described:
+                        raise NotFound("neither its board nor its page has it")
+                    job.source_flags.append("unlisted")
                 host.pages, host.last_tried = host.pages + 1, self.stamp
                 host.described += described
                 self.today.pages_read["page"] += described
@@ -509,7 +532,10 @@ class Pipeline:
                 return self.settle(job)
             except NotFound:
                 self.today.jobs.pop(job.key, None)
-                self.today.gone.add(job.key)
+                if job.key in self.state.open:
+                    self.today.gone.add(job.key)
+                else:
+                    self.today.skips[job.key] = Skip(job, Gate("skip", "closed", "page is gone"))
                 return None
             except FetchError as error:
                 self.today.problems[job.key] = f"page not read: {error}"[:200]
