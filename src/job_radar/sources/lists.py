@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 from html import unescape
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from job_radar.boards import locate
 from job_radar.models import Job, company_key, iso, parse_moment
@@ -37,6 +37,14 @@ _HOSTS = {
     "myworkday": "workday", "amazon": "amazon",
 }  # fmt: skip
 
+# What a link carries after the `?` that says nothing about which job it leads to: where a
+# visitor came from, and how the page should look.
+_ASIDE = re.compile(
+    r"utm_\w+|ref|src|source|\w+[-_](?:src|source)|trk|\w*clid"
+    r"|lang|locale|embed|mobile|needsredirect|in_iframe|icims|ats|nl|fr|oga",
+    re.I,
+)
+
 
 @dataclass(frozen=True, slots=True)
 class Row:
@@ -52,6 +60,15 @@ class Row:
     posted_at: datetime | None = None
     posted_approx: bool = True
     terms: tuple[str, ...] = ()
+
+    @property
+    def address(self) -> str:
+        """One job, one address. ADP, IBM, UKG, Taleo and others put the job's number after the
+        `?`, so all of that counts except what only tracks a visitor or styles the page."""
+        parts = urlsplit(self.url)
+        asked = parse_qsl(parts.query, keep_blank_values=True)
+        query = urlencode(sorted(pair for pair in asked if not _ASIDE.fullmatch(pair[0])))
+        return f"{parts.netloc.lower()}{parts.path.rstrip('/')}?{query}#{parts.fragment}"
 
     def dump(self) -> dict[str, Any]:
         """As plain JSON. Closed rows only matter for the board they link to."""

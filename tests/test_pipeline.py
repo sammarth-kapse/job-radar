@@ -20,6 +20,7 @@ from job_radar.http import Fetcher
 from job_radar.pipeline import EVERYTHING, Pipeline
 from job_radar.profile import Profile, load_profile
 from job_radar.publish import health_record, write_run
+from job_radar.sources.lists import parse_simplify
 from job_radar.state import State, load_state, save_state
 
 Build = Callable[..., Fetcher]
@@ -73,6 +74,7 @@ class Internet:
             ("/boards/acme/", "acme"),
             ("bigco.wd1.myworkdayjobs.com", "bigco"),
             ("careers.example/", "careers"),
+            ("workforcenow.adp.com/mascsr", "adp"),
             ("job-boards.greenhouse.io/", "hosted"),
             ("robots.txt", "robots"),
         ]:
@@ -187,6 +189,38 @@ def test_a_link_to_an_unknown_careers_page_is_read_from_its_metadata(runner: Run
     runner.run()
     again = runner.internet.asked[asked:]
     assert not any("careers.example" in url for url in again)  # Read once a day at most.
+
+
+def test_jobs_whose_number_comes_after_the_question_mark_all_arrive(runner: Runner) -> None:
+    adp = "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=c-1"
+    one, two = f"{adp}&jobId=274361", f"{adp}&jobId=274362"
+    runner.internet.pages["adp"] = "<html>Only a script, and no words about the job</html>"
+    runner.internet.pages["newgrad"] = [list_row(one), list_row(two, "Data Engineer")]
+    first = runner.run()
+    assert [r["applyUrl"] for r in runner.lines("open.jsonl")] == [one, two]
+
+    # Once each, however else the lists link to them, and run after run.
+    again = [f"{one}&utm_source=x&ref=list", f"{adp}&lang=en_US&jobId=274362&source=LI"]
+    runner.internet.pages["intern"] = [list_row(url, f"Copy {n}") for n, url in enumerate(again)]
+    second = runner.run()
+    assert [r["applyUrl"] for r in runner.lines("open.jsonl")] == [one, two]
+    assert (len(first.new), len(second.new), len(second.closed)) == (2, 0, 0)
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "is_same"),
+    [
+        ("https://a.example/jobs/7", "https://A.example/jobs/7/?utm_campaign=x&gh_src=y", True),
+        ("https://a.example/job?id=7&c=1", "https://a.example/job?c=1&id=7&lang=de", True),
+        ("https://a.example/ta?ShowJob=71", "https://a.example/ta?ShowJob=72", False),
+        ("https://a.example/apply?role=intern", "https://a.example/apply?role=junior", False),
+        ("https://a.example/jobs?gh_jid=1&src=x", "https://a.example/jobs?gh_jid=1", True),
+        ("https://a.example/careers#/job/1", "https://a.example/careers#/job/2", False),
+    ],
+)
+def test_two_links_lead_to_one_job(one: str, other: str, is_same: bool) -> None:
+    [a, b] = parse_simplify("newgrad", [list_row(one), list_row(other)])
+    assert (a.address == b.address) is is_same
 
 
 def test_a_list_can_tell_that_a_plain_title_is_an_internship(runner: Runner) -> None:

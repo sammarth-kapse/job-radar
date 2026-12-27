@@ -442,12 +442,11 @@ class Pipeline:
                     self.today.first_answers.add(ref.key)
 
         pages: list[Job] = []
-        urls: set[str] = set()
+        seen: set[str] = set()
         for row in rows:
-            address = row.url.split("?")[0].rstrip("/") if "jid=" not in row.url else row.url
-            if not row.active or address in urls:
+            if not row.active or row.address in seen:
                 continue
-            urls.add(address)
+            seen.add(row.address)
             link = locate(row.url)
             if link and (link.system, link.job_id) in self.today.ids:
                 self.today.replaced.add(row.to_job().key)
